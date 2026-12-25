@@ -128,7 +128,7 @@ test("free skip opens the replacement directly and leaves points unchanged", () 
   const h = harness({direct}); h.click("start"); const before = h.state().pending.card.id;
   h.click("skip");
   assert.notEqual(h.state().pending.card.id, before);
-  assert.equal(h.opened[0][0], direct); assert.equal(h.state().score, 0);
+  assert.equal(h.window.location.href, direct); assert.equal(h.state().score, 0);
   assert.match(h.root.innerHTML, /Where does it go\?/);
 });
 test("ten-card target is a soft milestone and can continue past ten", () => {
