@@ -1577,9 +1577,16 @@
       }
     },
     "Ain't No Mountain High Enough\u0000Marvin Gaye & Tammi Terrell\u00001967": {
-      "status": "unresolved",
-      "reason": "artist not confirmed",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/7tqhbajSfrz2F7E1Z75ASX",
+      "title": "Ain't No Mountain High Enough",
+      "artist": "Marvin Gaye & Tammi Terrell",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Ain't No Mountain High Enough",
+      "evidence": {
+        "heading": "Ain't No Mountain High Enough - Spotify",
+        "snippet": "Marvin Gaye, Tammi Terrell · United · 1967 · 2:31"
+      }
     },
     "My Girl\u0000The Temptations\u00001964": {
       "status": "validated",
@@ -1610,9 +1617,16 @@
       }
     },
     "All Along the Watchtower\u0000The Jimi Hendrix Experience\u00001968": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/2aoo2jlRnM3A0NyLQqMN2f",
+      "title": "All Along the Watchtower",
+      "artist": "The Jimi Hendrix Experience",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "All Along the Watchtower",
+      "evidence": {
+        "heading": "All Along the Watchtower - Spotify",
+        "snippet": "Jimi Hendrix · Electric Ladyland · 1968 · 4:00; Last.fm credits The Jimi Hendrix Experience and links same track"
+      }
     },
     "Baba O'Riley\u0000The Who\u00001971": {
       "status": "validated",
@@ -1741,19 +1755,40 @@
       }
     },
     "Song 2\u0000Blur\u00001997": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/1FTSo4v6BOZH9QxKc3MbVM",
+      "title": "Song 2",
+      "artist": "Blur",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Song 2 - 2012 Remaster",
+      "evidence": {
+        "heading": "Song 2 - 2012 Remaster - Spotify",
+        "snippet": "Blur · Blur (Special Edition) · 1997 · 2:01"
+      }
     },
     "...Baby One More Time\u0000Britney Spears\u00001998": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/3MjUtNVVq3C8Fn0MP3zhXa",
+      "title": "...Baby One More Time",
+      "artist": "Britney Spears",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "...Baby One More Time",
+      "evidence": {
+        "heading": "...Baby One More Time - Spotify",
+        "snippet": "Britney Spears · ...Baby One More Time · 1999 · 3:31"
+      }
     },
     "Iris\u0000The Goo Goo Dolls\u00001998": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/6Qyc6fS4DsZjB2mRW9DsQs",
+      "title": "Iris",
+      "artist": "The Goo Goo Dolls",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Iris",
+      "evidence": {
+        "heading": "Iris - Spotify",
+        "snippet": "The Goo Goo Dolls · Dizzy up the Girl · 1998 · 4:49"
+      }
     },
     "No Scrubs\u0000TLC\u00001999": {
       "status": "validated",
@@ -1840,24 +1875,52 @@
       }
     },
     "Lose Yourself\u0000Eminem\u00002002": {
-      "status": "unresolved",
-      "reason": "title mismatch",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/5Z01UMMf7V1o0MzF86s6WJ",
+      "title": "Lose Yourself",
+      "artist": "Eminem",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Lose Yourself",
+      "evidence": {
+        "heading": "Lose Yourself - Spotify",
+        "snippet": "Eminem · Curtain Call: The Hits · 2005 · 5:26"
+      }
     },
     "Complicated\u0000Avril Lavigne\u00002002": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/5xEM5hIgJ1jjgcEBfpkt2F",
+      "title": "Complicated",
+      "artist": "Avril Lavigne",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Complicated",
+      "evidence": {
+        "heading": "Complicated - Spotify",
+        "snippet": "Avril Lavigne · Let Go · 2002 · 4:04"
+      }
     },
     "Hey Ya!\u0000OutKast\u00002003": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/2PpruBYCo4H7WOBJ7Q2EwM",
+      "title": "Hey Ya!",
+      "artist": "OutKast",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Hey Ya!",
+      "evidence": {
+        "heading": "Hey Ya! - Spotify",
+        "snippet": "Outkast · Speakerboxxx/The Love Below · 2003 · 3:55"
+      }
     },
     "Crazy in Love\u0000Beyoncé\u00002003": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/5IVuqXILoxVWvWEPm82Jxr",
+      "title": "Crazy in Love",
+      "artist": "Beyoncé",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Crazy In Love (feat. JAŸ-Z)",
+      "evidence": {
+        "heading": "Crazy In Love (feat. JAŸ-Z) - Spotify",
+        "snippet": "Beyoncé, JAŸ-Z · Dangerously In Love · 2003 · 3:56"
+      }
     },
     "Mr. Brightside\u0000The Killers\u00002003": {
       "status": "validated",
@@ -1958,14 +2021,28 @@
       }
     },
     "Paper Planes\u0000M.I.A.\u00002007": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/1ixbwbeBi5ufN4noUKmW5a",
+      "title": "Paper Planes",
+      "artist": "M.I.A.",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Paper Planes",
+      "evidence": {
+        "heading": "Paper Planes - Spotify",
+        "snippet": "M.I.A. · Kala · 2007 · 3:25"
+      }
     },
     "Viva la Vida\u0000Coldplay\u00002008": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/1mea3bSkSGXuIRvnydlB5b",
+      "title": "Viva la Vida",
+      "artist": "Coldplay",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Viva La Vida",
+      "evidence": {
+        "heading": "Viva La Vida - Spotify",
+        "snippet": "Coldplay · Viva La Vida or Death and All His Friends · 2008 · 4:02"
+      }
     },
     "Bad Romance\u0000Lady Gaga\u00002009": {
       "status": "validated",
@@ -2066,24 +2143,52 @@
       }
     },
     "Gangnam Style\u0000PSY\u00002012": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/03UrZgTINDqvnUMbbIMhql",
+      "title": "Gangnam Style",
+      "artist": "PSY",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Gangnam Style (강남스타일)",
+      "evidence": {
+        "heading": "Gangnam Style (강남스타일) - Spotify",
+        "snippet": "PSY · Gangnam Style (강남스타일) · 2012 · 3:39"
+      }
     },
     "Royals\u0000Lorde\u00002012": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/0YAJcefABZHD0D3KcYpSdR",
+      "title": "Royals",
+      "artist": "Lorde",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Royals",
+      "evidence": {
+        "heading": "Royals - Spotify",
+        "snippet": "Lorde · The Love Club EP · 2012 · 3:10"
+      }
     },
     "Get Lucky\u0000Daft Punk\u00002013": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/69kOkLUCkxIZYexIgSG8rq",
+      "title": "Get Lucky",
+      "artist": "Daft Punk",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Get Lucky (feat. Pharrell Williams and Nile Rodgers)",
+      "evidence": {
+        "heading": "Get Lucky (feat. Pharrell Williams and Nile Rodgers) - Spotify",
+        "snippet": "Daft Punk, Pharrell Williams, Nile Rodgers · Random Access Memories · 2013 · 6:09"
+      }
     },
     "Uptown Funk\u0000Mark Ronson featuring Bruno Mars\u00002014": {
-      "status": "unresolved",
-      "reason": "title mismatch",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/32OlwWuMpZ6b0aN2RZOeMS",
+      "title": "Uptown Funk",
+      "artist": "Mark Ronson featuring Bruno Mars",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Uptown Funk (feat. Bruno Mars)",
+      "evidence": {
+        "heading": "Uptown Funk (feat. Bruno Mars) - Spotify",
+        "snippet": "Mark Ronson, Bruno Mars · Uptown Funk · 2014 · 4:30"
+      }
     },
     "Shake It Off\u0000Taylor Swift\u00002014": {
       "status": "validated",

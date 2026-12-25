@@ -333,7 +333,8 @@ window.DECK =
     "artist": "Marvin Gaye & Tammi Terrell",
     "year": 1967,
     "spotifySearchUrl": "https://open.spotify.com/search/Ain't%20No%20Mountain%20High%20Enough%20Marvin%20Gaye%20%26%20Tammi%20Terrell",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Ain't%20No%20Mountain%20High%20Enough%20Marvin%20Gaye%20%26%20Tammi%20Terrell"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Ain't%20No%20Mountain%20High%20Enough%20Marvin%20Gaye%20%26%20Tammi%20Terrell",
+    "spotifyTrackUrl": "https://open.spotify.com/track/7tqhbajSfrz2F7E1Z75ASX"
   },
   {
     "title": "My Girl",
@@ -356,7 +357,8 @@ window.DECK =
     "artist": "The Jimi Hendrix Experience",
     "year": 1968,
     "spotifySearchUrl": "https://open.spotify.com/search/All%20Along%20the%20Watchtower%20The%20Jimi%20Hendrix%20Experience",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=All%20Along%20the%20Watchtower%20The%20Jimi%20Hendrix%20Experience"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=All%20Along%20the%20Watchtower%20The%20Jimi%20Hendrix%20Experience",
+    "spotifyTrackUrl": "https://open.spotify.com/track/2aoo2jlRnM3A0NyLQqMN2f"
   },
   {
     "title": "Baba O'Riley",
@@ -1019,21 +1021,24 @@ window.DECK =
     "artist": "Blur",
     "year": 1997,
     "spotifySearchUrl": "https://open.spotify.com/search/Song%202%20Blur",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Song%202%20Blur"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Song%202%20Blur",
+    "spotifyTrackUrl": "https://open.spotify.com/track/1FTSo4v6BOZH9QxKc3MbVM"
   },
   {
     "title": "...Baby One More Time",
     "artist": "Britney Spears",
     "year": 1998,
     "spotifySearchUrl": "https://open.spotify.com/search/...Baby%20One%20More%20Time%20Britney%20Spears",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=...Baby%20One%20More%20Time%20Britney%20Spears"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=...Baby%20One%20More%20Time%20Britney%20Spears",
+    "spotifyTrackUrl": "https://open.spotify.com/track/3MjUtNVVq3C8Fn0MP3zhXa"
   },
   {
     "title": "Iris",
     "artist": "The Goo Goo Dolls",
     "year": 1998,
     "spotifySearchUrl": "https://open.spotify.com/search/Iris%20The%20Goo%20Goo%20Dolls",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Iris%20The%20Goo%20Goo%20Dolls"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Iris%20The%20Goo%20Goo%20Dolls",
+    "spotifyTrackUrl": "https://open.spotify.com/track/6Qyc6fS4DsZjB2mRW9DsQs"
   },
   {
     "title": "No Scrubs",
@@ -1088,28 +1093,32 @@ window.DECK =
     "artist": "Eminem",
     "year": 2002,
     "spotifySearchUrl": "https://open.spotify.com/search/Lose%20Yourself%20Eminem",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Lose%20Yourself%20Eminem"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Lose%20Yourself%20Eminem",
+    "spotifyTrackUrl": "https://open.spotify.com/track/5Z01UMMf7V1o0MzF86s6WJ"
   },
   {
     "title": "Complicated",
     "artist": "Avril Lavigne",
     "year": 2002,
     "spotifySearchUrl": "https://open.spotify.com/search/Complicated%20Avril%20Lavigne",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Complicated%20Avril%20Lavigne"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Complicated%20Avril%20Lavigne",
+    "spotifyTrackUrl": "https://open.spotify.com/track/5xEM5hIgJ1jjgcEBfpkt2F"
   },
   {
     "title": "Hey Ya!",
     "artist": "OutKast",
     "year": 2003,
     "spotifySearchUrl": "https://open.spotify.com/search/Hey%20Ya!%20OutKast",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Hey%20Ya!%20OutKast"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Hey%20Ya!%20OutKast",
+    "spotifyTrackUrl": "https://open.spotify.com/track/2PpruBYCo4H7WOBJ7Q2EwM"
   },
   {
     "title": "Crazy in Love",
     "artist": "Beyoncé",
     "year": 2003,
     "spotifySearchUrl": "https://open.spotify.com/search/Crazy%20in%20Love%20Beyonc%C3%A9",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Crazy%20in%20Love%20Beyonc%C3%A9"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Crazy%20in%20Love%20Beyonc%C3%A9",
+    "spotifyTrackUrl": "https://open.spotify.com/track/5IVuqXILoxVWvWEPm82Jxr"
   },
   {
     "title": "Mr. Brightside",
@@ -1172,7 +1181,8 @@ window.DECK =
     "artist": "M.I.A.",
     "year": 2007,
     "spotifySearchUrl": "https://open.spotify.com/search/Paper%20Planes%20M.I.A.",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Paper%20Planes%20M.I.A."
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Paper%20Planes%20M.I.A.",
+    "spotifyTrackUrl": "https://open.spotify.com/track/1ixbwbeBi5ufN4noUKmW5a"
   },
   {
     "title": "Poker Face",
@@ -1187,7 +1197,8 @@ window.DECK =
     "artist": "Coldplay",
     "year": 2008,
     "spotifySearchUrl": "https://open.spotify.com/search/Viva%20la%20Vida%20Coldplay",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Viva%20la%20Vida%20Coldplay"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Viva%20la%20Vida%20Coldplay",
+    "spotifyTrackUrl": "https://open.spotify.com/track/1mea3bSkSGXuIRvnydlB5b"
   },
   {
     "title": "Bad Romance",
@@ -1250,28 +1261,32 @@ window.DECK =
     "artist": "PSY",
     "year": 2012,
     "spotifySearchUrl": "https://open.spotify.com/search/Gangnam%20Style%20PSY",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Gangnam%20Style%20PSY"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Gangnam%20Style%20PSY",
+    "spotifyTrackUrl": "https://open.spotify.com/track/03UrZgTINDqvnUMbbIMhql"
   },
   {
     "title": "Royals",
     "artist": "Lorde",
     "year": 2012,
     "spotifySearchUrl": "https://open.spotify.com/search/Royals%20Lorde",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Royals%20Lorde"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Royals%20Lorde",
+    "spotifyTrackUrl": "https://open.spotify.com/track/0YAJcefABZHD0D3KcYpSdR"
   },
   {
     "title": "Get Lucky",
     "artist": "Daft Punk",
     "year": 2013,
     "spotifySearchUrl": "https://open.spotify.com/search/Get%20Lucky%20Daft%20Punk",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Get%20Lucky%20Daft%20Punk"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Get%20Lucky%20Daft%20Punk",
+    "spotifyTrackUrl": "https://open.spotify.com/track/69kOkLUCkxIZYexIgSG8rq"
   },
   {
     "title": "Uptown Funk",
     "artist": "Mark Ronson featuring Bruno Mars",
     "year": 2014,
     "spotifySearchUrl": "https://open.spotify.com/search/Uptown%20Funk%20Mark%20Ronson%20featuring%20Bruno%20Mars",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Uptown%20Funk%20Mark%20Ronson%20featuring%20Bruno%20Mars"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Uptown%20Funk%20Mark%20Ronson%20featuring%20Bruno%20Mars",
+    "spotifyTrackUrl": "https://open.spotify.com/track/32OlwWuMpZ6b0aN2RZOeMS"
   },
   {
     "title": "Shake It Off",
