@@ -7,9 +7,11 @@ const GameLogic = require("./logic");
 
 function harness({storage = new Map(), blocked = false, throwOpen = false, denyStorage = false, direct = null} = {}) {
   const callbacks = {};
+  const timers = [];
   const root = {innerHTML: "", addEventListener(type, fn) { callbacks[type] = fn; }};
   let currentGame;
-  const document = {getElementById(id) { return id === "app" ? root : null; }};
+  const document = {hidden: false, getElementById(id) { return id === "app" ? root : null; },
+    addEventListener(type, fn) { callbacks[`document:${type}`] = fn; }};
   const cards = Array.from({length: 20}, (_, i) => ({
     title: `HiddenTitle${i}`, artist: `Artist${i}`, year: 1960 + i,
     ...(direct ? {spotifyTrackUrl: direct} : {})
@@ -26,16 +28,19 @@ function harness({storage = new Map(), blocked = false, throwOpen = false, denyS
       setItem(key, value) { if (denyStorage) throw new Error("storage denied"); storage.set(key, value); },
       removeItem(key) { if (denyStorage) throw new Error("storage denied"); storage.delete(key); }
     },
-    open(...args) { opened.push(args); if (throwOpen) throw new Error("blocked"); return blocked ? null : {}; }
+    open(...args) { opened.push(args); if (throwOpen) throw new Error("blocked"); if (blocked) return null;
+      return {closed: false, close() { this.closed = true; }}; },
+    focus() { opened.focused = true; }
   };
+  const setTimeout = (fn, delay) => { timers.push({fn, delay}); return timers.length; };
   vm.runInNewContext(fs.readFileSync(require.resolve("./app.js"), "utf8"), {
-    document, window, GameLogic: logic, encodeURIComponent
+    document, window, GameLogic: logic, encodeURIComponent, setTimeout
   });
   const click = (action, data = {}) => callbacks.click({
     target: {closest() { return {dataset: {action, ...data}}; }}
   });
   const input = (id, value) => callbacks.input({target: {id, value}});
-  return {root, click, input, opened, storage, state: () => currentGame};
+  return {root, click, input, opened, storage, state: () => currentGame, timers, document, callbacks};
 }
 
 test("setup is co-op only and ignores the old multiplayer save", () => {
@@ -65,6 +70,14 @@ test("Play opens a validated direct track URL on the click", () => {
   assert.equal(h.opened[0][1], "_blank");
   assert.match(h.root.innerHTML, /Where does it go\?/);
   assert.ok(!h.root.innerHTML.includes(h.state().pending.card.title));
+});
+test("direct popup only closes after the app was hidden", () => {
+  const h = harness(); h.click("start"); h.click("play");
+  assert.equal(h.timers.length, 1);
+  h.timers[0].fn();
+  assert.equal(h.opened.focused, undefined);
+  h.document.hidden = true; h.callbacks["document:visibilitychange"](); h.timers[0].fn();
+  assert.equal(h.opened.focused, true);
 });
 test("unresolved or unsafe URLs fall back to Spotify search", () => {
   for (const direct of [null, "https://evil.example/track/1234567890123456789012"]) {

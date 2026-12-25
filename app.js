@@ -32,7 +32,20 @@
   }
   function openSong(card) {
     if (!card) return false;
-    try { return window.open(spotify(card), '_blank', 'noopener,noreferrer') === null; }
+    try {
+      const popup = window.open(spotify(card), '_blank', 'noopener,noreferrer');
+      if (popup && typeof setTimeout === 'function') {
+        let hiddenSeen = !!document.hidden;
+        const noteHidden = () => { if (document.hidden) hiddenSeen = true; };
+        if (document.addEventListener) document.addEventListener('visibilitychange', noteHidden, {once: true});
+        setTimeout(() => {
+          if (!hiddenSeen) return;
+          try { if (!popup.closed && typeof popup.close === 'function') popup.close(); } catch (_) {}
+          try { if (typeof window.focus === 'function') window.focus(); } catch (_) {}
+        }, 2500);
+      }
+      return popup === null;
+    }
     catch (_) { return true; }
   }
   function youtube(card) {
