@@ -127,6 +127,10 @@
           const other = wordsB[i], size = Math.max(word.length, other.length);
           return size >= 4 && 1 - distance(word, other) / size <= 0.75;
         })) return false;
+    if (wordsA.length === 1 && wordsB.length === 1) {
+      const size = Math.max(wordsA[0].length, wordsB[0].length);
+      if (size >= 4 && 1 - distance(wordsA[0], wordsB[0]) / size <= 0.75) return false;
+    }
     const rawSize = Math.max(rawCompactA.length, rawCompactB.length);
     if (rawSize >= 4 && 1 - distance(rawCompactA, rawCompactB) / rawSize >= 0.75) return true;
     if (short < 5) return false;
