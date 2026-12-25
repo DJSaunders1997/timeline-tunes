@@ -33,34 +33,15 @@
   function openSong(card) {
     if (!card) return false;
     try {
-      const popup = window.open(spotify(card), '_blank', 'noopener,noreferrer');
-      if (popup && typeof setTimeout === 'function') {
-        const openedAt = Date.now();
-        const direct = typeof card.spotifyTrackUrl === 'string' &&
-          /^https:\/\/open\.spotify\.com\/track\/[a-zA-Z0-9]{22}(?:\?.*)?$/.test(card.spotifyTrackUrl);
-        let hiddenSeen = !!document.hidden;
-        let closed = false;
-        const closePopup = () => {
-          if (closed || !hiddenSeen || !direct || Date.now() - openedAt > 5000) return;
-          closed = true;
-          try { if (!popup.closed && typeof popup.close === 'function') popup.close(); } catch (_) {}
-          try { if (typeof window.focus === 'function') window.focus(); } catch (_) {}
-        };
-        const noteHidden = () => {
-          if (!document.hidden) return;
-          hiddenSeen = true;
-          // Run during the app-switch transition, before Android may freeze timers.
-          setTimeout(closePopup, 50);
-        };
-        if (document.addEventListener) {
-          document.addEventListener('visibilitychange', noteHidden, {once: true});
-          document.addEventListener('pagehide', noteHidden, {once: true});
-          document.addEventListener('pageshow', () => { closed = true; }, {once: true});
-        }
-        setTimeout(() => {
-          closePopup();
-        }, 800);
+      const direct = typeof card.spotifyTrackUrl === 'string' &&
+        /^https:\/\/open\.spotify\.com\/track\/[a-zA-Z0-9]{22}(?:\?.*)?$/.test(card.spotifyTrackUrl);
+      if (direct) {
+        // Same-tab navigation matches a direct link tapped in chat and lets
+        // Android hand the URL to Spotify without an intermediate popup.
+        window.location.href = card.spotifyTrackUrl;
+        return false;
       }
+      const popup = window.open(spotify(card), '_blank', 'noopener,noreferrer');
       return popup === null;
     }
     catch (_) { return true; }

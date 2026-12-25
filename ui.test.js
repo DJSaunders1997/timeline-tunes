@@ -30,7 +30,8 @@ function harness({storage = new Map(), blocked = false, throwOpen = false, denyS
     },
     open(...args) { opened.push(args); if (throwOpen) throw new Error("blocked"); if (blocked) return null;
       return {closed: false, close() { this.closed = true; }}; },
-    focus() { opened.focused = true; }
+    focus() { opened.focused = true; },
+    location: {href: ""}
   };
   const setTimeout = (fn, delay) => { timers.push({fn, delay}); return timers.length; };
   vm.runInNewContext(fs.readFileSync(require.resolve("./app.js"), "utf8"), {
@@ -40,7 +41,7 @@ function harness({storage = new Map(), blocked = false, throwOpen = false, denyS
     target: {closest() { return {dataset: {action, ...data}}; }}
   });
   const input = (id, value) => callbacks.input({target: {id, value}});
-  return {root, click, input, opened, storage, state: () => currentGame, timers, document, callbacks};
+  return {root, click, input, opened, storage, state: () => currentGame, timers, document, callbacks, window};
 }
 
 test("setup is co-op only and ignores the old multiplayer save", () => {
@@ -66,18 +67,9 @@ test("co-op starts with zero points, one shared card and no player UI", () => {
 test("Play opens a validated direct track URL on the click", () => {
   const direct = "https://open.spotify.com/track/1234567890123456789012";
   const h = harness({direct}); h.click("start"); h.click("play");
-  assert.equal(h.opened.length, 1); assert.equal(h.opened[0][0], direct);
-  assert.equal(h.opened[0][1], "_blank");
+  assert.equal(h.opened.length, 0); assert.equal(h.window.location.href, direct);
   assert.match(h.root.innerHTML, /Where does it go\?/);
   assert.ok(!h.root.innerHTML.includes(h.state().pending.card.title));
-});
-test("direct popup only closes after the app was hidden", () => {
-  const h = harness({direct: "https://open.spotify.com/track/1234567890123456789012"}); h.click("start"); h.click("play");
-  assert.equal(h.timers.length, 1);
-  h.timers[0].fn();
-  assert.equal(h.opened.focused, undefined);
-  h.document.hidden = true; h.callbacks["document:visibilitychange"](); h.timers[1].fn();
-  assert.equal(h.opened.focused, true);
 });
 test("unresolved or unsafe URLs fall back to Spotify search", () => {
   for (const direct of [null, "https://evil.example/track/1234567890123456789012"]) {
