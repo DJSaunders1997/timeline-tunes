@@ -1,21 +1,14 @@
 # Timeline Tunes
 
-An unofficial pass-and-play music timeline game for 2–10 players, with an external DJ. No audio files, streaming players or music credentials are included.
+An unofficial cooperative music timeline game. No audio files, streaming players or music credentials are included.
 
 ## Play
 
-On the shared device, players look away while a DJ taps **Play song (DJ)**. Spotify search opens; the DJ selects the matching track and plays it in their own app or on another device. Back in the game, choose a slot and tap **Reveal**. The DJ must not compete or challenge on a song they have seen. Spotify search links are searches, not verified track links; check the song before playing it.
+Start with one shared card and zero points. Tap **Play song** to open Spotify, choose where the song goes, optionally enter title and artist, then tap **Reveal**. The team earns one point each for the correct time slot, artist and title. Blank guesses have no penalty. A correct placement adds the song to the shared timeline; a wrong placement discards it.
 
-The **Tokens** button opens Skip, Challenge, Buy card and Name it. Skip also opens the replacement song, so pass the device to the DJ first. If a browser blocks a popup, manual Spotify and YouTube Music links are in Tokens.
+**Skip song** is free. Ten cards is a milestone, not an ending. Discarded songs reshuffle when the draw pile runs out; if every song was kept, copies of timeline songs are recycled so play can continue. An unfinished game can be continued on the same device when localStorage is available.
 
-Each player starts with two tokens and one revealed song. On your turn, listen and choose where it belongs in your timeline. Optionally guess both title and artist to earn a token (maximum five). Same-year neighbours count as correct on either side.
-
-- Spend one token to skip the hidden song.
-- Before reveal, another player may spend one token to challenge by choosing a different slot. If the original placement is wrong and the challenge is right, the challenger steals the card.
-- Once per turn before placing, spend three tokens to buy a revealed card for your own timeline.
-- First to ten cards wins. If the deck runs out, the game ends and the player or players with the most cards win.
-
-Original mode only. Pro, Expert and co-op are not included. Unfinished games can be continued on the same device if localStorage is available. Since this is a shared device, players should take turns honestly rather than looking at source or network requests to see the hidden song.
+Spotify opens a validated direct track link where available and otherwise opens a search. Playback is controlled by Spotify and may not start automatically on every device. If a browser blocks the popup, use the displayed Spotify or YouTube Music link. The app does not stream music itself. Search results and availability are determined by those services.
 
 ## Develop
 
@@ -31,7 +24,7 @@ The curated seed (`seed.js`) uses the first release year of the named artist's s
 
 The deck has **259 songs**: 35 from the 1960s, 55 from the 1970s, 39 from the 1980s, 31 from the 1990s, 30 from the 2000s, 32 from the 2010s and 37 from the 2020s. All 63 songs from the previous deck remain. To rebuild after changing the seed, run `node build-deck.js`; it deduplicates entries and generates search links without network access or audio files. Songs are curated metadata, not individually verified Spotify matches.
 
-Spotify's official search API returned HTTP 401 without an access token; no Spotify credentials were requested. The DJ gets a clearly labelled Spotify search and YouTube Music fallback search, not an asserted track match. Search results and availability are determined by those services.
+Direct Spotify track coverage is currently **0/259**; every song falls back to a search link. Odesli's API returned HTTP 401 `PUBLIC_API_ACCESS_DEPRECATED`, and three public song.link pages returned HTTP 200 without Spotify track IDs in their returned HTML. Spotify's public oEmbed returned matching titles but no artist field for the checked candidates; Spotify's [User Guidelines](https://www.spotify.com/uk/legal/user-guidelines/) prohibit automated scraping of its pages. MusicBrainz returned HTTP 503. `node resolve-deck.js` keeps a resumable metadata-only cache and respects service limits; no credentials, audio or artwork are requested.
 
 ## Preview and deployment notes
 

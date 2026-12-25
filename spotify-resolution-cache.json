@@ -1,0 +1,432 @@
+{
+  "version": 1,
+  "nextIndex": 121,
+  "entries": {
+    "Hey Jude\u0000The Beatles\u00001968": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Let It Be\u0000The Beatles\u00001970": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Come Together\u0000The Beatles\u00001969": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Here Comes the Sun\u0000The Beatles\u00001969": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Yesterday\u0000The Beatles\u00001965": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Bohemian Rhapsody\u0000Queen\u00001975": {
+      "status": "spotify-artist-unverified",
+      "candidate": "https://open.spotify.com/track/1KRpJeeB2JEG6AW6Uri3QX",
+      "spotifyTitle": "Bohemian Rhapsody",
+      "artistFieldPresent": false
+    },
+    "Don't Stop Me Now\u0000Queen\u00001978": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Somebody to Love\u0000Queen\u00001976": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "We Will Rock You\u0000Queen\u00001977": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Another One Bites the Dust\u0000Queen\u00001980": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Hotel California\u0000Eagles\u00001976": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Take It Easy\u0000Eagles\u00001972": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Dreams\u0000Fleetwood Mac\u00001977": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Go Your Own Way\u0000Fleetwood Mac\u00001976": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "The Chain\u0000Fleetwood Mac\u00001977": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Dancing Queen\u0000ABBA\u00001976": {
+      "status": "spotify-artist-unverified",
+      "candidate": "https://open.spotify.com/track/0GjEhVFGZW8afUYGChu3Rr",
+      "spotifyTitle": "Dancing Queen",
+      "artistFieldPresent": false
+    },
+    "Waterloo\u0000ABBA\u00001974": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Stayin' Alive\u0000Bee Gees\u00001977": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "How Deep Is Your Love\u0000Bee Gees\u00001977": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Superstition\u0000Stevie Wonder\u00001972": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Sir Duke\u0000Stevie Wonder\u00001976": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "What's Going On\u0000Marvin Gaye\u00001971": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Respect\u0000Aretha Franklin\u00001967": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "I Will Survive\u0000Gloria Gaynor\u00001978": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Beat It\u0000Michael Jackson\u00001982": {
+      "status": "no-validated-spotify-match",
+      "candidates": 6
+    },
+    "Thriller\u0000Michael Jackson\u00001982": {
+      "status": "no-validated-spotify-match",
+      "candidates": 5
+    },
+    "Like a Prayer\u0000Madonna\u00001989": {
+      "status": "no-validated-spotify-match",
+      "candidates": 4
+    },
+    "Into the Groove\u0000Madonna\u00001985": {
+      "status": "no-validated-spotify-match",
+      "candidates": 4
+    },
+    "Girls Just Want to Have Fun\u0000Cyndi Lauper\u00001983": {
+      "status": "no-validated-spotify-match",
+      "candidates": 9
+    },
+    "Sweet Dreams (Are Made of This)\u0000Eurythmics\u00001983": {
+      "status": "no-validated-spotify-match",
+      "candidates": 3
+    },
+    "Everybody Wants to Rule the World\u0000Tears for Fears\u00001985": {
+      "status": "no-validated-spotify-match",
+      "candidates": 3
+    },
+    "Africa\u0000Toto\u00001982": {
+      "status": "spotify-artist-unverified",
+      "candidate": "https://open.spotify.com/track/4POsy1rEON6leL8oUPNL35",
+      "spotifyTitle": "Africa",
+      "artistFieldPresent": false
+    },
+    "Every Breath You Take\u0000The Police\u00001983": {
+      "status": "no-validated-spotify-match",
+      "candidates": 3
+    },
+    "Don't You (Forget About Me)\u0000Simple Minds\u00001985": {
+      "status": "no-validated-spotify-match",
+      "candidates": 2
+    },
+    "Livin' on a Prayer\u0000Bon Jovi\u00001986": {
+      "status": "no-validated-spotify-match",
+      "candidates": 4
+    },
+    "Welcome to the Jungle\u0000Guns N' Roses\u00001987": {
+      "status": "no-validated-spotify-match",
+      "candidates": 4
+    },
+    "The One I Love\u0000R.E.M.\u00001987": {
+      "status": "no-validated-spotify-match",
+      "candidates": 6
+    },
+    "The Twist\u0000Chubby Checker\u00001960": {
+      "status": "no-validated-spotify-match",
+      "candidates": 4
+    },
+    "Stand by Me\u0000Ben E. King\u00001961": {
+      "status": "no-validated-spotify-match",
+      "candidates": 7
+    },
+    "Can't Help Falling in Love\u0000Elvis Presley\u00001961": {
+      "status": "no-validated-spotify-match",
+      "candidates": 7
+    },
+    "Be My Baby\u0000The Ronettes\u00001963": {
+      "status": "no-validated-spotify-match",
+      "candidates": 8
+    },
+    "I Can't Stop Loving You\u0000Ray Charles\u00001962": {
+      "status": "no-validated-spotify-match",
+      "candidates": 8
+    },
+    "Louie Louie\u0000The Kingsmen\u00001963": {
+      "status": "no-validated-spotify-match",
+      "candidates": 5
+    },
+    "Please Please Me\u0000The Beatles\u00001963": {
+      "status": "no-validated-spotify-match",
+      "candidates": 1
+    },
+    "You Really Got Me\u0000The Kinks\u00001964": {
+      "status": "no-validated-spotify-match",
+      "candidates": 4
+    },
+    "House of the Rising Sun\u0000The Animals\u00001964": {
+      "status": "no-validated-spotify-match",
+      "candidates": 4
+    },
+    "My Generation\u0000The Who\u00001965": {
+      "status": "no-validated-spotify-match",
+      "candidates": 4
+    },
+    "California Dreamin'\u0000The Mamas & the Papas\u00001965": {
+      "status": "no-validated-spotify-match",
+      "candidates": 3
+    },
+    "Good Vibrations\u0000The Beach Boys\u00001966": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Paint It, Black\u0000The Rolling Stones\u00001966": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Light My Fire\u0000The Doors\u00001967": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "A Whiter Shade of Pale\u0000Procol Harum\u00001967": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Born to Be Wild\u0000Steppenwolf\u00001968": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Fortunate Son\u0000Creedence Clearwater Revival\u00001969": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Come and Get Your Love\u0000Redbone\u00001973": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Paranoid\u0000Black Sabbath\u00001970": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Stairway to Heaven\u0000Led Zeppelin\u00001971": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Lean on Me\u0000Bill Withers\u00001972": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Papa Was a Rollin' Stone\u0000The Temptations\u00001972": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Dream On\u0000Aerosmith\u00001973": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Crocodile Rock\u0000Elton John\u00001972": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Sweet Home Alabama\u0000Lynyrd Skynyrd\u00001974": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Wish You Were Here\u0000Pink Floyd\u00001975": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "That's the Way (I Like It)\u0000KC & The Sunshine Band\u00001975": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "More Than a Feeling\u0000Boston\u00001976": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "We Are the Champions\u0000Queen\u00001977": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Mr. Blue Sky\u0000Electric Light Orchestra\u00001977": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Roxanne\u0000The Police\u00001978": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "YMCA\u0000Village People\u00001978": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Don't Stop 'Til You Get Enough\u0000Michael Jackson\u00001979": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Another Brick in the Wall, Pt. 2\u0000Pink Floyd\u00001979": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Call Me\u0000Blondie\u00001980": {
+      "status": "no-validated-spotify-match",
+      "candidates": 0
+    },
+    "Crazy Little Thing Called Love\u0000Queen\u00001979": {
+      "status": "no-validated-spotify-match",
+      "candidates": 5
+    },
+    "Tainted Love\u0000Soft Cell\u00001981": {
+      "status": "no-validated-spotify-match",
+      "candidates": 4
+    },
+    "Don't You Want Me\u0000The Human League\u00001981": {
+      "status": "no-validated-spotify-match",
+      "candidates": 4
+    },
+    "Come On Eileen\u0000Dexys Midnight Runners\u00001982": {
+      "status": "no-validated-spotify-match",
+      "candidates": 4
+    },
+    "1999\u0000Prince\u00001982": {
+      "status": "no-validated-spotify-match",
+      "candidates": 2
+    },
+    "When Doves Cry\u0000Prince\u00001984": {
+      "status": "no-validated-spotify-match",
+      "candidates": 4
+    },
+    "Careless Whisper\u0000George Michael\u00001984": {
+      "status": "no-validated-spotify-match",
+      "candidates": 5
+    },
+    "Take On Me\u0000a-ha\u00001984": {
+      "status": "no-validated-spotify-match",
+      "candidates": 2
+    },
+    "Running Up That Hill (A Deal with God)\u0000Kate Bush\u00001985": {
+      "status": "no-validated-spotify-match",
+      "candidates": 1
+    },
+    "The Final Countdown\u0000Europe\u00001986": {
+      "status": "no-validated-spotify-match",
+      "candidates": 6
+    },
+    "Walk This Way\u0000Run-D.M.C.\u00001986": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Never Gonna Give You Up\u0000Rick Astley\u00001987": {
+      "status": "no-validated-spotify-match",
+      "candidates": 2
+    },
+    "With or Without You\u0000U2\u00001987": {
+      "status": "no-validated-spotify-match",
+      "candidates": 5
+    },
+    "Fast Car\u0000Tracy Chapman\u00001988": {
+      "status": "no-validated-spotify-match",
+      "candidates": 1
+    },
+    "One\u0000Metallica\u00001988": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "Love Shack\u0000The B-52's\u00001989": {
+      "status": "no-validated-spotify-match",
+      "candidates": 5
+    },
+    "Vogue\u0000Madonna\u00001990": {
+      "status": "no-validated-spotify-match",
+      "candidates": 3
+    },
+    "Enjoy the Silence\u0000Depeche Mode\u00001990": {
+      "status": "no-validated-spotify-match",
+      "candidates": 6
+    },
+    "Smells Like Teen Spirit\u0000Nirvana\u00001991": {
+      "status": "no-validated-spotify-match",
+      "candidates": 3
+    },
+    "Losing My Religion\u0000R.E.M.\u00001991": {
+      "status": "no-validated-spotify-match",
+      "candidates": 4
+    },
+    "Creep\u0000Radiohead\u00001992": {
+      "status": "not-found",
+      "candidates": 0
+    },
+    "No Rain\u0000Blind Melon\u00001992": {
+      "status": "no-validated-spotify-match",
+      "candidates": 5
+    },
+    "What's Up?\u00004 Non Blondes\u00001993": {
+      "status": "no-validated-spotify-match",
+      "candidates": 3
+    },
+    "Linger\u0000The Cranberries\u00001993": {
+      "status": "no-validated-spotify-match",
+      "candidates": 3
+    },
+    "Billie Jean\u0000Michael Jackson\u00001982": {
+      "status": "spotify-artist-unverified",
+      "candidate": "https://open.spotify.com/track/6vR5u5b8JeRESx5nZaIWx6",
+      "spotifyTitle": "Billie Jean",
+      "artistFieldPresent": false
+    },
+    "Poker Face\u0000Lady Gaga\u00002008": {
+      "status": "spotify-artist-unverified",
+      "candidate": "https://open.spotify.com/track/1QV6tiMFM6fSOKOGLMHYYg",
+      "spotifyTitle": "Poker Face",
+      "artistFieldPresent": false
+    }
+  },
+  "http": {
+    "itunes": {
+      "status": 200,
+      "retryAfter": null,
+      "at": "2026-12-25T13:38:31.005Z"
+    },
+    "songlink": {
+      "status": "200-invalid-json",
+      "retryAfter": null,
+      "at": "2026-12-25T13:34:14.688Z"
+    },
+    "musicbrainz": {
+      "status": 503,
+      "retryAfter": "1",
+      "at": "2026-12-25T13:41:51.499Z"
+    },
+    "spotify-oembed-candidates": {
+      "status": 200,
+      "retryAfter": null,
+      "at": "2026-12-25T13:41:50.092Z"
+    }
+  },
+  "stopped": "HTTP 503 from musicbrainz; service unavailable, paused without retrying inline.",
+  "route": "musicbrainz-only"
+}
