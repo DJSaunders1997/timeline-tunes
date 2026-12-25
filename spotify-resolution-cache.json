@@ -3209,24 +3209,52 @@
       }
     },
     "Dynamite\u0000BTS\u00002020": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/0v1x6rN6JHRapa03JElljE",
+      "title": "Dynamite",
+      "artist": "BTS",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Dynamite",
+      "evidence": {
+        "heading": "Dynamite - Spotify",
+        "snippet": "BTS · Dynamite · 2020 · 3:19"
+      }
     },
     "Mood\u000024kGoldn featuring iann dior\u00002020": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/4jPy3l0RUwlUI9T5XHBW2m",
+      "title": "Mood",
+      "artist": "24kGoldn featuring iann dior",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Mood (feat. iann dior)",
+      "evidence": {
+        "heading": "Mood (feat. iann dior) - Spotify",
+        "snippet": "24kGoldn, iann dior · Mood · 2020 · 2:20"
+      }
     },
     "Godzilla\u0000Eminem featuring Juice WRLD\u00002020": {
-      "status": "unresolved",
-      "reason": "title mismatch",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/7FIWs0pqAYbP91WWM0vlTQ",
+      "title": "Godzilla",
+      "artist": "Eminem featuring Juice WRLD",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Godzilla (feat. Juice WRLD)",
+      "evidence": {
+        "heading": "Godzilla (feat. Juice WRLD) - Spotify",
+        "snippet": "Eminem, Juice WRLD · Music To Be Murdered By · 2020 · 3:30"
+      }
     },
     "Stay\u0000The Kid LAROI & Justin Bieber\u00002021": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/5HCyWlXZPP0y6Gqq8TgA20",
+      "title": "Stay",
+      "artist": "The Kid LAROI & Justin Bieber",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "STAY (with Justin Bieber)",
+      "evidence": {
+        "heading": "STAY (with Justin Bieber) - Spotify",
+        "snippet": "The Kid LAROI, Justin Bieber · STAY · 2021 · 2:21"
+      }
     },
     "Easy on Me\u0000Adele\u00002021": {
       "status": "validated",
@@ -3285,24 +3313,52 @@
       }
     },
     "Industry Baby\u0000Lil Nas X & Jack Harlow\u00002021": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/5Z9KJZvQzH6PFmb8SNkxuk",
+      "title": "Industry Baby",
+      "artist": "Lil Nas X & Jack Harlow",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "INDUSTRY BABY (feat. Jack Harlow)",
+      "evidence": {
+        "heading": "INDUSTRY BABY (feat. Jack Harlow) - Spotify",
+        "snippet": "Lil Nas X, Jack Harlow · MONTERO · 2021 · 3:32"
+      }
     },
     "Anti-Hero\u0000Taylor Swift\u00002022": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/0V3wPSX9ygBnCm8psDIegu",
+      "title": "Anti-Hero",
+      "artist": "Taylor Swift",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Anti-Hero",
+      "evidence": {
+        "heading": "Anti-Hero - Spotify",
+        "snippet": "Taylor Swift · Midnights · 2022 · 3:20"
+      }
     },
     "Unholy\u0000Sam Smith & Kim Petras\u00002022": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/3nqQXoyQOWXiESFLlDF1hG",
+      "title": "Unholy",
+      "artist": "Sam Smith & Kim Petras",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Unholy (feat. Kim Petras)",
+      "evidence": {
+        "heading": "Unholy (feat. Kim Petras) - Spotify",
+        "snippet": "Sam Smith, Kim Petras · Unholy · 2022 · 2:36"
+      }
     },
     "Bad Habit\u0000Steve Lacy\u00002022": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/5CM4UuQ9Gnd6K2YyKGPMoK",
+      "title": "Bad Habit",
+      "artist": "Steve Lacy",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Bad Habit",
+      "evidence": {
+        "heading": "Bad Habit - Spotify",
+        "snippet": "Steve Lacy · Bad Habit · 2022 · 3:52"
+      }
     },
     "Break My Soul\u0000Beyoncé\u00002022": {
       "status": "validated",
@@ -3403,14 +3459,28 @@
       }
     },
     "Please Please Please\u0000Sabrina Carpenter\u00002024": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/2tHwzyyOLoWSFqYNjeVMzj",
+      "title": "Please Please Please",
+      "artist": "Sabrina Carpenter",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Please Please Please",
+      "evidence": {
+        "heading": "Please Please Please - Spotify",
+        "snippet": "Sabrina Carpenter · Short n' Sweet · 2024 · 3:06"
+      }
     },
     "Die with a Smile\u0000Lady Gaga & Bruno Mars\u00002024": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/2plbrEY59IikOBgBGLjaoe",
+      "title": "Die with a Smile",
+      "artist": "Lady Gaga & Bruno Mars",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Die With A Smile",
+      "evidence": {
+        "heading": "Die With A Smile - Spotify",
+        "snippet": "Lady Gaga, Bruno Mars · Die With A Smile · 2024 · 4:11"
+      }
     }
   },
   "http": {

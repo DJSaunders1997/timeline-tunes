@@ -1909,28 +1909,32 @@ window.DECK =
     "artist": "BTS",
     "year": 2020,
     "spotifySearchUrl": "https://open.spotify.com/search/Dynamite%20BTS",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Dynamite%20BTS"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Dynamite%20BTS",
+    "spotifyTrackUrl": "https://open.spotify.com/track/0v1x6rN6JHRapa03JElljE"
   },
   {
     "title": "Mood",
     "artist": "24kGoldn featuring iann dior",
     "year": 2020,
     "spotifySearchUrl": "https://open.spotify.com/search/Mood%2024kGoldn%20featuring%20iann%20dior",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Mood%2024kGoldn%20featuring%20iann%20dior"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Mood%2024kGoldn%20featuring%20iann%20dior",
+    "spotifyTrackUrl": "https://open.spotify.com/track/4jPy3l0RUwlUI9T5XHBW2m"
   },
   {
     "title": "Godzilla",
     "artist": "Eminem featuring Juice WRLD",
     "year": 2020,
     "spotifySearchUrl": "https://open.spotify.com/search/Godzilla%20Eminem%20featuring%20Juice%20WRLD",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Godzilla%20Eminem%20featuring%20Juice%20WRLD"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Godzilla%20Eminem%20featuring%20Juice%20WRLD",
+    "spotifyTrackUrl": "https://open.spotify.com/track/7FIWs0pqAYbP91WWM0vlTQ"
   },
   {
     "title": "Stay",
     "artist": "The Kid LAROI & Justin Bieber",
     "year": 2021,
     "spotifySearchUrl": "https://open.spotify.com/search/Stay%20The%20Kid%20LAROI%20%26%20Justin%20Bieber",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Stay%20The%20Kid%20LAROI%20%26%20Justin%20Bieber"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Stay%20The%20Kid%20LAROI%20%26%20Justin%20Bieber",
+    "spotifyTrackUrl": "https://open.spotify.com/track/5HCyWlXZPP0y6Gqq8TgA20"
   },
   {
     "title": "Easy on Me",
@@ -1969,28 +1973,32 @@ window.DECK =
     "artist": "Lil Nas X & Jack Harlow",
     "year": 2021,
     "spotifySearchUrl": "https://open.spotify.com/search/Industry%20Baby%20Lil%20Nas%20X%20%26%20Jack%20Harlow",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Industry%20Baby%20Lil%20Nas%20X%20%26%20Jack%20Harlow"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Industry%20Baby%20Lil%20Nas%20X%20%26%20Jack%20Harlow",
+    "spotifyTrackUrl": "https://open.spotify.com/track/5Z9KJZvQzH6PFmb8SNkxuk"
   },
   {
     "title": "Anti-Hero",
     "artist": "Taylor Swift",
     "year": 2022,
     "spotifySearchUrl": "https://open.spotify.com/search/Anti-Hero%20Taylor%20Swift",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Anti-Hero%20Taylor%20Swift"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Anti-Hero%20Taylor%20Swift",
+    "spotifyTrackUrl": "https://open.spotify.com/track/0V3wPSX9ygBnCm8psDIegu"
   },
   {
     "title": "Unholy",
     "artist": "Sam Smith & Kim Petras",
     "year": 2022,
     "spotifySearchUrl": "https://open.spotify.com/search/Unholy%20Sam%20Smith%20%26%20Kim%20Petras",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Unholy%20Sam%20Smith%20%26%20Kim%20Petras"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Unholy%20Sam%20Smith%20%26%20Kim%20Petras",
+    "spotifyTrackUrl": "https://open.spotify.com/track/3nqQXoyQOWXiESFLlDF1hG"
   },
   {
     "title": "Bad Habit",
     "artist": "Steve Lacy",
     "year": 2022,
     "spotifySearchUrl": "https://open.spotify.com/search/Bad%20Habit%20Steve%20Lacy",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Bad%20Habit%20Steve%20Lacy"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Bad%20Habit%20Steve%20Lacy",
+    "spotifyTrackUrl": "https://open.spotify.com/track/5CM4UuQ9Gnd6K2YyKGPMoK"
   },
   {
     "title": "Break My Soul",
@@ -2053,13 +2061,15 @@ window.DECK =
     "artist": "Sabrina Carpenter",
     "year": 2024,
     "spotifySearchUrl": "https://open.spotify.com/search/Please%20Please%20Please%20Sabrina%20Carpenter",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Please%20Please%20Please%20Sabrina%20Carpenter"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Please%20Please%20Please%20Sabrina%20Carpenter",
+    "spotifyTrackUrl": "https://open.spotify.com/track/2tHwzyyOLoWSFqYNjeVMzj"
   },
   {
     "title": "Die with a Smile",
     "artist": "Lady Gaga & Bruno Mars",
     "year": 2024,
     "spotifySearchUrl": "https://open.spotify.com/search/Die%20with%20a%20Smile%20Lady%20Gaga%20%26%20Bruno%20Mars",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Die%20with%20a%20Smile%20Lady%20Gaga%20%26%20Bruno%20Mars"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Die%20with%20a%20Smile%20Lady%20Gaga%20%26%20Bruno%20Mars",
+    "spotifyTrackUrl": "https://open.spotify.com/track/2plbrEY59IikOBgBGLjaoe"
   }
 ];
