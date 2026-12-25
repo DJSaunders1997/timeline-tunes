@@ -1,10 +1,12 @@
 # Timeline Tunes
 
-An unofficial pass-and-play music timeline prototype for 2–10 players. **Not ready to publish or play: music playback is disabled pending a source licensed for this game.** No audio is included in this repository.
+An unofficial pass-and-play music timeline game for 2–10 players, with an external DJ. No audio files, streaming players or music credentials are included.
 
 ## Play
 
-Serve this folder with a static server to test the interface on one shared device; it cannot yet play music. Intended rules: each player starts with two tokens and one revealed song. On your turn, listen to the hidden song and choose where it belongs in your timeline. Optionally guess both title and artist to earn a token (maximum five). Same-year neighbours count as correct on either side.
+On the shared device, players look away while a DJ taps **DJ only — tap to see song to play**. The DJ opens Spotify (or the YouTube Music fallback), selects the matching track and plays it in their own app or on another device. They then tap **Hide song & return to players**, and hand the device back. The DJ must not compete or challenge on a song they have seen. Spotify search links are searches, not verified track links; check the song before playing it.
+
+Each player starts with two tokens and one revealed song. On your turn, listen and choose where it belongs in your timeline. Optionally guess both title and artist to earn a token (maximum five). Same-year neighbours count as correct on either side.
 
 - Spend one token to skip the hidden song.
 - Before reveal, another player may spend one token to challenge by choosing a different slot. If the original placement is wrong and the challenge is right, the challenger steals the card.
@@ -20,17 +22,19 @@ The site uses static HTML, CSS and JavaScript with relative asset paths, and wor
 Run the game logic tests with:
 
 ```sh
-node test.js
+node --test test.js ui.test.js deck.test.js
 ```
 
-The draft seed (`seed.js`) supplies intended original release years, rather than relying on iTunes release dates for remasters or reissues; further year verification is needed. The experimental resolver (`node resolve-deck.js`) matches title and artist exactly against iTunes and preserves the existing deck if entries remain unresolved. The current draft deck contains 61 matched songs (1960s–1980s); iTunes rejected further requests while it was generated. The 196-song seed also covers the 1950s–2020s, but its unresolved entries are not in the deck. Stored preview URLs are not used by the app.
+The draft seed (`seed.js`) supplies intended original release years rather than relying on remaster or reissue dates; further year verification is needed. The metadata-only resolver (`node resolve-deck.js`) requires an exact normalized title and artist match from iTunes for new entries. It caches matches and preserves existing songs if requests are blocked.
 
-The current deck is too small to guarantee a ten-card win with seven or more players; exhaustion can end the game first. The resolver reuses cached URLs and does not check whether they have expired; it needs revision before use with any licensed provider.
+The deck currently has 63 songs: 61 resolved in an earlier run and two freshly matched by title and artist. The earlier run did not retain raw match evidence, so its legacy matches have not been independently revalidated. iTunes returned HTTP 403 before more entries could be matched. The 211-song seed spans the 1960s–2020s, but the current deck covers only the 1960s–1980s. It is too small to guarantee a ten-card win with seven or more players; exhaustion can end the game first.
+
+Spotify's official search API returned HTTP 401 without an access token; no Spotify credentials were requested. The DJ gets a clearly labelled Spotify search and YouTube Music fallback search, not an asserted track match. Search results and availability are determined by those services.
 
 ## Preview and deployment notes
 
-Apple's [Search API terms](https://performance-partners.apple.com/search-api) say song previews are only for promoting store content, not for entertainment. This game does not meet that stated purpose. Spotify's [widget terms](https://developer.spotify.com/business/documentation/embeds/terms) also require written approval for games and prohibit obscuring widgets. Therefore neither service is integrated for playback; identify and obtain a source licensed for this use before publishing.
+Apple's [Search API terms](https://performance-partners.apple.com/search-api) say song previews are only for promoting store content, not for entertainment. Spotify's [widget terms](https://developer.spotify.com/business/documentation/embeds/terms) require written approval for games and prohibit obscuring widgets. Therefore no previews or embedded players are used. The DJ follows external links and uses their own music app, subject to that service's own terms and availability.
 
 In a headless Chrome test from `https://djsaunders1997.github.io`, browser `fetch` of iTunes Search returned HTTP 200; fetching a two-byte range of a returned preview returned HTTP 206 with a `cors` response. This confirms the tested request, not the availability of every track in every country.
 
-Once a suitable source and rights are secured, GitHub Pages can publish the repository's `main` branch from `/ (root)`. The site's paths are relative.
+GitHub Pages can publish the repository's `main` branch from `/ (root)`. The site's paths are relative.

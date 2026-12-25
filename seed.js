@@ -981,5 +981,280 @@ module.exports = [
     "title": "APT.",
     "artist": "ROSÉ & Bruno Mars",
     "year": 2024
+  },
+  {
+    "title": "A Change Is Gonna Come",
+    "artist": "Sam Cooke",
+    "year": 1964
+  },
+  {
+    "title": "The House That Jack Built",
+    "artist": "Aretha Franklin",
+    "year": 1968
+  },
+  {
+    "title": "I Want to Hold Your Hand",
+    "artist": "The Beatles",
+    "year": 1963
+  },
+  {
+    "title": "The Sound of Silence",
+    "artist": "Simon & Garfunkel",
+    "year": 1965
+  },
+  {
+    "title": "Gimme Shelter",
+    "artist": "The Rolling Stones",
+    "year": 1969
+  },
+  {
+    "title": "ABC",
+    "artist": "The Jackson 5",
+    "year": 1970
+  },
+  {
+    "title": "Let's Stay Together",
+    "artist": "Al Green",
+    "year": 1971
+  },
+  {
+    "title": "Superstition",
+    "artist": "Stevie Wonder",
+    "year": 1972
+  },
+  {
+    "title": "Dreams",
+    "artist": "Fleetwood Mac",
+    "year": 1977
+  },
+  {
+    "title": "Go Your Own Way",
+    "artist": "Fleetwood Mac",
+    "year": 1977
+  },
+  {
+    "title": "September",
+    "artist": "Earth, Wind & Fire",
+    "year": 1978
+  },
+  {
+    "title": "Don't Stop 'Til You Get Enough",
+    "artist": "Michael Jackson",
+    "year": 1979
+  },
+  {
+    "title": "Purple Rain",
+    "artist": "Prince",
+    "year": 1984
+  },
+  {
+    "title": "Wake Me Up Before You Go-Go",
+    "artist": "Wham!",
+    "year": 1984
+  },
+  {
+    "title": "Everybody Wants to Rule the World",
+    "artist": "Tears for Fears",
+    "year": 1985
+  },
+  {
+    "title": "The Power of Love",
+    "artist": "Huey Lewis and the News",
+    "year": 1985
+  },
+  {
+    "title": "I Wanna Dance with Somebody (Who Loves Me)",
+    "artist": "Whitney Houston",
+    "year": 1987
+  },
+  {
+    "title": "Fast Car",
+    "artist": "Tracy Chapman",
+    "year": 1988
+  },
+  {
+    "title": "Nothing Compares 2 U",
+    "artist": "Sinéad O'Connor",
+    "year": 1990
+  },
+  {
+    "title": "Losing My Religion",
+    "artist": "R.E.M.",
+    "year": 1991
+  },
+  {
+    "title": "Smells Like Teen Spirit",
+    "artist": "Nirvana",
+    "year": 1991
+  },
+  {
+    "title": "No Scrubs",
+    "artist": "TLC",
+    "year": 1999
+  },
+  {
+    "title": "Waterfalls",
+    "artist": "TLC",
+    "year": 1995
+  },
+  {
+    "title": "Torn",
+    "artist": "Natalie Imbruglia",
+    "year": 1997
+  },
+  {
+    "title": "Genie in a Bottle",
+    "artist": "Christina Aguilera",
+    "year": 1999
+  },
+  {
+    "title": "Crazy in Love",
+    "artist": "Beyoncé",
+    "year": 2003
+  },
+  {
+    "title": "Seven Nation Army",
+    "artist": "The White Stripes",
+    "year": 2003
+  },
+  {
+    "title": "Since U Been Gone",
+    "artist": "Kelly Clarkson",
+    "year": 2004
+  },
+  {
+    "title": "Rehab",
+    "artist": "Amy Winehouse",
+    "year": 2006
+  },
+  {
+    "title": "Mr. Brightside",
+    "artist": "The Killers",
+    "year": 2003
+  },
+  {
+    "title": "Rolling in the Deep",
+    "artist": "Adele",
+    "year": 2010
+  },
+  {
+    "title": "Somebody That I Used to Know",
+    "artist": "Gotye",
+    "year": 2011
+  },
+  {
+    "title": "Royals",
+    "artist": "Lorde",
+    "year": 2013
+  },
+  {
+    "title": "Uptown Funk",
+    "artist": "Mark Ronson featuring Bruno Mars",
+    "year": 2014
+  },
+  {
+    "title": "Bad Guy",
+    "artist": "Billie Eilish",
+    "year": 2019
+  },
+  {
+    "title": "drivers license",
+    "artist": "Olivia Rodrigo",
+    "year": 2021
+  },
+  {
+    "title": "As It Was",
+    "artist": "Harry Styles",
+    "year": 2022
+  },
+  {
+    "title": "Flowers",
+    "artist": "Miley Cyrus",
+    "year": 2023
+  },
+  {
+    "title": "Espresso",
+    "artist": "Sabrina Carpenter",
+    "year": 2024
+  },
+  {
+    "title": "BIRDS OF A FEATHER",
+    "artist": "Billie Eilish",
+    "year": 2024
+  },
+  {
+    "title": "I Heard It Through the Grapevine",
+    "artist": "Gladys Knight & the Pips",
+    "year": 1967
+  },
+  {
+    "title": "The Weight",
+    "artist": "The Band",
+    "year": 1968
+  },
+  {
+    "title": "Both Sides, Now",
+    "artist": "Joni Mitchell",
+    "year": 1969
+  },
+  {
+    "title": "American Woman",
+    "artist": "The Guess Who",
+    "year": 1970
+  },
+  {
+    "title": "Crocodile Rock",
+    "artist": "Elton John",
+    "year": 1972
+  },
+  {
+    "title": "Go Your Own Way",
+    "artist": "Fleetwood Mac",
+    "year": 1977
+  },
+  {
+    "title": "Heart of Glass",
+    "artist": "Blondie",
+    "year": 1978
+  },
+  {
+    "title": "Every Little Thing She Does Is Magic",
+    "artist": "The Police",
+    "year": 1981
+  },
+  {
+    "title": "Sweet Child o' Mine",
+    "artist": "Guns N' Roses",
+    "year": 1987
+  },
+  {
+    "title": "Nothing Compares 2 U",
+    "artist": "Sinéad O'Connor",
+    "year": 1990
+  },
+  {
+    "title": "Killing Me Softly with His Song",
+    "artist": "Fugees",
+    "year": 1996
+  },
+  {
+    "title": "Umbrella",
+    "artist": "Rihanna",
+    "year": 2007
+  },
+  {
+    "title": "Chasing Pavements",
+    "artist": "Adele",
+    "year": 2008
+  },
+  {
+    "title": "We Found Love",
+    "artist": "Rihanna featuring Calvin Harris",
+    "year": 2011
+  },
+  {
+    "title": "Heat Waves",
+    "artist": "Glass Animals",
+    "year": 2020
   }
 ];

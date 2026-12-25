@@ -29,7 +29,8 @@
     assert(Array.isArray(players) && players.length >= 2 && players.length <= 10, "Game requires 2–10 players");
     assert(Array.isArray(cards) && cards.length >= players.length, "Deck must contain at least one card per player");
     const names = players.map((p, i) => typeof p === "string" ? p : (p && p.name) || `Player ${i + 1}`);
-    assert(names.every((n) => String(n).trim()) && new Set(names.map(norm)).size === names.length, "Player names must be nonempty and unique");
+    const nameKey = (name) => String(name).normalize("NFKC").trim().toLocaleLowerCase().replace(/\s+/g, " ");
+    assert(names.every((n) => String(n).trim()) && new Set(names.map(nameKey)).size === names.length, "Player names must be nonempty and unique");
     const ids = new Set();
     const deck = cards.map((card, i) => {
       assert(card && Number.isFinite(year(card)), `Card ${i + 1} needs a numeric year`);
@@ -64,7 +65,7 @@
     const p = active(state, playerId);
     assert(!state.pending, "A song is already pending");
     assert(state.deck.length, "The deck is empty");
-    state.pending = { card: state.deck.shift(), playerId: p.id, slot: null, revealed: false };
+    state.pending = { card: state.deck.shift(), playerId: p.id, slot: null, djVisible: false };
     state.lastAction = "draw";
     return copy(state.pending.card);
   }
@@ -109,6 +110,7 @@
   function place(state, playerId, index) {
     const p = active(state, playerId);
     assert(state.pending && state.pending.playerId === p.id, "No drawn song to place");
+    assert(!state.pending.djVisible, "Hide the DJ screen before placing");
     assert(!state.pending.challenge, "Cannot change a challenged placement");
     assert(Number.isInteger(index) && index >= 0 && index <= p.timeline.length, "Invalid timeline slot");
     state.pending.slot = index;
@@ -167,9 +169,10 @@
     const titleOK = answerMatches(title, state.pending.card.title, aliases.title || []);
     const artistOK = answerMatches(artist, state.pending.card.artist, aliases.artist || []);
     const correct = titleOK && artistOK;
-    if (correct) p.tokens = Math.min(5, p.tokens + 1);
+    const tokenAwarded = correct && p.tokens < 5;
+    if (tokenAwarded) p.tokens++;
     state.pending.guess = { titleOK, artistOK, correct };
-    return { titleOK, artistOK, correct, tokens: p.tokens };
+    return { titleOK, artistOK, correct, tokenAwarded, tokens: p.tokens };
   }
   function endByExhaustion(state) {
     if (state.phase !== "playing" || state.deck.length || state.pending) return;
@@ -184,6 +187,21 @@
     return !!state.pending && fits(p.timeline, state.pending.card, index);
   }
   function normalizeAnswer(value) { return norm(value); }
+  function showDJ(state) {
+    active(state);
+    assert(state.pending, "No song to show");
+    state.pending.djVisible = true;
+  }
+  function hideDJ(state) {
+    active(state);
+    assert(state.pending, "No song to hide");
+    state.pending.djVisible = false;
+  }
+  function djDetails(state) {
+    if (state.phase !== "playing" || !state.pending || !state.pending.djVisible) return null;
+    const {title, artist, storeUrl, spotifyUrl, youtubeUrl} = state.pending.card;
+    return {title, artist, storeUrl, spotifyUrl, youtubeUrl};
+  }
   function distance(a, b) {
     const row = Array.from({ length: b.length + 1 }, (_, i) => i);
     for (let i = 1; i <= a.length; i++) {
@@ -210,7 +228,7 @@
   }
   return {
     setup, draw, skip, buy, place, challenge, reveal, guess, validate,
-    normalizeAnswer, answerMatches, currentPlayer: (state) => active(state),
+    normalizeAnswer, answerMatches, showDJ, hideDJ, djDetails, currentPlayer: (state) => active(state),
     setTargetCards, endByExhaustion, DEFAULT_TOKENS, DEFAULT_TARGET
   };
 });

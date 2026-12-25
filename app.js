@@ -14,7 +14,7 @@
       <div class="eyebrow">Pass the phone · Play together</div>
       <h1>Put the music<br>in its place.</h1>
       <p>Listen to a song, place it in time, and race your friends to ten cards.</p>
-      <p class="notice"><strong>Prototype only:</strong> Music playback is disabled until a source licensed for this game is available.</p>
+      <p class="notice"><strong>DJ mode:</strong> One person privately opens each song, plays it in their own music app, then hides it before passing the phone back.</p>
       <form id="setup" class="panel">
         <h2>Who's playing?</h2>
         <label for="count">Number of players</label>
@@ -24,7 +24,7 @@
         <div class="actions"><button type="submit">Start the game →</button></div>
       </form>
       <details class="panel"><summary>How to play</summary>
-        <p>Each player starts with a song and two tokens. Listen, choose a slot, then reveal. Place ten songs to win. A correct title and artist earns a token; spend tokens to skip, challenge or buy a card.</p>
+        <p>The DJ privately taps “DJ only”, plays the song in their own app or on another device, and hides the details before handing the phone back. Players listen, choose a slot, then reveal. Place ten songs to win. A correct title and artist earns a token; spend tokens to skip, challenge or buy a card. The DJ must not compete on a song they have seen.</p>
       </details>
     </section>`;
     const count = document.getElementById('count');
@@ -77,10 +77,11 @@
     </section>`).join('');
   }
 
-  function audioMarkup() {
+  function djMarkup() {
     return `<div class="hidden-card">
-      <div class="eyebrow">Mystery song</div><strong>Listen closely ♫</strong>
-      <p class="notice">Music playback is disabled: a source licensed for use in this game is required.</p>
+      <div class="eyebrow">Mystery song</div><strong>Pass to the DJ ♫</strong>
+      <p>Players look away. The DJ opens the song privately and plays it in their own music app.</p>
+      <button class="secondary" data-action="show-dj">DJ only — tap to see song to play</button>
     </div>`;
   }
 
@@ -115,11 +116,28 @@
     }
     const active = game.players[game.currentPlayer];
     const pending = game.pending;
+    if (pending.djVisible) {
+      const card = GameLogic.djDetails(game);
+      const query = encodeURIComponent(`${card.title} ${card.artist}`);
+      const spotifyTrack = card.spotifyUrl && /^https:\/\/open\.spotify\.com\/track\/[a-zA-Z0-9]+(?:\?.*)?$/i.test(card.spotifyUrl);
+      const spotifyUrl = spotifyTrack ? card.spotifyUrl : `https://open.spotify.com/search/${query}`;
+      const youtubeUrl = card.youtubeUrl && /^https:\/\/(?:www\.)?(?:youtube\.com|music\.youtube\.com)\/(?:watch\?|results\?|search\?)/i.test(card.youtubeUrl)
+        ? card.youtubeUrl : `https://music.youtube.com/search?q=${query}`;
+      const storeLink = card.storeUrl && /^https:\/\/(?:music|itunes)\.apple\.com\//i.test(card.storeUrl)
+        ? `<a class="external-link" target="_blank" rel="noopener noreferrer" href="${escape(card.storeUrl)}">Open in Apple Music ↗</a>` : '';
+      root.innerHTML = `<section class="panel dj-private"><div class="eyebrow">DJ only · players look away</div>
+        <h1>Play this song</h1><p class="dj-song">${escape(card.title)}<br><span>${escape(card.artist)}</span></p>
+        <p>Play it in your own app or on another device. Don't reveal the answer to players.</p>
+        <div class="actions"><a class="external-link" target="_blank" rel="noopener noreferrer" href="${escape(spotifyUrl)}">${spotifyTrack ? 'Open in Spotify' : 'Search Spotify'} ↗</a>
+          <a class="external-link" target="_blank" rel="noopener noreferrer" href="${escape(youtubeUrl)}">Search YouTube Music ↗</a>${storeLink}</div>
+        <div class="actions"><button data-action="hide-dj">Hide song &amp; return to players</button></div></section>`;
+      return;
+    }
     const placed = pending.slot !== null;
     root.innerHTML = `<div class="eyebrow">Original mode · turn ${game.turn}</div><h1>${escape(active.name)}'s turn</h1>
       <p>${game.deck.length} songs left · First to 10 cards wins</p>
       ${message ? `<p class="notice" role="status">${escape(message)}</p>` : ''}
-      ${audioMarkup(pending.card)}
+      ${djMarkup()}
       <section class="panel"><h2>${placed ? 'Challenge or reveal' : 'Pick your place in time'}</h2>
         ${placed ? `<p>${escape(active.name)} chose slot ${pending.slot + 1}. Another player can challenge a different slot before revealing.</p>` :
           `<p>Tap a slot in your timeline below, then lock it in.</p>
@@ -153,6 +171,8 @@
     try {
       if (action === 'restart') { message = ''; setup(); return; }
       if (action === 'next') { result = null; message = ''; resetTurn(); GameLogic.draw(game); render(); return; }
+      if (action === 'show-dj') { GameLogic.showDJ(game); render(); return; }
+      if (action === 'hide-dj') { GameLogic.hideDJ(game); render(); return; }
       if (action === 'slot') selected = Number(button.dataset.slot);
       if (action === 'challenge-slot') {
         const index = Number(button.dataset.slot);
@@ -177,7 +197,7 @@
         const outcome = GameLogic.reveal(game);
         result = `${outcome.card.year} · ${outcome.card.title} — ${outcome.card.artist}. ` +
           (outcome.correct ? 'Correct placement!' : outcome.stolen ? 'Wrong placement — the challenger steals the card!' : 'Wrong placement — card discarded.') +
-          (guess ? (guess.correct ? ' Title and artist correct: +1 token (maximum 5).' : ' Title and artist guess not both correct.') : '');
+          (guess ? (guess.correct ? (guess.tokenAwarded ? ' Title and artist correct: +1 token.' : ' Title and artist correct — already at the 5-token maximum.') : ' Title and artist guess not both correct.') : '');
       }
       render();
     } catch (error) { message = error.message; render(); }

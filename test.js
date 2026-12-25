@@ -15,6 +15,7 @@ test("setup validates player counts and names", () => {
   const s = make();
   assert.equal(s.targetCards, 10); assert.equal(s.players[0].tokens, 2);
   assert.equal(s.players[0].timeline.length, 1);
+  assert.equal(G.setup(["美咲", "太郎"], [card(1), card(2), card(3)]).players.length, 2);
 });
 test("ten players receive starting cards", () => {
   const s = G.setup(Array.from({length: 10}, (_, i) => `P${i}`), Array.from({length: 11}, (_, i) => card(i)));
@@ -79,7 +80,8 @@ test("only other player can challenge a different slot with a token", () => {
 });
 test("fuzzy matching, cap, and one guess per song", () => {
   const s = make(); pending(s); s.players[0].tokens = 5;
-  assert.equal(G.guess(s, 0, "Test Son", "Test Artist").correct, true);
+  const result = G.guess(s, 0, "Test Son", "Test Artist");
+  assert.equal(result.correct, true); assert.equal(result.tokenAwarded, false);
   assert.equal(s.players[0].tokens, 5); assert.throws(() => G.guess(s, 0, "Test Song", "Test Artist"), /already/);
   assert.equal(G.answerMatches("Beyonce", "Beyoncé"), true);
   assert.equal(G.answerMatches("", ""), false);
@@ -87,6 +89,10 @@ test("fuzzy matching, cap, and one guess per song", () => {
 test("incorrect guess earns no token", () => {
   const s = make(); pending(s); assert.equal(G.guess(s, 0, "wrong", "Test Artist").correct, false);
   assert.equal(s.players[0].tokens, 2);
+});
+test("correct guess reports an actually awarded token", () => {
+  const s = make(); pending(s); const guess = G.guess(s, 0, "Test Song", "Test Artist");
+  assert.equal(guess.tokenAwarded, true); assert.equal(s.players[0].tokens, 3);
 });
 test("buy wins immediately", () => {
   const s = make({targetCards: 3}); pending(s); s.players[0].tokens = 3;
@@ -109,4 +115,23 @@ test("last card resolves before exhaustion and leaders win", () => {
 test("exhausted deck can end in a tie", () => {
   const s = G.setup(["A", "B"], [card(1), card(2)]);
   assert.equal(s.phase, "ended"); assert.deepEqual(s.tied, [0,1]);
+});
+test("DJ metadata is hidden, deliberately shown, then hidden again", () => {
+  const s = make(); pending(s);
+  assert.equal(G.djDetails(s), null);
+  G.showDJ(s);
+  assert.deepEqual(G.djDetails(s), {title: "Test Song", artist: "Test Artist", storeUrl: undefined, spotifyUrl: undefined, youtubeUrl: undefined});
+  assert.equal("year" in G.djDetails(s), false);
+  assert.throws(() => G.place(s, 0, 1), /Hide the DJ screen/);
+  G.hideDJ(s);
+  assert.equal(G.djDetails(s), null);
+  G.place(s, 0, 1);
+  assert.equal(G.reveal(s).card.id, "pending");
+  assert.equal(G.djDetails(s), null);
+});
+test("DJ visibility resets when skipping and between turns", () => {
+  const s = make(); pending(s); G.showDJ(s); G.hideDJ(s); G.skip(s);
+  assert.equal(G.djDetails(s), null); assert.equal(s.pending.djVisible, false);
+  G.showDJ(s); G.hideDJ(s); G.place(s, 0, 0); G.reveal(s); G.draw(s);
+  assert.equal(G.djDetails(s), null); assert.equal(s.pending.djVisible, false);
 });

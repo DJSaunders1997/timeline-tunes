@@ -7,6 +7,9 @@ The engine mutates the passed state; it has no UI dependencies.
   `random`, `tokens`, and `targetCards` support testing; defaults are 2 tokens
   and a 10-card win target.
 - `draw(state)` draws a hidden card into `state.pending.card`.
+- `showDJ(state)`, `djDetails(state)` and `hideDJ(state)` control the private
+  DJ screen. Details are null unless the DJ screen is explicitly open, and
+  placing is blocked until it is hidden again. Year is never in DJ details.
 - `skip(state)` spends one token, discards that card and draws another on the
   same turn. `boughtThisTurn` is preserved.
 - `buy(state)` spends three tokens before placement and immediately inserts
