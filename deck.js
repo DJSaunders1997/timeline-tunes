@@ -309,14 +309,16 @@ window.DECK =
     "artist": "Bob Dylan",
     "year": 1965,
     "spotifySearchUrl": "https://open.spotify.com/search/Like%20a%20Rolling%20Stone%20Bob%20Dylan",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Like%20a%20Rolling%20Stone%20Bob%20Dylan"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Like%20a%20Rolling%20Stone%20Bob%20Dylan",
+    "spotifyTrackUrl": "https://open.spotify.com/track/3AhXZa8sUQht0UEdBJgpGc"
   },
   {
     "title": "The Sound of Silence",
     "artist": "Simon & Garfunkel",
     "year": 1964,
     "spotifySearchUrl": "https://open.spotify.com/search/The%20Sound%20of%20Silence%20Simon%20%26%20Garfunkel",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=The%20Sound%20of%20Silence%20Simon%20%26%20Garfunkel"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=The%20Sound%20of%20Silence%20Simon%20%26%20Garfunkel",
+    "spotifyTrackUrl": "https://open.spotify.com/track/7eQUgarLukHLkZaO1mxtab"
   },
   {
     "title": "Bridge over Troubled Water",

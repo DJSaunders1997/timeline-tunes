@@ -1537,14 +1537,30 @@
       }
     },
     "Like a Rolling Stone\u0000Bob Dylan\u00001965": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/3AhXZa8sUQht0UEdBJgpGc",
+      "title": "Like a Rolling Stone",
+      "artist": "Bob Dylan",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Like a Rolling Stone",
+      "evidence": {
+        "heading": "Like a Rolling Stone - Spotify",
+        "snippet": "Bob Dylan · 1965 · Spotify indexed result",
+        "year": 1965
+      }
     },
     "The Sound of Silence\u0000Simon & Garfunkel\u00001964": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/7eQUgarLukHLkZaO1mxtab",
+      "title": "The Sound of Silence",
+      "artist": "Simon & Garfunkel",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "The Sound of Silence",
+      "evidence": {
+        "heading": "The Sound of Silence - Spotify",
+        "snippet": "Simon & Garfunkel · 1964 · Spotify indexed result",
+        "year": 1964
+      }
     },
     "Bridge over Troubled Water\u0000Simon & Garfunkel\u00001970": {
       "status": "validated",
