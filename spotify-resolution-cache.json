@@ -716,24 +716,56 @@
       }
     },
     "Born to Be Wild\u0000Steppenwolf\u00001968": {
-      "status": "oembed-mismatch",
-      "candidate": "https://open.spotify.com/track/3lN8PP6R2IxbLP05QpYXng",
-      "oembedTitle": "Born To Be Wild - Single Version"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/7svNJ06b063xDfogCQOEeZ",
+      "title": "Born to Be Wild",
+      "artist": "Steppenwolf",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Born To Be Wild",
+      "evidence": {
+        "heading": "Born to Be Wild - Spotify",
+        "snippet": "Steppenwolf · 1968 · Spotify indexed result",
+        "year": 1968
+      }
     },
     "Fortunate Son\u0000Creedence Clearwater Revival\u00001969": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/4BP3uh0hFLFRb5cjsgLqDh",
+      "title": "Fortunate Son",
+      "artist": "Creedence Clearwater Revival",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Fortunate Son",
+      "evidence": {
+        "heading": "Fortunate Son - Spotify",
+        "snippet": "Creedence Clearwater Revival · 1969 · Spotify indexed result",
+        "year": 1969
+      }
     },
     "Come and Get Your Love\u0000Redbone\u00001973": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/7GVUmCP00eSsqc4tzj1sDD",
+      "title": "Come and Get Your Love",
+      "artist": "Redbone",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Come and Get Your Love - Single Version",
+      "evidence": {
+        "heading": "Come and Get Your Love - Spotify",
+        "snippet": "Redbone · 1973 · Spotify indexed result",
+        "year": 1973
+      }
     },
     "Paranoid\u0000Black Sabbath\u00001970": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/3L8WgDYS5TtwbyxOPSAiFf",
+      "title": "Paranoid",
+      "artist": "Black Sabbath",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Paranoid",
+      "evidence": {
+        "heading": "Paranoid - Spotify",
+        "snippet": "Black Sabbath · 1970 · Spotify indexed result",
+        "year": 1970
+      }
     },
     "Stairway to Heaven\u0000Led Zeppelin\u00001971": {
       "status": "validated",
@@ -834,19 +866,43 @@
       }
     },
     "That's the Way (I Like It)\u0000KC & The Sunshine Band\u00001975": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/2lYe3AhO4dJhBMsvk9uBkw",
+      "title": "That's the Way (I Like It)",
+      "artist": "KC & The Sunshine Band",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "That's the Way (I Like It)",
+      "evidence": {
+        "heading": "That's the Way (I Like It) - Spotify",
+        "snippet": "KC & The Sunshine Band · 1975 · Spotify indexed result",
+        "year": 1975
+      }
     },
     "More Than a Feeling\u0000Boston\u00001976": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/3gLyRQxbINC8QW34XQteTn",
+      "title": "More Than a Feeling",
+      "artist": "Boston",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "More Than a Feeling",
+      "evidence": {
+        "heading": "More Than a Feeling - Spotify",
+        "snippet": "Boston · 1976 · Spotify indexed result",
+        "year": 1976
+      }
     },
     "We Are the Champions\u0000Queen\u00001977": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/4kzvAGJirpZ9ethvKZdJtg",
+      "title": "We Are the Champions",
+      "artist": "Queen",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "We Are The Champions",
+      "evidence": {
+        "heading": "We Are the Champions - Spotify",
+        "snippet": "Queen · 1977 · Spotify indexed result",
+        "year": 1977
+      }
     },
     "Mr. Blue Sky\u0000Electric Light Orchestra\u00001977": {
       "status": "validated",
@@ -933,24 +989,56 @@
       }
     },
     "Crazy Little Thing Called Love\u0000Queen\u00001979": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/0zmATQHeke0zSrPXM3JftH",
+      "title": "Crazy Little Thing Called Love",
+      "artist": "Queen",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Crazy Little Thing Called Love",
+      "evidence": {
+        "heading": "Crazy Little Thing Called Love - Spotify",
+        "snippet": "Queen · 1979 · Spotify indexed result",
+        "year": 1979
+      }
     },
     "Tainted Love\u0000Soft Cell\u00001981": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/58E1XVmZTODC67YNjneuXM",
+      "title": "Tainted Love",
+      "artist": "Soft Cell",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Tainted Love",
+      "evidence": {
+        "heading": "Tainted Love - Spotify",
+        "snippet": "Soft Cell · 1981 · Spotify indexed result",
+        "year": 1981
+      }
     },
     "Don't You Want Me\u0000The Human League\u00001981": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/3L7RtEcu1Hw3OXrpnthngx",
+      "title": "Don't You Want Me",
+      "artist": "The Human League",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Don't You Want Me",
+      "evidence": {
+        "heading": "Don't You Want Me - Spotify",
+        "snippet": "The Human League · 1981 · Spotify indexed result",
+        "year": 1981
+      }
     },
     "Come On Eileen\u0000Dexys Midnight Runners\u00001982": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/3MrWxJaD2AT0W9DjWF64Vm",
+      "title": "Come On Eileen",
+      "artist": "Dexys Midnight Runners",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Come On Eileen",
+      "evidence": {
+        "heading": "Come On Eileen - Spotify",
+        "snippet": "Dexys Midnight Runners · 1982 · Spotify indexed result",
+        "year": 1982
+      }
     },
     "1999\u0000Prince\u00001982": {
       "status": "validated",
@@ -1037,14 +1125,30 @@
       }
     },
     "Walk This Way\u0000Run-D.M.C.\u00001986": {
-      "status": "unresolved",
-      "reason": "title mismatch",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/7s1zuCFsLb4ne97U3Hd6J3",
+      "title": "Walk This Way",
+      "artist": "Run-D.M.C.",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Walk This Way (feat. Aerosmith)",
+      "evidence": {
+        "heading": "Walk This Way - Spotify",
+        "snippet": "Run-D.M.C. · 1986 · Spotify indexed result",
+        "year": 1986
+      }
     },
     "Never Gonna Give You Up\u0000Rick Astley\u00001987": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/4PTG3Z6ehGkBFwjybzWkR8",
+      "title": "Never Gonna Give You Up",
+      "artist": "Rick Astley",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Never Gonna Give You Up",
+      "evidence": {
+        "heading": "Never Gonna Give You Up - Spotify",
+        "snippet": "Rick Astley · 1987 · Spotify indexed result",
+        "year": 1987
+      }
     },
     "With or Without You\u0000U2\u00001987": {
       "status": "validated",
@@ -1061,9 +1165,17 @@
       }
     },
     "Fast Car\u0000Tracy Chapman\u00001988": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/2M9ro2krNb7nr7HSprkEgo",
+      "title": "Fast Car",
+      "artist": "Tracy Chapman",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Fast Car",
+      "evidence": {
+        "heading": "Fast Car - Spotify",
+        "snippet": "Tracy Chapman · 1988 · Spotify indexed result",
+        "year": 1988
+      }
     },
     "One\u0000Metallica\u00001988": {
       "status": "validated",

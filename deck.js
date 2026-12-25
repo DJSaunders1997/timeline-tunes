@@ -607,28 +607,32 @@ window.DECK =
     "artist": "Steppenwolf",
     "year": 1968,
     "spotifySearchUrl": "https://open.spotify.com/search/Born%20to%20Be%20Wild%20Steppenwolf",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Born%20to%20Be%20Wild%20Steppenwolf"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Born%20to%20Be%20Wild%20Steppenwolf",
+    "spotifyTrackUrl": "https://open.spotify.com/track/7svNJ06b063xDfogCQOEeZ"
   },
   {
     "title": "Fortunate Son",
     "artist": "Creedence Clearwater Revival",
     "year": 1969,
     "spotifySearchUrl": "https://open.spotify.com/search/Fortunate%20Son%20Creedence%20Clearwater%20Revival",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Fortunate%20Son%20Creedence%20Clearwater%20Revival"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Fortunate%20Son%20Creedence%20Clearwater%20Revival",
+    "spotifyTrackUrl": "https://open.spotify.com/track/4BP3uh0hFLFRb5cjsgLqDh"
   },
   {
     "title": "Come and Get Your Love",
     "artist": "Redbone",
     "year": 1973,
     "spotifySearchUrl": "https://open.spotify.com/search/Come%20and%20Get%20Your%20Love%20Redbone",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Come%20and%20Get%20Your%20Love%20Redbone"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Come%20and%20Get%20Your%20Love%20Redbone",
+    "spotifyTrackUrl": "https://open.spotify.com/track/7GVUmCP00eSsqc4tzj1sDD"
   },
   {
     "title": "Paranoid",
     "artist": "Black Sabbath",
     "year": 1970,
     "spotifySearchUrl": "https://open.spotify.com/search/Paranoid%20Black%20Sabbath",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Paranoid%20Black%20Sabbath"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Paranoid%20Black%20Sabbath",
+    "spotifyTrackUrl": "https://open.spotify.com/track/3L8WgDYS5TtwbyxOPSAiFf"
   },
   {
     "title": "Stairway to Heaven",
@@ -691,21 +695,24 @@ window.DECK =
     "artist": "KC & The Sunshine Band",
     "year": 1975,
     "spotifySearchUrl": "https://open.spotify.com/search/That's%20the%20Way%20(I%20Like%20It)%20KC%20%26%20The%20Sunshine%20Band",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=That's%20the%20Way%20(I%20Like%20It)%20KC%20%26%20The%20Sunshine%20Band"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=That's%20the%20Way%20(I%20Like%20It)%20KC%20%26%20The%20Sunshine%20Band",
+    "spotifyTrackUrl": "https://open.spotify.com/track/2lYe3AhO4dJhBMsvk9uBkw"
   },
   {
     "title": "More Than a Feeling",
     "artist": "Boston",
     "year": 1976,
     "spotifySearchUrl": "https://open.spotify.com/search/More%20Than%20a%20Feeling%20Boston",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=More%20Than%20a%20Feeling%20Boston"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=More%20Than%20a%20Feeling%20Boston",
+    "spotifyTrackUrl": "https://open.spotify.com/track/3gLyRQxbINC8QW34XQteTn"
   },
   {
     "title": "We Are the Champions",
     "artist": "Queen",
     "year": 1977,
     "spotifySearchUrl": "https://open.spotify.com/search/We%20Are%20the%20Champions%20Queen",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=We%20Are%20the%20Champions%20Queen"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=We%20Are%20the%20Champions%20Queen",
+    "spotifyTrackUrl": "https://open.spotify.com/track/4kzvAGJirpZ9ethvKZdJtg"
   },
   {
     "title": "Mr. Blue Sky",
@@ -760,28 +767,32 @@ window.DECK =
     "artist": "Queen",
     "year": 1979,
     "spotifySearchUrl": "https://open.spotify.com/search/Crazy%20Little%20Thing%20Called%20Love%20Queen",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Crazy%20Little%20Thing%20Called%20Love%20Queen"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Crazy%20Little%20Thing%20Called%20Love%20Queen",
+    "spotifyTrackUrl": "https://open.spotify.com/track/0zmATQHeke0zSrPXM3JftH"
   },
   {
     "title": "Tainted Love",
     "artist": "Soft Cell",
     "year": 1981,
     "spotifySearchUrl": "https://open.spotify.com/search/Tainted%20Love%20Soft%20Cell",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Tainted%20Love%20Soft%20Cell"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Tainted%20Love%20Soft%20Cell",
+    "spotifyTrackUrl": "https://open.spotify.com/track/58E1XVmZTODC67YNjneuXM"
   },
   {
     "title": "Don't You Want Me",
     "artist": "The Human League",
     "year": 1981,
     "spotifySearchUrl": "https://open.spotify.com/search/Don't%20You%20Want%20Me%20The%20Human%20League",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Don't%20You%20Want%20Me%20The%20Human%20League"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Don't%20You%20Want%20Me%20The%20Human%20League",
+    "spotifyTrackUrl": "https://open.spotify.com/track/3L7RtEcu1Hw3OXrpnthngx"
   },
   {
     "title": "Come On Eileen",
     "artist": "Dexys Midnight Runners",
     "year": 1982,
     "spotifySearchUrl": "https://open.spotify.com/search/Come%20On%20Eileen%20Dexys%20Midnight%20Runners",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Come%20On%20Eileen%20Dexys%20Midnight%20Runners"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Come%20On%20Eileen%20Dexys%20Midnight%20Runners",
+    "spotifyTrackUrl": "https://open.spotify.com/track/3MrWxJaD2AT0W9DjWF64Vm"
   },
   {
     "title": "1999",
@@ -836,14 +847,16 @@ window.DECK =
     "artist": "Run-D.M.C.",
     "year": 1986,
     "spotifySearchUrl": "https://open.spotify.com/search/Walk%20This%20Way%20Run-D.M.C.",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Walk%20This%20Way%20Run-D.M.C."
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Walk%20This%20Way%20Run-D.M.C.",
+    "spotifyTrackUrl": "https://open.spotify.com/track/7s1zuCFsLb4ne97U3Hd6J3"
   },
   {
     "title": "Never Gonna Give You Up",
     "artist": "Rick Astley",
     "year": 1987,
     "spotifySearchUrl": "https://open.spotify.com/search/Never%20Gonna%20Give%20You%20Up%20Rick%20Astley",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Never%20Gonna%20Give%20You%20Up%20Rick%20Astley"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Never%20Gonna%20Give%20You%20Up%20Rick%20Astley",
+    "spotifyTrackUrl": "https://open.spotify.com/track/4PTG3Z6ehGkBFwjybzWkR8"
   },
   {
     "title": "With or Without You",
@@ -858,7 +871,8 @@ window.DECK =
     "artist": "Tracy Chapman",
     "year": 1988,
     "spotifySearchUrl": "https://open.spotify.com/search/Fast%20Car%20Tracy%20Chapman",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Fast%20Car%20Tracy%20Chapman"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Fast%20Car%20Tracy%20Chapman",
+    "spotifyTrackUrl": "https://open.spotify.com/track/2M9ro2krNb7nr7HSprkEgo"
   },
   {
     "title": "One",
