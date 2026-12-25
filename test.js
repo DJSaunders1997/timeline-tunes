@@ -108,6 +108,14 @@ test("invalid slots and repeated draws are rejected", () => {
   assert.throws(() => G.place(s, -1), /Invalid slot/);
   assert.throws(() => G.reveal(s, "", ""), /Choose a slot/);
 });
+test("exact year scores one point and wrong or blank year does not", () => {
+  const s = make(); G.draw(s); G.place(s, 1);
+  const card = s.pending.card;
+  assert.equal(G.reveal(s, "", "", String(card.year)).year, 1);
+  G.draw(s); G.place(s, 1);
+  const next = s.pending.card;
+  assert.equal(G.reveal(s, "", "", String(next.year + 1)).year, 0);
+});
 for (const [given, expected] of [
   ["pokerface", "Poker Face"], ["beatles", "The Beatles"],
   ["bohemian", "Bohemian Rhapsody"],

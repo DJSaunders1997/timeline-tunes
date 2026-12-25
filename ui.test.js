@@ -103,7 +103,7 @@ test("reveal displays three-point breakdown, then Next song", () => {
   const h = harness(); h.click("start"); const card = h.state().pending.card;
   h.click("play"); h.click("slot", {slot: "1"});
   h.input("guess-title", card.title); h.input("guess-artist", card.artist); h.click("reveal");
-  assert.match(h.root.innerHTML, /\+1 time · \+1 artist · \+1 song = 3 pts/);
+  assert.match(h.root.innerHTML, /\+1 time · \+0 year · \+1 artist · \+1 song = 3 pts/);
   assert.match(h.root.innerHTML, new RegExp(`Song: “${card.title}” → ${card.title} ✓`));
   assert.match(h.root.innerHTML, new RegExp(`Artist: “${card.artist}” → ${card.artist} ✓`));
   assert.ok(h.root.innerHTML.includes(card.title));
@@ -116,7 +116,7 @@ test("wrong placement and partial guesses show the correct breakdown", () => {
   const h = harness(); h.click("start"); const card = h.state().pending.card;
   h.click("play"); h.click("slot", {slot: "0"});
   h.input("guess-title", "unrelated"); h.input("guess-artist", card.artist); h.click("reveal");
-  assert.match(h.root.innerHTML, /\+0 time · \+1 artist · \+0 song = 1 pt/);
+  assert.match(h.root.innerHTML, /\+0 time · \+0 year · \+1 artist · \+0 song = 1 pt/);
   assert.equal(h.state().score, 1);
 });
 test("result shows blank guesses as em dashes", () => {

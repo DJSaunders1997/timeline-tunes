@@ -6,7 +6,7 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[c]);
   let game = null, phase = 'play', result = null, selected = null;
-  let titleGuess = '', artistGuess = '', popupBlocked = false, error = '';
+  let titleGuess = '', artistGuess = '', yearGuess = '', popupBlocked = false, error = '';
 
   function savedGame() {
     try {
@@ -21,7 +21,7 @@
     if (!game) return;
     try {
       window.localStorage.setItem(saveKey, JSON.stringify({
-        version: 1, game, phase, result, selected, titleGuess, artistGuess, popupBlocked
+        version: 1, game, phase, result, selected, titleGuess, artistGuess, yearGuess, popupBlocked
       }));
     } catch (_) { /* play without persistence */ }
   }
@@ -52,7 +52,7 @@
   }
   function resetSong() {
     phase = 'play'; result = null; selected = null;
-    titleGuess = ''; artistGuess = ''; popupBlocked = false; error = '';
+    titleGuess = ''; artistGuess = ''; yearGuess = ''; popupBlocked = false; error = '';
   }
   function setup() {
     game = null; error = '';
@@ -84,11 +84,12 @@
       root.innerHTML = `<section class="app result"><div class="result-mark ${result.correct ? '' : 'wrong'}">${result.correct ? '✓' : '✗'}</div>
         <div class="result-year">${esc(result.card.year)}</div><div class="result-song">${esc(result.card.title)}</div>
         <div class="muted">${esc(result.card.artist)}</div>
-        ${(result.guessedTitle || result.guessedArtist) ? `<div class="result-guesses">
+        ${(result.guessedTitle || result.guessedArtist || result.guessedYear) ? `<div class="result-guesses">
           ${result.guessedTitle ? `Song: “${esc(result.guessedTitle)}” → ${esc(result.card.title)} ${result.song ? '✓' : '✗'}` : ''}
           ${result.guessedArtist ? `<br>Artist: “${esc(result.guessedArtist)}” → ${esc(result.card.artist)} ${result.artist ? '✓' : '✗'}` : ''}
+          ${result.guessedYear ? `<br>Year: ${esc(result.guessedYear)} guessed → ${esc(result.card.year)} ${result.year ? '✓' : '✗'}` : ''}
         </div>` : ''}
-        <div>+${result.time} time · +${result.artist} artist · +${result.song} song = ${result.points} ${result.points === 1 ? 'pt' : 'pts'}</div>
+        <div>+${result.time} time · +${result.year} year · +${result.artist} artist · +${result.song} song = ${result.points} ${result.points === 1 ? 'pt' : 'pts'}</div>
         ${result.milestone ? '<div class="muted">10 cards — target hit, keep going?</div>' : ''}
         <button class="primary" data-action="next">Next song</button>
         ${result.milestone ? '<button class="link" data-action="restart">Play again</button>' : ''}</section>`;
@@ -105,6 +106,7 @@
           selected !== null ? `<div class="guesses">
             <input id="guess-title" maxlength="120" placeholder="Song?" aria-label="Song?" value="${esc(titleGuess)}">
             <input id="guess-artist" maxlength="120" placeholder="Artist?" aria-label="Artist?" value="${esc(artistGuess)}">
+            <input id="guess-year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Year?" aria-label="Year?" value="${esc(yearGuess)}">
           </div><button class="primary" data-action="reveal">Reveal</button>` : ''}
         ${error ? `<div class="error" role="alert">${esc(error)}</div>` : ''}
         <div class="bottom"><button class="small-button" data-action="skip">Skip song</button></div>
@@ -119,6 +121,7 @@
   root.addEventListener('input', event => {
     if (event.target.id === 'guess-title') titleGuess = event.target.value;
     if (event.target.id === 'guess-artist') artistGuess = event.target.value;
+    if (event.target.id === 'guess-year') yearGuess = event.target.value.replace(/\D/g, '').slice(0, 4);
   });
   root.addEventListener('click', event => {
     const button = event.target.closest('[data-action]');
@@ -132,7 +135,7 @@
       if (action === 'continue') {
         const saved = savedGame();
         if (!saved) { setup(); return; }
-        ({game, phase, result, selected, titleGuess, artistGuess, popupBlocked} = saved);
+        ({game, phase, result, selected, titleGuess, artistGuess, yearGuess = '', popupBlocked} = saved);
         error = ''; render(); return;
       }
       if (!game) return;
@@ -148,9 +151,10 @@
         if (card) { popupBlocked = openSong(card); phase = 'place'; }
       }
       if (action === 'reveal') {
-        result = GameLogic.reveal(game, titleGuess, artistGuess);
+        result = GameLogic.reveal(game, titleGuess, artistGuess, yearGuess);
         result.guessedTitle = titleGuess.trim();
         result.guessedArtist = artistGuess.trim();
+        result.guessedYear = yearGuess.trim();
         phase = 'result';
       }
       render();

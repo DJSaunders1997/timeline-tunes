@@ -137,19 +137,20 @@
     if (short >= 4 && short / long >= 0.65 && (compactA.includes(compactB) || compactB.includes(compactA))) return true;
     return short >= 4 && 1 - distance(compactA, compactB) / long >= 0.75;
   }
-  function reveal(state, title, artist) {
+  function reveal(state, title, artist, yearGuess) {
     playing(state);
     assert(state.pending && state.pending.slot !== null, "Choose a slot first");
     const pending = state.pending, before = state.timeline.length;
     const time = fits(state.timeline, pending.card, pending.slot) ? 1 : 0;
     const song = answerMatches(title, pending.card.title) ? 1 : 0;
     const performer = answerMatches(artist, pending.card.artist) ? 1 : 0;
+    const year = String(yearGuess == null ? "" : yearGuess).trim() === String(pending.card.year) ? 1 : 0;
     if (time) state.timeline.splice(pending.slot, 0, pending.card);
     else state.discard.push(pending.card);
-    state.score += time + performer + song;
+    state.score += time + year + performer + song;
     state.pending = null;
-    return {correct: !!time, card: copy(pending.card), time, artist: performer, song,
-      points: time + performer + song, milestone: before < 10 && state.timeline.length >= 10};
+    return {correct: !!time, card: copy(pending.card), time, year, artist: performer, song,
+      points: time + year + performer + song, milestone: before < 10 && state.timeline.length >= 10};
   }
   return {setup, draw, skip, place, reveal, answerMatches, normalizeAnswer};
 });
