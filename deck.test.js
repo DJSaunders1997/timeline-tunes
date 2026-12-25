@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const vm = require("node:vm");
 const fs = require("node:fs");
 const seed = require("./seed");
+const {validateCandidate, validateOembed} = require("./link-validation");
 const cache = JSON.parse(fs.readFileSync(require.resolve("./spotify-resolution-cache.json"), "utf8"));
 const context = {window: {}};
 vm.runInNewContext(fs.readFileSync(require.resolve("./deck.js"), "utf8"), context);
@@ -36,7 +37,10 @@ test("each decade from the 1960s to 2020s has at least 25 songs", () => {
     assert.ok(count >= 25, `${decade}s has only ${count} songs`);
   }
 });
-test("direct Spotify links, when present, use canonical track URLs", () => {
+test("direct Spotify links, when present, use canonical cache-backed URLs", () => {
+  const direct = deck.filter(card => card.spotifyTrackUrl != null);
+  assert.ok(direct.length > 0, "expected at least one validated direct link");
+  assert.equal(direct.length, Object.values(cache.entries).filter(entry => entry.status === "validated").length);
   for (const card of deck) {
     if (card.spotifyTrackUrl != null) {
       assert.match(card.spotifyTrackUrl, /^https:\/\/open\.spotify\.com\/track\/[a-zA-Z0-9]{22}$/);
@@ -45,8 +49,32 @@ test("direct Spotify links, when present, use canonical track URLs", () => {
       assert.equal(evidence.title, card.title);
       assert.equal(evidence.artist, card.artist);
       assert.equal(evidence.spotifyTrackUrl, card.spotifyTrackUrl);
+      assert.ok(evidence.evidence && evidence.evidence.heading && evidence.evidence.snippet);
     }
   }
+});
+test("candidate validation accepts studio matches and rejects versions, covers and missing artist", () => {
+  const url = "https://open.spotify.com/track/5R8dQOPq8haW94K7mgERlO";
+  const song = {title: "Poker Face", artist: "Lady Gaga", year: 2008};
+  const good = validateCandidate(song, {
+    spotifyTrackUrl: url,
+    heading: "Poker Face - Song, Lyrics, and Music Video by Lady Gaga | Spotify",
+    snippet: "Poker Face Song # Poker Face Lady Gaga • The Fame • 2008 • Music video • 3:57"
+  });
+  assert.equal(good.ok, true);
+  assert.equal(good.spotifyTrackUrl, url);
+  assert.equal(good.evidenceYear, 2008);
+  assert.equal(good.evidenceDuration, "3:57");
+  assert.equal(validateOembed(song, {title: "Poker Face"}), true);
+  for (const bad of [
+    {spotifyTrackUrl: url, heading: "Poker Face - Live at Wembley", snippet: "Lady Gaga · Song · 2009"},
+    {spotifyTrackUrl: url, heading: "Poker Face (Queen cover)", snippet: "Lady Gaga · Song · 2008"},
+    {spotifyTrackUrl: url, heading: "Poker Face - song and lyrics by Lady Gaga", snippet: "Listen to Poker Face on Spotify. Song · 2008."},
+    {spotifyTrackUrl: url, heading: "Poker Face (as made famous by Lady Gaga)", snippet: "Lady Gaga · Song · 2008"},
+    {spotifyTrackUrl: "https://evil.example/track/5R8dQOPq8haW94K7mgERlO", heading: "Poker Face", snippet: "Lady Gaga · Song · 2008"},
+    {spotifyTrackUrl: url, heading: "Poker Face (Remix)", snippet: "Lady Gaga · Song · 2008"}
+  ]) assert.equal(validateCandidate(song, bad).ok, false, JSON.stringify(bad));
+  assert.equal(validateOembed(song, {title: "Poker Face - Live"}), false);
 });
 test("known reissues and later hit years use the original release year", () => {
   for (const [title, artist, year] of [

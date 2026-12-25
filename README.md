@@ -24,7 +24,7 @@ The curated seed (`seed.js`) uses the first release year of the named artist's s
 
 The deck has **259 songs**: 35 from the 1960s, 55 from the 1970s, 39 from the 1980s, 31 from the 1990s, 30 from the 2000s, 32 from the 2010s and 37 from the 2020s. All 63 songs from the previous deck remain. To rebuild after changing the seed, run `node build-deck.js`; it deduplicates entries and generates search links without network access or audio files. Songs are curated metadata, not individually verified Spotify matches.
 
-Direct Spotify track coverage is currently **0/259**; every song falls back to a search link. Odesli's API returned HTTP 401 `PUBLIC_API_ACCESS_DEPRECATED`, and three public song.link pages returned HTTP 200 without Spotify track IDs in their returned HTML. Spotify's public oEmbed returned matching titles but no artist field for the checked candidates; Spotify's [User Guidelines](https://www.spotify.com/uk/legal/user-guidelines/) prohibit automated scraping of its pages. MusicBrainz returned HTTP 503. `node resolve-deck.js` keeps a resumable metadata-only cache and respects service limits; no credentials, audio or artwork are requested.
+Direct Spotify track coverage is currently **168/259**; the remaining songs fall back to a search link. IDs were resolved from indexed search snippets and confirmed one URL at a time with Spotify oEmbed; the resumable evidence is in `spotify-resolution-cache.json`. Odesli's API returned HTTP 401 `PUBLIC_API_ACCESS_DEPRECATED`, raw search-engine endpoints were rate-limited/challenged, and Spotify's [User Guidelines](https://www.spotify.com/uk/legal/user-guidelines/) prohibit automated scraping of its pages. No credentials, audio or artwork are requested.
 
 ## Preview and deployment notes
 
