@@ -4,9 +4,9 @@ An unofficial pass-and-play music timeline game for 2–10 players, with an exte
 
 ## Play
 
-On the shared device, players look away while a DJ taps **DJ only — tap to see song to play**. The DJ opens Spotify (or the YouTube Music fallback), selects the matching track and plays it in their own app or on another device. They then tap **Hide song & return to players**, and hand the device back. The DJ must not compete or challenge on a song they have seen. Spotify search links are searches, not verified track links; check the song before playing it.
+On the shared device, players look away while a DJ taps **Play song (DJ)**. Spotify search opens; the DJ selects the matching track and plays it in their own app or on another device. Back in the game, choose a slot and tap **Reveal**. The DJ must not compete or challenge on a song they have seen. Spotify search links are searches, not verified track links; check the song before playing it.
 
-By default, the DJ-only reveal tap opens Spotify search automatically. Turn off **Auto-open Spotify search for DJ** during setup to use the manual links only; the preference is saved on this device when browser storage is available. The **Skip · 1 token · DJ only** tap also opens the replacement song when enabled, so pass the device to the DJ first. If a browser blocks a popup, use the manual Spotify or YouTube Music link on the DJ screen.
+The **Tokens** button opens Skip, Challenge, Buy card and Name it. Skip also opens the replacement song, so pass the device to the DJ first. If a browser blocks a popup, manual Spotify and YouTube Music links are in Tokens.
 
 Each player starts with two tokens and one revealed song. On your turn, listen and choose where it belongs in your timeline. Optionally guess both title and artist to earn a token (maximum five). Same-year neighbours count as correct on either side.
 
@@ -15,7 +15,7 @@ Each player starts with two tokens and one revealed song. On your turn, listen a
 - Once per turn before placing, spend three tokens to buy a revealed card for your own timeline.
 - First to ten cards wins. If the deck runs out, the game ends and the player or players with the most cards win.
 
-Original mode only. Pro, Expert, co-op and save/resume are not included. Since this is a shared device, players should take turns honestly rather than looking at source or network requests to see the hidden song.
+Original mode only. Pro, Expert and co-op are not included. Unfinished games can be continued on the same device if localStorage is available. Since this is a shared device, players should take turns honestly rather than looking at source or network requests to see the hidden song.
 
 ## Develop
 

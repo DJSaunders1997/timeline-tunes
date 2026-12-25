@@ -1,232 +1,225 @@
-/* The app keeps the current game in memory only. */
 (() => {
   'use strict';
   const root = document.getElementById('app');
-  const escape = value => String(value).replace(/[&<>"']/g, c => ({
+  const saveKey = 'timeline-tunes-game-v1';
+  const esc = value => String(value).replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[c]);
-  let game;
-  let message = '';
-  const settingKey = 'timeline-tunes-auto-open-spotify';
-  let autoOpenSpotify = true;
-  try { autoOpenSpotify = window.localStorage.getItem(settingKey) !== 'false'; } catch (_) { /* storage is optional */ }
+  let game = null, phase = 'play', sheet = '', result = null, selected = null;
+  let titleGuess = '', artistGuess = '', draftTitle = '', draftArtist = '', challenger = null, bought = null;
+  let count = 2, names = [], error = '';
 
-  function spotifySearch(card) {
-    return `https://open.spotify.com/search/${encodeURIComponent(`${card.title} ${card.artist}`)}`;
+  function savedGame() {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(saveKey));
+      if (saved && saved.version === 1 && saved.game &&
+          Array.isArray(saved.game.players) && saved.game.players.length >= 2 &&
+          Array.isArray(saved.game.deck)) return saved;
+    } catch (_) { /* storage is optional */ }
+    return null;
   }
-  function openSpotifyForDJ(card) {
-    if (!autoOpenSpotify || !card) return;
-    try { window.open(spotifySearch(card), '_blank', 'noopener,noreferrer'); } catch (_) { /* manual links remain available */ }
+  function save() {
+    if (!game) return;
+    try {
+      window.localStorage.setItem(saveKey, JSON.stringify({
+        version: 1, game, phase, result, selected, titleGuess, artistGuess
+      }));
+    } catch (_) { /* play without persistence */ }
   }
-
+  function clearSave() {
+    try { window.localStorage.removeItem(saveKey); } catch (_) { /* optional */ }
+  }
+  function openSong(card) {
+    if (!card) return;
+    const url = `https://open.spotify.com/search/${encodeURIComponent(`${card.title} ${card.artist}`)}`;
+    try { window.open(url, '_blank', 'noopener,noreferrer'); } catch (_) { /* manual link in Tokens */ }
+  }
+  function youtube(card) {
+    return `https://music.youtube.com/search?q=${encodeURIComponent(`${card.title} ${card.artist}`)}`;
+  }
+  function resetTurn() {
+    phase = 'play'; sheet = ''; result = null; selected = null;
+    titleGuess = ''; artistGuess = ''; draftTitle = ''; draftArtist = ''; challenger = null; bought = null; error = '';
+  }
   function setup() {
-    game = null;
-    root.innerHTML = `<section class="hero">
-      <div class="eyebrow">Pass the phone · Play together</div>
-      <h1>Put the music<br>in its place.</h1>
-      <p>Listen to a song, place it in time, and race your friends to ten cards.</p>
-      <p class="notice"><strong>DJ mode:</strong> One person privately opens each song, plays it in their own music app, then hides it before passing the phone back.</p>
-      <form id="setup" class="panel">
-        <h2>Who's playing?</h2>
-        <label for="count">Number of players</label>
-        <select id="count">${Array.from({length: 9}, (_, i) => `<option value="${i + 2}">${i + 2} players</option>`).join('')}</select>
-        <label class="setting"><input type="checkbox" id="auto-open-spotify" ${autoOpenSpotify ? 'checked' : ''}> Auto-open Spotify search for DJ</label>
-        <div id="names"></div>
+    game = null; sheet = ''; error = '';
+    const canContinue = !!savedGame();
+    root.innerHTML = `<section class="app setup">
+      <h1 class="title">Timeline <span class="accent">Tunes</span></h1>
+      <div class="count"><button type="button" class="secondary" data-action="count-down" aria-label="Fewer players" ${count <= 2 ? 'disabled' : ''}>−</button>
+      <strong>${count} players</strong>
+      <button type="button" class="secondary" data-action="count-up" aria-label="More players" ${count >= 10 ? 'disabled' : ''}>+</button></div>
+      <form id="setup"><div id="names" class="names">${Array.from({length: count}, (_, i) =>
+        `<input id="name${i}" maxlength="30" autocomplete="off" aria-label="Player ${i + 1} name" placeholder="Player ${i + 1}" value="${esc(names[i] || '')}">`).join('')}</div>
         <div id="setup-error" class="error" role="alert"></div>
-        <div class="actions"><button type="submit">Start the game →</button></div>
-      </form>
-      <details class="panel"><summary>How to play</summary>
-        <p>The DJ privately taps “DJ only”, plays the song in their own app or on another device, and hides the details before handing the phone back. Players listen, choose a slot, then reveal. Place ten songs to win. A correct title and artist earns a token; spend tokens to skip, challenge or buy a card. The DJ must not compete on a song they have seen.</p>
-      </details>
+        <button class="primary" type="submit">Start</button></form>
+      ${canContinue ? '<button class="link" data-action="continue">Continue</button>' : ''}
     </section>`;
-    const count = document.getElementById('count');
-    const names = document.getElementById('names');
-    function renderNames() {
-      const old = [...names.querySelectorAll('input')].map(input => input.value);
-      names.innerHTML = Array.from({length: Number(count.value)}, (_, i) =>
-        `<label for="name${i}">Player ${i + 1}</label><input id="name${i}" maxlength="30" autocomplete="off" value="${escape(old[i] || '')}" placeholder="Player ${i + 1}">`).join('');
-    }
-    count.addEventListener('change', renderNames);
-    renderNames();
     document.getElementById('setup').addEventListener('submit', event => {
       event.preventDefault();
-      const players = [...names.querySelectorAll('input')].map(input => input.value.trim());
-      if (players.some(name => !name)) {
-        document.getElementById('setup-error').textContent = 'Please enter a name for every player.';
-        return;
-      }
-      try { start(players); } catch (error) {
-        document.getElementById('setup-error').textContent = error.message;
-      }
+      const values = Array.from({length: count}, (_, i) => (document.getElementById(`name${i}`).value || '').trim() || `Player ${i + 1}`);
+      try {
+        game = GameLogic.setup(values, window.DECK);
+        resetTurn();
+        if (game.phase === 'playing') GameLogic.draw(game);
+        render();
+      } catch (e) { document.getElementById('setup-error').textContent = e.message; }
     });
   }
-
-  // Game rendering and event handling are below.
-  function songCard(card) {
-    return `<article class="card"><div class="year">${escape(card.year)}</div><div class="song">${escape(card.title)}</div><div class="artist">${escape(card.artist)}</div></article>`;
-  }
-
   function slotLabel(timeline, i) {
-    if (i === 0) return 'Before';
-    if (i === timeline.length) return 'After';
-    return 'Between';
+    if (i === 0) return `Before ${timeline[0].year}`;
+    if (i === timeline.length) return `After ${timeline[i - 1].year}`;
+    return `Between ${timeline[i - 1].year}–${timeline[i].year}`;
   }
-
-  function timelineMarkup(player, slots, selected, action) {
-    let html = '<div class="timeline">';
+  function timeline(player, slots, challengeSlots = false) {
+    let output = '<div class="timeline">';
     for (let i = 0; i <= player.timeline.length; i++) {
-      if (slots) html += `<button class="slot ${selected === i ? 'selected' : ''}" data-action="${action}" data-slot="${i}" aria-pressed="${selected === i}">${slotLabel(player.timeline, i)}</button>`;
-      if (i < player.timeline.length) html += songCard(player.timeline[i]);
+      if (slots) {
+        const disabled = (challengeSlots && i === selected) || (!challengeSlots && !!game.pending.challenge);
+        output += `<button type="button" class="slot ${!challengeSlots && selected === i ? 'selected' : ''}"
+          data-action="${challengeSlots ? 'challenge-slot' : 'slot'}" data-slot="${i}"
+          ${disabled ? 'disabled' : ''} aria-pressed="${!challengeSlots && selected === i}">${esc(slotLabel(player.timeline, i))}</button>`;
+      }
+      if (i < player.timeline.length) {
+        const card = player.timeline[i];
+        output += `<article class="card"><div class="year">${esc(card.year)}</div><div class="song">${esc(card.title)}</div><div class="artist">${esc(card.artist)}</div></article>`;
+      }
     }
-    return html + '</div>';
+    return output + '</div>';
   }
-
-  function playersMarkup(activeIndex, activeSlots, selected, action) {
-    return game.players.map((player, index) => `<section class="panel player ${index === activeIndex ? 'active' : ''}">
-      <div class="player-head"><h3>${escape(player.name)} ${index === activeIndex ? '· playing' : ''}</h3>
-      <span class="meta">${player.timeline.length} / 10 cards · ${player.tokens} tokens</span></div>
-      ${timelineMarkup(player, index === activeIndex && activeSlots, selected, action)}
-    </section>`).join('');
+  function tokenSheet(active) {
+    const card = game.pending.card;
+    if (sheet === 'tokens') {
+      return `<div class="sheet-backdrop"><section class="sheet open" role="dialog" aria-label="Tokens">
+        <h2>Tokens · ${active.tokens}</h2>
+        <button class="secondary" data-action="skip" ${selected !== null || active.tokens < 1 ? 'disabled' : ''}>Skip · 1</button>
+        <button class="secondary" data-action="challenge" ${selected === null || game.pending.challenge ? 'disabled' : ''}>Challenge · 1</button>
+        <button class="secondary" data-action="buy" ${selected !== null || active.tokens < 3 || game.boughtThisTurn || !game.deck.length ? 'disabled' : ''}>Buy card · 3</button>
+        <button class="secondary" data-action="guess">Name it · +1</button>
+        <a class="link" target="_blank" rel="noopener noreferrer" href="${esc(`https://open.spotify.com/search/${encodeURIComponent(`${card.title} ${card.artist}`)}`)}">Spotify ↗</a>
+        <a class="link" target="_blank" rel="noopener noreferrer" href="${esc(youtube(card))}">YouTube Music ↗</a>
+        <button class="cancel" data-action="cancel">Cancel</button>
+      </section></div>`;
+    }
+    if (sheet === 'name-title') return `<div class="sheet-backdrop"><section class="sheet" role="dialog" aria-label="Song title">
+      <h2>Song title?</h2><input id="guess-title" maxlength="120" value="${esc(draftTitle)}" aria-label="Song title">
+      <button class="primary" data-action="name-next">Next</button><button class="cancel" data-action="cancel">Cancel</button></section></div>`;
+    if (sheet === 'name-artist') return `<div class="sheet-backdrop"><section class="sheet" role="dialog" aria-label="Artist">
+      <h2>Artist?</h2><input id="guess-artist" maxlength="120" value="${esc(draftArtist)}" aria-label="Artist">
+      <button class="primary" data-action="name-done">Done</button><button class="cancel" data-action="cancel">Cancel</button></section></div>`;
+    if (sheet === 'challenge-player') return `<div class="sheet-backdrop"><section class="sheet" role="dialog" aria-label="Challenger">
+      <h2>Who's challenging?</h2>${game.players.filter(p => p.id !== active.id).map(p =>
+        `<button class="secondary" data-action="challenge-player" data-player="${p.id}" ${p.tokens < 1 ? 'disabled' : ''}>${esc(p.name)} · ${p.tokens} tokens</button>`).join('')}
+      <button class="cancel" data-action="cancel">Cancel</button></section></div>`;
+    if (sheet === 'bought') return `<div class="sheet-backdrop"><section class="sheet" role="dialog" aria-label="Bought card">
+      <h2>${esc(bought.year)}</h2><div class="result-song">${esc(bought.title)}</div><div class="muted">${esc(bought.artist)}</div>
+      <button class="primary" data-action="cancel">Done</button></section></div>`;
+    return '';
   }
-
-  function djMarkup() {
-    return `<div class="hidden-card">
-      <div class="eyebrow">Mystery song</div><strong>Pass to the DJ ♫</strong>
-      <p>Players look away. The DJ opens the song privately and plays it in their own music app.</p>
-      <button class="secondary" data-action="show-dj">DJ only — tap to see song to play</button>
-    </div>`;
+  function finishGame() {
+    const winners = game.winner !== null ? [game.players[game.winner]] : game.tied.map(id => game.players[id]);
+    const lastCard = result ? result.card : bought;
+    root.innerHTML = `<section class="app result"><div class="result-mark">★</div>
+      <h1>${winners.map(p => esc(p.name)).join(' & ') || 'Game over'}!</h1>
+      ${lastCard ? `<div class="result-year">${esc(lastCard.year)}</div><div class="result-song">${esc(lastCard.title)}</div><div class="muted">${esc(lastCard.artist)}</div>` : ''}
+      <button class="primary" data-action="restart">Play again</button></section>`;
+    clearSave();
   }
-
-  let selected = null, challenger = '', challengeSlot = null, guessTitle = '', guessArtist = '';
-  let result = null;
-  const resetTurn = () => { selected = null; challenger = ''; challengeSlot = null; guessTitle = ''; guessArtist = ''; };
-
-  function start(players) {
-    if (!Array.isArray(window.DECK) || !window.DECK.length) throw new Error('The song deck could not be loaded.');
-    game = GameLogic.setup(players, window.DECK);
-    result = null;
-    resetTurn();
-    if (game.phase === 'playing') GameLogic.draw(game);
-    render();
-  }
-
   function render() {
-    if (game.phase !== 'playing') {
-      const winners = game.winner !== null ? [game.players[game.winner]] : game.tied.map(id => game.players[id]);
-      root.innerHTML = `<section class="winner"><div class="eyebrow">${game.phase === 'ended' ? 'Deck exhausted' : 'We have a winner'}</div>
-        <h1>${winners.map(p => escape(p.name)).join(' & ') || 'Game over'}!</h1>
-        <p>${game.phase === 'ended' ? 'Most cards wins. Ties are shared.' : 'First to ten cards!'}</p>
-        ${result ? `<p>${escape(result)}</p>` : ''}
-        <button data-action="restart">Play again</button></section>${playersMarkup(-1, false)}`;
-      return;
-    }
-    if (result !== null) {
-      root.innerHTML = `<div class="eyebrow">Turn complete</div><h1>The reveal</h1>
-        <div class="panel"><p>${escape(result)}</p><button data-action="next">Next player →</button></div>
-        ${playersMarkup(-1, false)}`;
-      return;
+    if (game.phase !== 'playing') { finishGame(); return; }
+    if (phase === 'result') {
+      root.innerHTML = `<section class="app result"><div class="result-mark ${result.correct ? '' : 'wrong'}">${result.correct ? '✓' : '✗'}</div>
+        <div class="result-year">${esc(result.card.year)}</div><div class="result-song">${esc(result.card.title)}</div>
+        <div class="muted">${esc(result.card.artist)}</div>
+        ${result.stolen ? `<div>${esc(result.challengerName)} steals!</div>` : ''}
+        ${result.guessText ? `<div>${esc(result.guessText)}</div>` : ''}
+        <button class="primary" data-action="next">Next player</button></section>`;
+      save(); return;
     }
     const active = game.players[game.currentPlayer];
-    const pending = game.pending;
-    if (pending.djVisible) {
-      const card = GameLogic.djDetails(game);
-      const query = encodeURIComponent(`${card.title} ${card.artist}`);
-      // Generate search links from the known metadata, never treat searches as track matches.
-      const spotifyUrl = `https://open.spotify.com/search/${query}`;
-      const youtubeUrl = `https://music.youtube.com/search?q=${query}`;
-      root.innerHTML = `<section class="panel dj-private"><div class="eyebrow">DJ only · players look away</div>
-        <h1>Play this song</h1><p class="dj-song">${escape(card.title)}<br><span>${escape(card.artist)}</span></p>
-        <p>Play it in your own app or on another device. Don't reveal the answer to players.</p>
-        <div class="actions"><a class="external-link" target="_blank" rel="noopener noreferrer" href="${escape(spotifyUrl)}">Search Spotify ↗</a>
-          <a class="external-link" target="_blank" rel="noopener noreferrer" href="${escape(youtubeUrl)}">Search YouTube Music ↗</a></div>
-        <div class="actions"><button data-action="hide-dj">Hide song &amp; return to players</button></div></section>`;
-      return;
-    }
-    const placed = pending.slot !== null;
-    root.innerHTML = `<div class="eyebrow">Original mode · turn ${game.turn}</div><h1>${escape(active.name)}'s turn</h1>
-      <p>${game.deck.length} songs left · First to 10 cards wins</p>
-      ${message ? `<p class="notice" role="status">${escape(message)}</p>` : ''}
-      ${djMarkup()}
-      <section class="panel"><h2>${placed ? 'Challenge or reveal' : 'Pick your place in time'}</h2>
-        ${placed ? `<p>${escape(active.name)} chose slot ${pending.slot + 1}. Another player can challenge a different slot before revealing.</p>` :
-          `<p>Tap a slot in your timeline below, then lock it in. Pass to the DJ before skipping; the next song may open immediately.</p>
-          <div class="actions"><button class="secondary" data-action="skip" ${active.tokens < 1 ? 'disabled' : ''}>Skip · 1 token · DJ only</button>
-          <button class="secondary" data-action="buy" ${active.tokens < 3 || game.boughtThisTurn || !game.deck.length ? 'disabled' : ''}>Buy a card · 3 tokens</button></div>
-          <fieldset><legend>Optional: name that tune</legend><p class="small">Get both right to earn one token, up to five. We'll check after reveal.</p>
-          <div class="row"><div class="grow"><label for="guess-title">Song title</label><input id="guess-title" maxlength="120" value="${escape(guessTitle)}"></div>
-          <div class="grow"><label for="guess-artist">Artist</label><input id="guess-artist" maxlength="120" value="${escape(guessArtist)}"></div></div></fieldset>
-          <button data-action="place" ${selected === null ? 'disabled' : ''}>Lock in placement</button>`}
-        ${placed && !pending.challenge ? `<fieldset><legend>Optional challenge · 1 token</legend>
-          <label for="challenger">Who's challenging?</label><select id="challenger"><option value="">No challenge</option>
-          ${game.players.filter(p => p.id !== active.id).map(p => `<option value="${p.id}" ${String(p.id) === challenger ? 'selected' : ''} ${p.tokens < 1 ? 'disabled' : ''}>${escape(p.name)} (${p.tokens} tokens)</option>`).join('')}</select>
-          ${challenger !== '' ? `<p class="small">Choose a different slot in ${escape(active.name)}'s timeline below.</p><button data-action="challenge" ${challengeSlot === null ? 'disabled' : ''}>Confirm challenge</button>` : ''}</fieldset>` : ''}
-        ${pending.challenge ? `<p class="notice">${escape(game.players[pending.challenge.challengerId].name)} challenged slot ${pending.challenge.index + 1}.</p>` : ''}
-        ${placed ? '<button data-action="reveal">Reveal song</button>' : ''}
-      </section>
-      ${playersMarkup(game.currentPlayer, !placed || (challenger !== '' && !pending.challenge), placed ? challengeSlot : selected, placed ? 'challenge-slot' : 'slot')}`;
+    const isChallengeSlot = sheet === 'challenge-slot';
+    const oldTimeline = root.querySelector && root.querySelector('.timeline');
+    const scrollPosition = oldTimeline ? oldTimeline.scrollLeft : 0;
+    const scores = game.players.filter(p => p.id !== active.id)
+      .map(p => `<span>${esc(p.name)} ${p.timeline.length}/10</span>`).join('');
+    root.innerHTML = `<section class="app">
+      <div class="turn-top"><h1>${esc(active.name)}'s turn</h1><span class="turn-meta">${active.tokens} tokens · ${active.timeline.length}/10</span></div>
+      <div class="scores">${scores}</div>
+      ${(phase === 'place' || isChallengeSlot) ? `<h2>${isChallengeSlot ? 'Choose a different slot' : 'Where does it go?'}</h2>` : ''}
+      ${timeline(active, phase === 'place' || isChallengeSlot, isChallengeSlot)}
+      <div class="controls">
+        ${isChallengeSlot ? '<button class="secondary" data-action="cancel">Cancel</button>' :
+          phase === 'play' ? '<button class="primary" data-action="play">▶ Play song (DJ)</button>' :
+          selected !== null ? '<button class="primary" data-action="reveal">Reveal</button>' : ''}
+        ${error ? `<div class="error" role="alert">${esc(error)}</div>` : ''}
+        ${!isChallengeSlot ? `<div class="bottom"><button class="small-button" data-action="tokens" aria-expanded="${sheet === 'tokens'}">Tokens</button></div>` : ''}
+      </div>
+      ${tokenSheet(active)}
+    </section>`;
+    const newTimeline = root.querySelector && root.querySelector('.timeline');
+    if (newTimeline) newTimeline.scrollLeft = scrollPosition;
+    save();
   }
-
   root.addEventListener('input', event => {
-    if (event.target.id === 'guess-title') guessTitle = event.target.value;
-    if (event.target.id === 'guess-artist') guessArtist = event.target.value;
-  });
-  root.addEventListener('change', event => {
-    if (event.target.id === 'auto-open-spotify') {
-      autoOpenSpotify = event.target.checked;
-      try { window.localStorage.setItem(settingKey, String(autoOpenSpotify)); } catch (_) { /* use in-memory setting */ }
-    }
-    if (event.target.id === 'challenger') { challenger = event.target.value; challengeSlot = null; render(); }
+    if (event.target.id === 'guess-title') draftTitle = event.target.value;
+    if (event.target.id === 'guess-artist') draftArtist = event.target.value;
+    if (/^name\d+$/.test(event.target.id)) names[Number(event.target.id.slice(4))] = event.target.value;
   });
   root.addEventListener('click', event => {
     const button = event.target.closest('[data-action]');
-    if (!button || !game) return;
+    if (!button) return;
     const action = button.dataset.action;
     try {
-      if (action === 'restart') { message = ''; setup(); return; }
-      if (action === 'next') { result = null; message = ''; resetTurn(); GameLogic.draw(game); render(); return; }
-      if (action === 'show-dj') {
-        GameLogic.showDJ(game);
-        openSpotifyForDJ(GameLogic.djDetails(game));
-        render();
-        return;
+      if (action === 'count-down' || action === 'count-up') {
+        count = Math.max(2, Math.min(10, count + (action === 'count-up' ? 1 : -1)));
+        setup(); return;
       }
-      if (action === 'hide-dj') { GameLogic.hideDJ(game); render(); return; }
-      if (action === 'slot') selected = Number(button.dataset.slot);
-      if (action === 'challenge-slot') {
-        const index = Number(button.dataset.slot);
-        if (index === game.pending.slot) throw new Error('Choose a different slot from the active player.');
-        challengeSlot = index;
+      if (action === 'continue') {
+        const saved = savedGame();
+        if (!saved) { setup(); return; }
+        ({game, phase, result, selected, titleGuess, artistGuess} = saved);
+        sheet = ''; error = ''; render(); return;
+      }
+      if (!game) return;
+      if (action === 'restart') { clearSave(); count = 2; names = []; setup(); return; }
+      if (action === 'next') { resetTurn(); GameLogic.draw(game); render(); return; }
+      if (action === 'tokens') sheet = sheet ? '' : 'tokens';
+      if (action === 'cancel') { sheet = ''; challenger = null; error = ''; }
+      if (action === 'play') { openSong(game.pending.card); phase = 'place'; }
+      if (action === 'slot') {
+        selected = Number(button.dataset.slot);
+        GameLogic.place(game, undefined, selected);
       }
       if (action === 'skip') {
-        const replacement = GameLogic.skip(game);
+        const card = GameLogic.skip(game);
         resetTurn();
-        message = 'Song skipped.';
-        if (replacement) {
-          GameLogic.showDJ(game);
-          openSpotifyForDJ(replacement);
-        }
+        if (card) { openSong(card); phase = 'place'; }
       }
       if (action === 'buy') {
-        const card = GameLogic.buy(game);
-        selected = null;
-        message = `Bought: ${card.year} · ${card.title} — ${card.artist}`;
-        if (game.phase !== 'playing') result = message;
+        bought = GameLogic.buy(game);
+        sheet = 'bought';
       }
-      if (action === 'place') { GameLogic.place(game, undefined, selected); message = ''; }
-      if (action === 'challenge') {
-        GameLogic.challenge(game, Number(challenger), game.currentPlayer, challengeSlot);
-        message = '';
+      if (action === 'guess') { draftTitle = titleGuess; draftArtist = artistGuess; sheet = 'name-title'; }
+      if (action === 'name-next') sheet = 'name-artist';
+      if (action === 'name-done') { titleGuess = draftTitle; artistGuess = draftArtist; sheet = ''; }
+      if (action === 'challenge') sheet = 'challenge-player';
+      if (action === 'challenge-player') { challenger = Number(button.dataset.player); sheet = 'challenge-slot'; }
+      if (action === 'challenge-slot') {
+        GameLogic.challenge(game, challenger, game.currentPlayer, Number(button.dataset.slot));
+        sheet = '';
       }
       if (action === 'reveal') {
+        const challengerId = game.pending.challenge && game.pending.challenge.challengerId;
         let guess = null;
-        if (guessTitle.trim() || guessArtist.trim()) guess = GameLogic.guess(game, game.currentPlayer, guessTitle, guessArtist);
+        if (titleGuess.trim() || artistGuess.trim()) guess = GameLogic.guess(game, game.currentPlayer, titleGuess, artistGuess);
         const outcome = GameLogic.reveal(game);
-        result = `${outcome.card.year} · ${outcome.card.title} — ${outcome.card.artist}. ` +
-          (outcome.correct ? 'Correct placement!' : outcome.stolen ? 'Wrong placement — the challenger steals the card!' : 'Wrong placement — card discarded.') +
-          (guess ? (guess.correct ? (guess.tokenAwarded ? ' Title and artist correct: +1 token.' : ' Title and artist correct — already at the 5-token maximum.') : ' Title and artist guess not both correct.') : '');
+        result = {card: outcome.card, correct: outcome.correct, stolen: outcome.stolen,
+          challengerName: challengerId == null ? '' : game.players[challengerId].name,
+          guessText: guess && guess.correct ? (guess.tokenAwarded ? '+1 token' : '5 tokens max') : ''};
+        phase = 'result'; sheet = '';
       }
       render();
-    } catch (error) { message = error.message; render(); }
+    } catch (e) { error = e.message; sheet = ''; render(); }
   });
   setup();
 })();
