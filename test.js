@@ -115,6 +115,9 @@ for (const [given, expected] of [
   ["red hot chili", "Red Hot Chili Peppers"], ["RHCP", "Red Hot Chili Peppers"],
   ["earth wind and fire", "Earth, Wind & Fire"], ["rihanna", "Rihanna featuring Calvin Harris"],
   ["dog days", "Dog Days Are Over"], ["florence", "Florence + The Machine"],
+  ["aha", "a-ha"], ["a ha", "a-ha"], ["rem", "R.E.M."],
+  ["florence and the machine", "Florence + The Machine"], ["pink", "P!nk"],
+  ["acdc", "AC/DC"],
   ["Africa", "Africa (2018 Remaster)"], ["Hello", "Hello - Live at Wembley"],
   ["Hello", "Hello Live at Wembley"], ["Africa", "Africa 2018 Remaster"]
 ]) test(`fuzzy accepts ${given}`, () => assert.equal(G.answerMatches(given, expected), true));

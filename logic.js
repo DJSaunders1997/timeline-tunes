@@ -68,6 +68,11 @@
       .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ")
       .split(/\s+/).filter(word => word && !["the", "a", "an"].includes(word)).join(" ");
   }
+  function compactAnswer(value) {
+    return String(value == null ? "" : value).normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/&/g, "and").replace(/[^a-z0-9]+/g, "");
+  }
   function distance(a, b) {
     const row = Array.from({length: b.length + 1}, (_, i) => i);
     for (let i = 1; i <= a.length; i++) {
@@ -84,6 +89,8 @@
     const a = normalizeAnswer(answer), b = normalizeAnswer(expected);
     if (!a || !b) return false;
     const compactA = a.replace(/\s/g, ""), compactB = b.replace(/\s/g, "");
+    const rawCompactA = compactAnswer(answer), rawCompactB = compactAnswer(expected);
+    if (rawCompactA && rawCompactA === rawCompactB) return true;
     if (compactA === compactB) return true;
     const initials = text => text.split(" ").filter(word => !["and", "of"].includes(word)).map(word => word[0]).join("");
     if ((b.split(" ").length > 1 && compactA.length >= 2 && compactA === initials(b)) ||
@@ -108,6 +115,10 @@
       return matched >= 2 || (matched === 1 && distinctive && cursor < answer.length);
     };
     if (partial(wordsA, wordsB) || partial(wordsB, wordsA)) return true;
+    if (wordsA.length === 1 && wordsB.length === 1) {
+      const size = Math.max(wordsA[0].length, wordsB[0].length);
+      if (size >= 4 && 1 - distance(wordsA[0], wordsB[0]) / size >= 0.75) return true;
+    }
     if ((wordsA.length === 1 && wordsA[0].length >= 7 && wordsB.includes(wordsA[0])) ||
         (wordsB.length === 1 && wordsB[0].length >= 7 && wordsA.includes(wordsB[0]))) return true;
     const shorterWords = wordsA.length <= wordsB.length ? wordsA : wordsB;
