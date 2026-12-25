@@ -1276,19 +1276,43 @@
       }
     },
     "No Rain\u0000Blind Melon\u00001992": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/6txWz9UapYHVxEd7dDIHXT",
+      "title": "No Rain",
+      "artist": "Blind Melon",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "No Rain",
+      "evidence": {
+        "heading": "No Rain - Spotify",
+        "snippet": "Blind Melon · 1992 · Spotify indexed result",
+        "year": 1992
+      }
     },
     "What's Up?\u00004 Non Blondes\u00001993": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/0jWgAnTrNZmOGmqgvHhZEm",
+      "title": "What's Up?",
+      "artist": "4 Non Blondes",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "What's Up?",
+      "evidence": {
+        "heading": "What's Up? - Spotify",
+        "snippet": "4 Non Blondes · 1993 · Spotify indexed result",
+        "year": 1993
+      }
     },
     "Linger\u0000The Cranberries\u00001993": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/0gEyKnHvgkrkBM6fbeHdwK",
+      "title": "Linger",
+      "artist": "The Cranberries",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Linger",
+      "evidence": {
+        "heading": "Linger - Spotify",
+        "snippet": "The Cranberries · 1993 · Spotify indexed result",
+        "year": 1993
+      }
     },
     "Billie Jean\u0000Michael Jackson\u00001982": {
       "status": "validated",
@@ -1361,9 +1385,17 @@
       }
     },
     "Imagine\u0000John Lennon\u00001971": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/7pKfPomDEeI4TPT6EOYjn9",
+      "title": "Imagine",
+      "artist": "John Lennon",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Imagine - Remastered 2010",
+      "evidence": {
+        "heading": "Imagine - Remastered 2010 - Spotify",
+        "snippet": "John Lennon · 1971 · Spotify indexed result",
+        "year": 1971
+      }
     },
     "Piano Man\u0000Billy Joel\u00001973": {
       "status": "validated",
@@ -1380,9 +1412,17 @@
       }
     },
     "American Pie\u0000Don McLean\u00001971": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/1fDsrQ23eTAVFElUMaf38X",
+      "title": "American Pie",
+      "artist": "Don McLean",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "American Pie",
+      "evidence": {
+        "heading": "American Pie - Spotify",
+        "snippet": "Don McLean · 1971 · Spotify indexed result",
+        "year": 1971
+      }
     },
     "Tiny Dancer\u0000Elton John\u00001971": {
       "status": "validated",

@@ -221,7 +221,8 @@ window.DECK =
     "artist": "John Lennon",
     "year": 1971,
     "spotifySearchUrl": "https://open.spotify.com/search/Imagine%20John%20Lennon",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Imagine%20John%20Lennon"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Imagine%20John%20Lennon",
+    "spotifyTrackUrl": "https://open.spotify.com/track/7pKfPomDEeI4TPT6EOYjn9"
   },
   {
     "title": "Piano Man",
@@ -236,7 +237,8 @@ window.DECK =
     "artist": "Don McLean",
     "year": 1971,
     "spotifySearchUrl": "https://open.spotify.com/search/American%20Pie%20Don%20McLean",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=American%20Pie%20Don%20McLean"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=American%20Pie%20Don%20McLean",
+    "spotifyTrackUrl": "https://open.spotify.com/track/1fDsrQ23eTAVFElUMaf38X"
   },
   {
     "title": "Tiny Dancer",
@@ -935,21 +937,24 @@ window.DECK =
     "artist": "Blind Melon",
     "year": 1992,
     "spotifySearchUrl": "https://open.spotify.com/search/No%20Rain%20Blind%20Melon",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=No%20Rain%20Blind%20Melon"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=No%20Rain%20Blind%20Melon",
+    "spotifyTrackUrl": "https://open.spotify.com/track/6txWz9UapYHVxEd7dDIHXT"
   },
   {
     "title": "What's Up?",
     "artist": "4 Non Blondes",
     "year": 1993,
     "spotifySearchUrl": "https://open.spotify.com/search/What's%20Up%3F%204%20Non%20Blondes",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=What's%20Up%3F%204%20Non%20Blondes"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=What's%20Up%3F%204%20Non%20Blondes",
+    "spotifyTrackUrl": "https://open.spotify.com/track/0jWgAnTrNZmOGmqgvHhZEm"
   },
   {
     "title": "Linger",
     "artist": "The Cranberries",
     "year": 1993,
     "spotifySearchUrl": "https://open.spotify.com/search/Linger%20The%20Cranberries",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Linger%20The%20Cranberries"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Linger%20The%20Cranberries",
+    "spotifyTrackUrl": "https://open.spotify.com/track/0gEyKnHvgkrkBM6fbeHdwK"
   },
   {
     "title": "Basket Case",
