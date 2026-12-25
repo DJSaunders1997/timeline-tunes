@@ -122,16 +122,14 @@
     if (shorterWords.length >= 2 && shorterWords.length / longerWords.length >= 0.75 &&
         shorterWords.every(word => longerWords.includes(word))) return true;
     const short = Math.min(compactA.length, compactB.length), long = Math.max(compactA.length, compactB.length);
-    if (short < 5) return false;
     if (wordsA.length >= 2 && wordsA.length === wordsB.length &&
         wordsA.some((word, i) => {
           const other = wordsB[i], size = Math.max(word.length, other.length);
           return size >= 4 && 1 - distance(word, other) / size < 0.75;
         })) return false;
-    if (wordsA.length === 1 && wordsB.length === 1) {
-      const size = Math.max(rawCompactA.length, rawCompactB.length);
-      if (size >= 4 && 1 - distance(rawCompactA, rawCompactB) / size >= 0.75) return true;
-    }
+    const rawSize = Math.max(rawCompactA.length, rawCompactB.length);
+    if (rawSize >= 4 && 1 - distance(rawCompactA, rawCompactB) / rawSize >= 0.75) return true;
+    if (short < 5) return false;
     if (short >= 4 && short / long >= 0.65 && (compactA.includes(compactB) || compactB.includes(compactA))) return true;
     return short >= 4 && 1 - distance(compactA, compactB) / long >= 0.75;
   }
