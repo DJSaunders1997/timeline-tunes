@@ -21,14 +21,16 @@ window.DECK =
     "artist": "The Beatles",
     "year": 1969,
     "spotifySearchUrl": "https://open.spotify.com/search/Come%20Together%20The%20Beatles",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Come%20Together%20The%20Beatles"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Come%20Together%20The%20Beatles",
+    "spotifyTrackUrl": "https://open.spotify.com/track/2EqlS6tkEnglzr7tkKAAYD"
   },
   {
     "title": "Here Comes the Sun",
     "artist": "The Beatles",
     "year": 1969,
     "spotifySearchUrl": "https://open.spotify.com/search/Here%20Comes%20the%20Sun%20The%20Beatles",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Here%20Comes%20the%20Sun%20The%20Beatles"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Here%20Comes%20the%20Sun%20The%20Beatles",
+    "spotifyTrackUrl": "https://open.spotify.com/track/6dGnYIeXmHdcikdzNNDMm2"
   },
   {
     "title": "Yesterday",
@@ -59,7 +61,8 @@ window.DECK =
     "artist": "Queen",
     "year": 1976,
     "spotifySearchUrl": "https://open.spotify.com/search/Somebody%20to%20Love%20Queen",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Somebody%20to%20Love%20Queen"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Somebody%20to%20Love%20Queen",
+    "spotifyTrackUrl": "https://open.spotify.com/track/2pxCxQs9vgE74PA2k2kVBJ"
   },
   {
     "title": "We Will Rock You",
@@ -74,7 +77,8 @@ window.DECK =
     "artist": "Queen",
     "year": 1980,
     "spotifySearchUrl": "https://open.spotify.com/search/Another%20One%20Bites%20the%20Dust%20Queen",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Another%20One%20Bites%20the%20Dust%20Queen"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Another%20One%20Bites%20the%20Dust%20Queen",
+    "spotifyTrackUrl": "https://open.spotify.com/track/1KPuohcXPmJYQfdyg9zKmR"
   },
   {
     "title": "Hotel California",
@@ -379,14 +383,16 @@ window.DECK =
     "artist": "Michael Jackson",
     "year": 1982,
     "spotifySearchUrl": "https://open.spotify.com/search/Beat%20It%20Michael%20Jackson",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Beat%20It%20Michael%20Jackson"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Beat%20It%20Michael%20Jackson",
+    "spotifyTrackUrl": "https://open.spotify.com/track/3BovdzfaX4jb5KFQwoPfAw"
   },
   {
     "title": "Thriller",
     "artist": "Michael Jackson",
     "year": 1982,
     "spotifySearchUrl": "https://open.spotify.com/search/Thriller%20Michael%20Jackson",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Thriller%20Michael%20Jackson"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Thriller%20Michael%20Jackson",
+    "spotifyTrackUrl": "https://open.spotify.com/track/3uPmpeMeoMmS39OAqXjhg6"
   },
   {
     "title": "Like a Prayer",
@@ -449,21 +455,24 @@ window.DECK =
     "artist": "Simple Minds",
     "year": 1985,
     "spotifySearchUrl": "https://open.spotify.com/search/Don't%20You%20(Forget%20About%20Me)%20Simple%20Minds",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Don't%20You%20(Forget%20About%20Me)%20Simple%20Minds"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Don't%20You%20(Forget%20About%20Me)%20Simple%20Minds",
+    "spotifyTrackUrl": "https://open.spotify.com/track/603aPXFY2Ec2WuFganUGuD"
   },
   {
     "title": "Livin' on a Prayer",
     "artist": "Bon Jovi",
     "year": 1986,
     "spotifySearchUrl": "https://open.spotify.com/search/Livin'%20on%20a%20Prayer%20Bon%20Jovi",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Livin'%20on%20a%20Prayer%20Bon%20Jovi"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Livin'%20on%20a%20Prayer%20Bon%20Jovi",
+    "spotifyTrackUrl": "https://open.spotify.com/track/37ZJ0p5Jm13JPevGcx4SkF"
   },
   {
     "title": "Welcome to the Jungle",
     "artist": "Guns N' Roses",
     "year": 1987,
     "spotifySearchUrl": "https://open.spotify.com/search/Welcome%20to%20the%20Jungle%20Guns%20N'%20Roses",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Welcome%20to%20the%20Jungle%20Guns%20N'%20Roses"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Welcome%20to%20the%20Jungle%20Guns%20N'%20Roses",
+    "spotifyTrackUrl": "https://open.spotify.com/track/0G21yYKMZoHa30cYVi1iA8"
   },
   {
     "title": "The One I Love",
@@ -518,28 +527,32 @@ window.DECK =
     "artist": "The Kingsmen",
     "year": 1963,
     "spotifySearchUrl": "https://open.spotify.com/search/Louie%20Louie%20The%20Kingsmen",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Louie%20Louie%20The%20Kingsmen"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Louie%20Louie%20The%20Kingsmen",
+    "spotifyTrackUrl": "https://open.spotify.com/track/3VctpyG5B5Y6dbTep9NmOP"
   },
   {
     "title": "Please Please Me",
     "artist": "The Beatles",
     "year": 1963,
     "spotifySearchUrl": "https://open.spotify.com/search/Please%20Please%20Me%20The%20Beatles",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Please%20Please%20Me%20The%20Beatles"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Please%20Please%20Me%20The%20Beatles",
+    "spotifyTrackUrl": "https://open.spotify.com/track/6EHuOufBeL6vk3TvVJB5qo"
   },
   {
     "title": "You Really Got Me",
     "artist": "The Kinks",
     "year": 1964,
     "spotifySearchUrl": "https://open.spotify.com/search/You%20Really%20Got%20Me%20The%20Kinks",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=You%20Really%20Got%20Me%20The%20Kinks"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=You%20Really%20Got%20Me%20The%20Kinks",
+    "spotifyTrackUrl": "https://open.spotify.com/track/6tZdL3Zp8JgrfDbsSeSV1S"
   },
   {
     "title": "House of the Rising Sun",
     "artist": "The Animals",
     "year": 1964,
     "spotifySearchUrl": "https://open.spotify.com/search/House%20of%20the%20Rising%20Sun%20The%20Animals",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=House%20of%20the%20Rising%20Sun%20The%20Animals"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=House%20of%20the%20Rising%20Sun%20The%20Animals",
+    "spotifyTrackUrl": "https://open.spotify.com/track/7BY005dacJkbO6EPiOh2wb"
   },
   {
     "title": "My Generation",
@@ -554,7 +567,8 @@ window.DECK =
     "artist": "The Mamas & the Papas",
     "year": 1965,
     "spotifySearchUrl": "https://open.spotify.com/search/California%20Dreamin'%20The%20Mamas%20%26%20the%20Papas",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=California%20Dreamin'%20The%20Mamas%20%26%20the%20Papas"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=California%20Dreamin'%20The%20Mamas%20%26%20the%20Papas",
+    "spotifyTrackUrl": "https://open.spotify.com/track/63rva3TBizr6x1Yp5uwKfD"
   },
   {
     "title": "Good Vibrations",
@@ -585,7 +599,8 @@ window.DECK =
     "artist": "Procol Harum",
     "year": 1967,
     "spotifySearchUrl": "https://open.spotify.com/search/A%20Whiter%20Shade%20of%20Pale%20Procol%20Harum",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=A%20Whiter%20Shade%20of%20Pale%20Procol%20Harum"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=A%20Whiter%20Shade%20of%20Pale%20Procol%20Harum",
+    "spotifyTrackUrl": "https://open.spotify.com/track/3qitymULqEibr7yknRMKU4"
   },
   {
     "title": "Born to Be Wild",

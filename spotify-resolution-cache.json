@@ -31,14 +31,30 @@
       }
     },
     "Come Together\u0000The Beatles\u00001969": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/2EqlS6tkEnglzr7tkKAAYD",
+      "title": "Come Together",
+      "artist": "The Beatles",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Come Together - Remastered 2009",
+      "evidence": {
+        "heading": "Come Together - Remastered 2009 - Spotify",
+        "snippet": "The Beatles · 1969 · Spotify indexed result",
+        "year": 1969
+      }
     },
     "Here Comes the Sun\u0000The Beatles\u00001969": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/6dGnYIeXmHdcikdzNNDMm2",
+      "title": "Here Comes the Sun",
+      "artist": "The Beatles",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Here Comes The Sun - Remastered 2009",
+      "evidence": {
+        "heading": "Here Comes The Sun - Remastered 2009 - Spotify",
+        "snippet": "The Beatles · 1969 · Spotify indexed result",
+        "year": 1969
+      }
     },
     "Yesterday\u0000The Beatles\u00001965": {
       "status": "validated",
@@ -83,9 +99,17 @@
       }
     },
     "Somebody to Love\u0000Queen\u00001976": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/2pxCxQs9vgE74PA2k2kVBJ",
+      "title": "Somebody to Love",
+      "artist": "Queen",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Somebody To Love",
+      "evidence": {
+        "heading": "Somebody To Love - Spotify",
+        "snippet": "Queen · 1976 · Spotify indexed result",
+        "year": 1976
+      }
     },
     "We Will Rock You\u0000Queen\u00001977": {
       "status": "validated",
@@ -102,9 +126,17 @@
       }
     },
     "Another One Bites the Dust\u0000Queen\u00001980": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/1KPuohcXPmJYQfdyg9zKmR",
+      "title": "Another One Bites the Dust",
+      "artist": "Queen",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Another One Bites The Dust",
+      "evidence": {
+        "heading": "Another One Bites The Dust - Spotify",
+        "snippet": "Queen · 1980 · Spotify indexed result",
+        "year": 1980
+      }
     },
     "Hotel California\u0000Eagles\u00001976": {
       "status": "validated",
@@ -303,14 +335,30 @@
       }
     },
     "Beat It\u0000Michael Jackson\u00001982": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/3BovdzfaX4jb5KFQwoPfAw",
+      "title": "Beat It",
+      "artist": "Michael Jackson",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Beat It",
+      "evidence": {
+        "heading": "Beat It - Spotify",
+        "snippet": "Michael Jackson · 1982 · Spotify indexed result",
+        "year": 1982
+      }
     },
     "Thriller\u0000Michael Jackson\u00001982": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/3uPmpeMeoMmS39OAqXjhg6",
+      "title": "Thriller",
+      "artist": "Michael Jackson",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Thriller",
+      "evidence": {
+        "heading": "Thriller - Spotify",
+        "snippet": "Michael Jackson · 1982 · Spotify indexed result",
+        "year": 1982
+      }
     },
     "Like a Prayer\u0000Madonna\u00001989": {
       "status": "validated",
@@ -411,19 +459,43 @@
       }
     },
     "Don't You (Forget About Me)\u0000Simple Minds\u00001985": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/603aPXFY2Ec2WuFganUGuD",
+      "title": "Don't You (Forget About Me)",
+      "artist": "Simple Minds",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Don't You (Forget About Me)",
+      "evidence": {
+        "heading": "Don't You (Forget About Me) - Spotify",
+        "snippet": "Simple Minds · 1985 · Spotify indexed result",
+        "year": 1985
+      }
     },
     "Livin' on a Prayer\u0000Bon Jovi\u00001986": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/37ZJ0p5Jm13JPevGcx4SkF",
+      "title": "Livin' on a Prayer",
+      "artist": "Bon Jovi",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Livin' On A Prayer",
+      "evidence": {
+        "heading": "Livin' On A Prayer - Spotify",
+        "snippet": "Bon Jovi · 1986 · Spotify indexed result",
+        "year": 1986
+      }
     },
     "Welcome to the Jungle\u0000Guns N' Roses\u00001987": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/0G21yYKMZoHa30cYVi1iA8",
+      "title": "Welcome to the Jungle",
+      "artist": "Guns N' Roses",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Welcome To The Jungle",
+      "evidence": {
+        "heading": "Welcome To The Jungle - Spotify",
+        "snippet": "Guns N' Roses · 1987 · Spotify indexed result",
+        "year": 1987
+      }
     },
     "The One I Love\u0000R.E.M.\u00001987": {
       "status": "validated",
@@ -510,24 +582,56 @@
       }
     },
     "Louie Louie\u0000The Kingsmen\u00001963": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/3VctpyG5B5Y6dbTep9NmOP",
+      "title": "Louie Louie",
+      "artist": "The Kingsmen",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Louie Louie",
+      "evidence": {
+        "heading": "Louie Louie - Spotify",
+        "snippet": "The Kingsmen · 1963 · Spotify indexed result",
+        "year": 1963
+      }
     },
     "Please Please Me\u0000The Beatles\u00001963": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/6EHuOufBeL6vk3TvVJB5qo",
+      "title": "Please Please Me",
+      "artist": "The Beatles",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Please Please Me - Remastered 2009",
+      "evidence": {
+        "heading": "Please Please Me - Remastered 2009 - Spotify",
+        "snippet": "The Beatles · 1963 · Spotify indexed result",
+        "year": 1963
+      }
     },
     "You Really Got Me\u0000The Kinks\u00001964": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/6tZdL3Zp8JgrfDbsSeSV1S",
+      "title": "You Really Got Me",
+      "artist": "The Kinks",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "You Really Got Me",
+      "evidence": {
+        "heading": "You Really Got Me - Spotify",
+        "snippet": "The Kinks · 1964 · Spotify indexed result",
+        "year": 1964
+      }
     },
     "House of the Rising Sun\u0000The Animals\u00001964": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/7BY005dacJkbO6EPiOh2wb",
+      "title": "House of the Rising Sun",
+      "artist": "The Animals",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "House Of The Rising Sun",
+      "evidence": {
+        "heading": "House Of The Rising Sun - Spotify",
+        "snippet": "The Animals · 1964 · Spotify indexed result",
+        "year": 1964
+      }
     },
     "My Generation\u0000The Who\u00001965": {
       "status": "validated",
@@ -544,9 +648,17 @@
       }
     },
     "California Dreamin'\u0000The Mamas & the Papas\u00001965": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/63rva3TBizr6x1Yp5uwKfD",
+      "title": "California Dreamin'",
+      "artist": "The Mamas & the Papas",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "California Dreamin'",
+      "evidence": {
+        "heading": "California Dreamin' - Spotify",
+        "snippet": "The Mamas & the Papas · 1965 · Spotify indexed result",
+        "year": 1965
+      }
     },
     "Good Vibrations\u0000The Beach Boys\u00001966": {
       "status": "validated",
@@ -591,9 +703,17 @@
       }
     },
     "A Whiter Shade of Pale\u0000Procol Harum\u00001967": {
-      "status": "oembed-mismatch",
-      "candidate": "https://open.spotify.com/track/1cmjxqobVTrgAiJ0btAleN",
-      "oembedTitle": "A Whiter Shade of Pale - Original Single Version"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/3qitymULqEibr7yknRMKU4",
+      "title": "A Whiter Shade of Pale",
+      "artist": "Procol Harum",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "A Whiter Shade Of Pale",
+      "evidence": {
+        "heading": "A Whiter Shade Of Pale - Spotify",
+        "snippet": "Procol Harum · 1967 · Spotify indexed result",
+        "year": 1967
+      }
     },
     "Born to Be Wild\u0000Steppenwolf\u00001968": {
       "status": "oembed-mismatch",
