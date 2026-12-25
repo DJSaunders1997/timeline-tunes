@@ -115,10 +115,6 @@
       return matched >= 2 || (matched === 1 && distinctive && cursor < answer.length);
     };
     if (partial(wordsA, wordsB) || partial(wordsB, wordsA)) return true;
-    if (wordsA.length === 1 && wordsB.length === 1) {
-      const size = Math.max(wordsA[0].length, wordsB[0].length);
-      if (size >= 4 && 1 - distance(wordsA[0], wordsB[0]) / size >= 0.75) return true;
-    }
     if ((wordsA.length === 1 && wordsA[0].length >= 7 && wordsB.includes(wordsA[0])) ||
         (wordsB.length === 1 && wordsB[0].length >= 7 && wordsA.includes(wordsB[0]))) return true;
     const shorterWords = wordsA.length <= wordsB.length ? wordsA : wordsB;
@@ -132,6 +128,10 @@
           const other = wordsB[i], size = Math.max(word.length, other.length);
           return size >= 4 && 1 - distance(word, other) / size < 0.75;
         })) return false;
+    if (wordsA.length === 1 && wordsB.length === 1) {
+      const size = Math.max(rawCompactA.length, rawCompactB.length);
+      if (size >= 4 && 1 - distance(rawCompactA, rawCompactB) / size >= 0.75) return true;
+    }
     if (short >= 4 && short / long >= 0.65 && (compactA.includes(compactB) || compactB.includes(compactA))) return true;
     return short >= 4 && 1 - distance(compactA, compactB) / long >= 0.75;
   }
