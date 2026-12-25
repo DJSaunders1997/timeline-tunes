@@ -7,6 +7,17 @@
   })[c]);
   let game;
   let message = '';
+  const settingKey = 'timeline-tunes-auto-open-spotify';
+  let autoOpenSpotify = true;
+  try { autoOpenSpotify = window.localStorage.getItem(settingKey) !== 'false'; } catch (_) { /* storage is optional */ }
+
+  function spotifySearch(card) {
+    return `https://open.spotify.com/search/${encodeURIComponent(`${card.title} ${card.artist}`)}`;
+  }
+  function openSpotifyForDJ(card) {
+    if (!autoOpenSpotify || !card) return;
+    try { window.open(spotifySearch(card), '_blank', 'noopener,noreferrer'); } catch (_) { /* manual links remain available */ }
+  }
 
   function setup() {
     game = null;
@@ -19,6 +30,7 @@
         <h2>Who's playing?</h2>
         <label for="count">Number of players</label>
         <select id="count">${Array.from({length: 9}, (_, i) => `<option value="${i + 2}">${i + 2} players</option>`).join('')}</select>
+        <label class="setting"><input type="checkbox" id="auto-open-spotify" ${autoOpenSpotify ? 'checked' : ''}> Auto-open Spotify search for DJ</label>
         <div id="names"></div>
         <div id="setup-error" class="error" role="alert"></div>
         <div class="actions"><button type="submit">Start the game →</button></div>
@@ -137,8 +149,8 @@
       ${djMarkup()}
       <section class="panel"><h2>${placed ? 'Challenge or reveal' : 'Pick your place in time'}</h2>
         ${placed ? `<p>${escape(active.name)} chose slot ${pending.slot + 1}. Another player can challenge a different slot before revealing.</p>` :
-          `<p>Tap a slot in your timeline below, then lock it in.</p>
-          <div class="actions"><button class="secondary" data-action="skip" ${active.tokens < 1 ? 'disabled' : ''}>Skip · 1 token</button>
+          `<p>Tap a slot in your timeline below, then lock it in. Pass to the DJ before skipping; the next song may open immediately.</p>
+          <div class="actions"><button class="secondary" data-action="skip" ${active.tokens < 1 ? 'disabled' : ''}>Skip · 1 token · DJ only</button>
           <button class="secondary" data-action="buy" ${active.tokens < 3 || game.boughtThisTurn || !game.deck.length ? 'disabled' : ''}>Buy a card · 3 tokens</button></div>
           <fieldset><legend>Optional: name that tune</legend><p class="small">Get both right to earn one token, up to five. We'll check after reveal.</p>
           <div class="row"><div class="grow"><label for="guess-title">Song title</label><input id="guess-title" maxlength="120" value="${escape(guessTitle)}"></div>
@@ -159,6 +171,10 @@
     if (event.target.id === 'guess-artist') guessArtist = event.target.value;
   });
   root.addEventListener('change', event => {
+    if (event.target.id === 'auto-open-spotify') {
+      autoOpenSpotify = event.target.checked;
+      try { window.localStorage.setItem(settingKey, String(autoOpenSpotify)); } catch (_) { /* use in-memory setting */ }
+    }
     if (event.target.id === 'challenger') { challenger = event.target.value; challengeSlot = null; render(); }
   });
   root.addEventListener('click', event => {
@@ -168,7 +184,12 @@
     try {
       if (action === 'restart') { message = ''; setup(); return; }
       if (action === 'next') { result = null; message = ''; resetTurn(); GameLogic.draw(game); render(); return; }
-      if (action === 'show-dj') { GameLogic.showDJ(game); render(); return; }
+      if (action === 'show-dj') {
+        GameLogic.showDJ(game);
+        openSpotifyForDJ(GameLogic.djDetails(game));
+        render();
+        return;
+      }
       if (action === 'hide-dj') { GameLogic.hideDJ(game); render(); return; }
       if (action === 'slot') selected = Number(button.dataset.slot);
       if (action === 'challenge-slot') {
@@ -176,7 +197,15 @@
         if (index === game.pending.slot) throw new Error('Choose a different slot from the active player.');
         challengeSlot = index;
       }
-      if (action === 'skip') { GameLogic.skip(game); resetTurn(); message = 'Song skipped.'; }
+      if (action === 'skip') {
+        const replacement = GameLogic.skip(game);
+        resetTurn();
+        message = 'Song skipped.';
+        if (replacement) {
+          GameLogic.showDJ(game);
+          openSpotifyForDJ(replacement);
+        }
+      }
       if (action === 'buy') {
         const card = GameLogic.buy(game);
         selected = null;

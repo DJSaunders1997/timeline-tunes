@@ -6,6 +6,8 @@ An unofficial pass-and-play music timeline game for 2–10 players, with an exte
 
 On the shared device, players look away while a DJ taps **DJ only — tap to see song to play**. The DJ opens Spotify (or the YouTube Music fallback), selects the matching track and plays it in their own app or on another device. They then tap **Hide song & return to players**, and hand the device back. The DJ must not compete or challenge on a song they have seen. Spotify search links are searches, not verified track links; check the song before playing it.
 
+By default, the DJ-only reveal tap opens Spotify search automatically. Turn off **Auto-open Spotify search for DJ** during setup to use the manual links only; the preference is saved on this device when browser storage is available. The **Skip · 1 token · DJ only** tap also opens the replacement song when enabled, so pass the device to the DJ first. If a browser blocks a popup, use the manual Spotify or YouTube Music link on the DJ screen.
+
 Each player starts with two tokens and one revealed song. On your turn, listen and choose where it belongs in your timeline. Optionally guess both title and artist to earn a token (maximum five). Same-year neighbours count as correct on either side.
 
 - Spend one token to skip the hidden song.
