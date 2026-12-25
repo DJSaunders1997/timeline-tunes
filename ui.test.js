@@ -72,11 +72,11 @@ test("Play opens a validated direct track URL on the click", () => {
   assert.ok(!h.root.innerHTML.includes(h.state().pending.card.title));
 });
 test("direct popup only closes after the app was hidden", () => {
-  const h = harness(); h.click("start"); h.click("play");
+  const h = harness({direct: "https://open.spotify.com/track/1234567890123456789012"}); h.click("start"); h.click("play");
   assert.equal(h.timers.length, 1);
   h.timers[0].fn();
   assert.equal(h.opened.focused, undefined);
-  h.document.hidden = true; h.callbacks["document:visibilitychange"](); h.timers[0].fn();
+  h.document.hidden = true; h.callbacks["document:visibilitychange"](); h.timers[1].fn();
   assert.equal(h.opened.focused, true);
 });
 test("unresolved or unsafe URLs fall back to Spotify search", () => {

@@ -35,14 +35,31 @@
     try {
       const popup = window.open(spotify(card), '_blank', 'noopener,noreferrer');
       if (popup && typeof setTimeout === 'function') {
+        const openedAt = Date.now();
+        const direct = typeof card.spotifyTrackUrl === 'string' &&
+          /^https:\/\/open\.spotify\.com\/track\/[a-zA-Z0-9]{22}(?:\?.*)?$/.test(card.spotifyTrackUrl);
         let hiddenSeen = !!document.hidden;
-        const noteHidden = () => { if (document.hidden) hiddenSeen = true; };
-        if (document.addEventListener) document.addEventListener('visibilitychange', noteHidden, {once: true});
-        setTimeout(() => {
-          if (!hiddenSeen) return;
+        let closed = false;
+        const closePopup = () => {
+          if (closed || !hiddenSeen || !direct || Date.now() - openedAt > 5000) return;
+          closed = true;
           try { if (!popup.closed && typeof popup.close === 'function') popup.close(); } catch (_) {}
           try { if (typeof window.focus === 'function') window.focus(); } catch (_) {}
-        }, 2500);
+        };
+        const noteHidden = () => {
+          if (!document.hidden) return;
+          hiddenSeen = true;
+          // Run during the app-switch transition, before Android may freeze timers.
+          setTimeout(closePopup, 50);
+        };
+        if (document.addEventListener) {
+          document.addEventListener('visibilitychange', noteHidden, {once: true});
+          document.addEventListener('pagehide', noteHidden, {once: true});
+          document.addEventListener('pageshow', () => { closed = true; }, {once: true});
+        }
+        setTimeout(() => {
+          closePopup();
+        }, 800);
       }
       return popup === null;
     }
