@@ -120,7 +120,7 @@ test("DJ metadata is hidden, deliberately shown, then hidden again", () => {
   const s = make(); pending(s);
   assert.equal(G.djDetails(s), null);
   G.showDJ(s);
-  assert.deepEqual(G.djDetails(s), {title: "Test Song", artist: "Test Artist", storeUrl: undefined, spotifyUrl: undefined, youtubeUrl: undefined});
+  assert.deepEqual(G.djDetails(s), {title: "Test Song", artist: "Test Artist", spotifySearchUrl: undefined, youtubeSearchUrl: undefined});
   assert.equal("year" in G.djDetails(s), false);
   assert.throws(() => G.place(s, 0, 1), /Hide the DJ screen/);
   G.hideDJ(s);

@@ -25,9 +25,9 @@ Run the game logic tests with:
 node --test test.js ui.test.js deck.test.js
 ```
 
-The draft seed (`seed.js`) supplies intended original release years rather than relying on remaster or reissue dates; further year verification is needed. The metadata-only resolver (`node resolve-deck.js`) requires an exact normalized title and artist match from iTunes for new entries. It caches matches and preserves existing songs if requests are blocked.
+The curated seed (`seed.js`) uses the first release year of the named artist's song, not a remaster, reissue or later chart peak. For covers, the named artist's release is used. **Take On Me** is dated to a-ha's first 1984 recording; the better-known re-recording appeared in 1985.
 
-The deck currently has 63 songs: 61 resolved in an earlier run and two freshly matched by title and artist. The earlier run did not retain raw match evidence, so its legacy matches have not been independently revalidated. iTunes returned HTTP 403 before more entries could be matched. The 211-song seed spans the 1960s–2020s, but the current deck covers only the 1960s–1980s. It is too small to guarantee a ten-card win with seven or more players; exhaustion can end the game first.
+The deck has **259 songs**: 35 from the 1960s, 55 from the 1970s, 39 from the 1980s, 31 from the 1990s, 30 from the 2000s, 32 from the 2010s and 37 from the 2020s. All 63 songs from the previous deck remain. To rebuild after changing the seed, run `node build-deck.js`; it deduplicates entries and generates search links without network access or audio files. Songs are curated metadata, not individually verified Spotify matches.
 
 Spotify's official search API returned HTTP 401 without an access token; no Spotify credentials were requested. The DJ gets a clearly labelled Spotify search and YouTube Music fallback search, not an asserted track match. Search results and availability are determined by those services.
 

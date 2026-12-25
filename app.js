@@ -119,17 +119,14 @@
     if (pending.djVisible) {
       const card = GameLogic.djDetails(game);
       const query = encodeURIComponent(`${card.title} ${card.artist}`);
-      const spotifyTrack = card.spotifyUrl && /^https:\/\/open\.spotify\.com\/track\/[a-zA-Z0-9]+(?:\?.*)?$/i.test(card.spotifyUrl);
-      const spotifyUrl = spotifyTrack ? card.spotifyUrl : `https://open.spotify.com/search/${query}`;
-      const youtubeUrl = card.youtubeUrl && /^https:\/\/(?:www\.)?(?:youtube\.com|music\.youtube\.com)\/(?:watch\?|results\?|search\?)/i.test(card.youtubeUrl)
-        ? card.youtubeUrl : `https://music.youtube.com/search?q=${query}`;
-      const storeLink = card.storeUrl && /^https:\/\/(?:music|itunes)\.apple\.com\//i.test(card.storeUrl)
-        ? `<a class="external-link" target="_blank" rel="noopener noreferrer" href="${escape(card.storeUrl)}">Open in Apple Music ↗</a>` : '';
+      // Generate search links from the known metadata, never treat searches as track matches.
+      const spotifyUrl = `https://open.spotify.com/search/${query}`;
+      const youtubeUrl = `https://music.youtube.com/search?q=${query}`;
       root.innerHTML = `<section class="panel dj-private"><div class="eyebrow">DJ only · players look away</div>
         <h1>Play this song</h1><p class="dj-song">${escape(card.title)}<br><span>${escape(card.artist)}</span></p>
         <p>Play it in your own app or on another device. Don't reveal the answer to players.</p>
-        <div class="actions"><a class="external-link" target="_blank" rel="noopener noreferrer" href="${escape(spotifyUrl)}">${spotifyTrack ? 'Open in Spotify' : 'Search Spotify'} ↗</a>
-          <a class="external-link" target="_blank" rel="noopener noreferrer" href="${escape(youtubeUrl)}">Search YouTube Music ↗</a>${storeLink}</div>
+        <div class="actions"><a class="external-link" target="_blank" rel="noopener noreferrer" href="${escape(spotifyUrl)}">Search Spotify ↗</a>
+          <a class="external-link" target="_blank" rel="noopener noreferrer" href="${escape(youtubeUrl)}">Search YouTube Music ↗</a></div>
         <div class="actions"><button data-action="hide-dj">Hide song &amp; return to players</button></div></section>`;
       return;
     }

@@ -7,18 +7,44 @@ const seed = require("./seed");
 const context = {window: {}};
 vm.runInNewContext(fs.readFileSync(require.resolve("./deck.js"), "utf8"), context);
 const deck = context.window.DECK;
-test("deck contains unique seeded songs without preview audio URLs", () => {
+test("deck has at least 200 unique seeded songs and both search links", () => {
   const keys = new Set();
+  assert.ok(deck.length >= 200, `Only ${deck.length} songs`);
   for (const card of deck) {
     assert.ok(card.title && card.artist && Number.isInteger(card.year));
     assert.equal("previewUrl" in card, false);
-    const key = `${card.title.toLowerCase()}|${card.artist.toLowerCase()}`;
+    assert.ok(card.year >= 1960 && card.year <= 2029);
+    const normalize = value => value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+    const key = `${normalize(card.title)}|${normalize(card.artist)}`;
     assert.equal(keys.has(key), false);
     keys.add(key);
     assert.ok(seed.some(song => song.title === card.title && song.artist === card.artist && song.year === card.year));
-    const url = new URL(card.youtubeUrl);
-    assert.equal(url.origin, "https://music.youtube.com");
-    assert.equal(url.pathname, "/search");
-    assert.equal(url.searchParams.get("q"), `${card.title} ${card.artist}`);
+    const youtube = new URL(card.youtubeSearchUrl);
+    assert.equal(youtube.origin, "https://music.youtube.com");
+    assert.equal(youtube.pathname, "/search");
+    assert.equal(youtube.searchParams.get("q"), `${card.title} ${card.artist}`);
+    const spotify = new URL(card.spotifySearchUrl);
+    assert.equal(spotify.origin, "https://open.spotify.com");
+    assert.equal(decodeURIComponent(spotify.pathname.slice("/search/".length)), `${card.title} ${card.artist}`);
+    assert.ok(spotify.pathname.startsWith("/search/"));
+  }
+});
+test("each decade from the 1960s to 2020s has at least 25 songs", () => {
+  for (let decade = 1960; decade <= 2020; decade += 10) {
+    const count = deck.filter(card => card.year >= decade && card.year < decade + 10).length;
+    assert.ok(count >= 25, `${decade}s has only ${count} songs`);
+  }
+});
+test("known reissues and later hit years use the original release year", () => {
+  for (const [title, artist, year] of [
+    ["Go Your Own Way", "Fleetwood Mac", 1976],
+    ["Be My Baby", "The Ronettes", 1963],
+    ["Call Me Maybe", "Carly Rae Jepsen", 2011],
+    ["Kill Bill", "SZA", 2022],
+    ["Mr. Brightside", "The Killers", 2003],
+    ["Crazy Little Thing Called Love", "Queen", 1979]
+  ]) {
+    const card = deck.find(item => item.title === title && item.artist === artist);
+    assert.equal(card && card.year, year, `${title} by ${artist}`);
   }
 });

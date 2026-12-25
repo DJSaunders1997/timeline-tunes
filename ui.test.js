@@ -20,7 +20,7 @@ function harness({unsafe = false, spotifyUrl} = {}) {
   const document = {getElementById(id) { return ({app: root, count, names, setup: form, "setup-error": error})[id]; }};
   const cards = Array.from({length: 8}, (_, i) => ({
     title: unsafe ? `<img src=x onerror=alert(${i})>` : `HiddenUniqueTitle${i}`, artist: `UniqueArtist${i}`, year: 1960 + i,
-    youtubeUrl: `https://music.youtube.com/search?q=song${i}`, spotifyUrl
+    youtubeSearchUrl: `https://music.youtube.com/search?q=song${i}`, spotifyUrl
   }));
   let pending;
   const logic = {...GameLogic, draw(...args) { pending = GameLogic.draw(...args); return pending; }};
@@ -38,7 +38,7 @@ test("DJ view is explicit, hides again, and exposes no audio player", () => {
   const h = harness(), card = h.pending();
   assert.ok(!h.root.innerHTML.includes(card.title));
   assert.ok(!h.root.innerHTML.includes(card.artist));
-  assert.ok(!h.root.innerHTML.includes(card.youtubeUrl));
+  assert.ok(!h.root.innerHTML.includes(card.youtubeSearchUrl));
   h.click("show-dj");
   assert.ok(h.root.innerHTML.includes(card.title));
   assert.ok(h.root.innerHTML.includes(card.artist));
@@ -63,11 +63,11 @@ test("DJ view escapes untrusted metadata and links", () => {
   assert.match(h.root.innerHTML, /&lt;img/);
 });
 
-test("DJ uses only a valid Spotify track URL or a labelled search fallback", () => {
+test("DJ uses labelled searches rather than embedded players or track claims", () => {
   const direct = harness({spotifyUrl: "https://open.spotify.com/track/1234567890"});
   direct.click("show-dj");
-  assert.match(direct.root.innerHTML, /Open in Spotify/);
-  assert.match(direct.root.innerHTML, /https:\/\/open\.spotify\.com\/track\/1234567890/);
+  assert.match(direct.root.innerHTML, /Search Spotify/);
+  assert.doesNotMatch(direct.root.innerHTML, /https:\/\/open\.spotify\.com\/track\/1234567890/);
   const unsafe = harness({spotifyUrl: "javascript:alert(1)"});
   unsafe.click("show-dj");
   assert.match(unsafe.root.innerHTML, /Search Spotify/);

@@ -199,8 +199,8 @@
   }
   function djDetails(state) {
     if (state.phase !== "playing" || !state.pending || !state.pending.djVisible) return null;
-    const {title, artist, storeUrl, spotifyUrl, youtubeUrl} = state.pending.card;
-    return {title, artist, storeUrl, spotifyUrl, youtubeUrl};
+    const {title, artist, spotifySearchUrl, youtubeSearchUrl} = state.pending.card;
+    return {title, artist, spotifySearchUrl, youtubeSearchUrl};
   }
   function distance(a, b) {
     const row = Array.from({ length: b.length + 1 }, (_, i) => i);

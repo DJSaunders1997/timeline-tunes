@@ -70,7 +70,7 @@ module.exports = [
   {
     "title": "Go Your Own Way",
     "artist": "Fleetwood Mac",
-    "year": 1977
+    "year": 1976
   },
   {
     "title": "The Chain",
@@ -385,7 +385,7 @@ module.exports = [
   {
     "title": "Be My Baby",
     "artist": "The Ronettes",
-    "year": 1962
+    "year": 1963
   },
   {
     "title": "I Can't Stop Loving You",
@@ -545,7 +545,7 @@ module.exports = [
   {
     "title": "Crazy Little Thing Called Love",
     "artist": "Queen",
-    "year": 1980
+    "year": 1979
   },
   {
     "title": "Tainted Love",
@@ -580,7 +580,7 @@ module.exports = [
   {
     "title": "Take On Me",
     "artist": "a-ha",
-    "year": 1985
+    "year": 1984
   },
   {
     "title": "Running Up That Hill (A Deal with God)",
@@ -765,7 +765,7 @@ module.exports = [
   {
     "title": "Mr. Brightside",
     "artist": "The Killers",
-    "year": 2004
+    "year": 2003
   },
   {
     "title": "Take Me Out",
@@ -845,7 +845,7 @@ module.exports = [
   {
     "title": "Call Me Maybe",
     "artist": "Carly Rae Jepsen",
-    "year": 2012
+    "year": 2011
   },
   {
     "title": "Gangnam Style",
@@ -855,7 +855,7 @@ module.exports = [
   {
     "title": "Royals",
     "artist": "Lorde",
-    "year": 2013
+    "year": 2012
   },
   {
     "title": "Get Lucky",
@@ -960,7 +960,7 @@ module.exports = [
   {
     "title": "Kill Bill",
     "artist": "SZA",
-    "year": 2023
+    "year": 2022
   },
   {
     "title": "Espresso",
@@ -998,11 +998,6 @@ module.exports = [
     "year": 1963
   },
   {
-    "title": "The Sound of Silence",
-    "artist": "Simon & Garfunkel",
-    "year": 1965
-  },
-  {
     "title": "Gimme Shelter",
     "artist": "The Rolling Stones",
     "year": 1969
@@ -1030,7 +1025,7 @@ module.exports = [
   {
     "title": "Go Your Own Way",
     "artist": "Fleetwood Mac",
-    "year": 1977
+    "year": 1976
   },
   {
     "title": "September",
@@ -1145,7 +1140,7 @@ module.exports = [
   {
     "title": "Royals",
     "artist": "Lorde",
-    "year": 2013
+    "year": 2012
   },
   {
     "title": "Uptown Funk",
@@ -1210,7 +1205,7 @@ module.exports = [
   {
     "title": "Go Your Own Way",
     "artist": "Fleetwood Mac",
-    "year": 1977
+    "year": 1976
   },
   {
     "title": "Heart of Glass",
@@ -1256,5 +1251,53 @@ module.exports = [
     "title": "Heat Waves",
     "artist": "Glass Animals",
     "year": 2020
-  }
+  },
+  { "title": "U Can't Touch This", "artist": "MC Hammer", "year": 1990 },
+  { "title": "Black or White", "artist": "Michael Jackson", "year": 1991 },
+  { "title": "I Will Always Love You", "artist": "Whitney Houston", "year": 1992 },
+  { "title": "Gangsta's Paradise", "artist": "Coolio featuring L.V.", "year": 1995 },
+  { "title": "I Want It That Way", "artist": "Backstreet Boys", "year": 1999 },
+  { "title": "No Diggity", "artist": "Blackstreet featuring Dr. Dre", "year": 1996 },
+  { "title": "Oops!... I Did It Again", "artist": "Britney Spears", "year": 2000 },
+  { "title": "Fallin'", "artist": "Alicia Keys", "year": 2001 },
+  { "title": "Sk8er Boi", "artist": "Avril Lavigne", "year": 2002 },
+  { "title": "Dare", "artist": "Gorillaz", "year": 2005 },
+  { "title": "In the End", "artist": "Linkin Park", "year": 2000 },
+  { "title": "Toxic", "artist": "Britney Spears", "year": 2003 },
+  { "title": "Thinking Out Loud", "artist": "Ed Sheeran", "year": 2014 },
+  { "title": "Despacito", "artist": "Luis Fonsi featuring Daddy Yankee", "year": 2017 },
+  { "title": "Perfect", "artist": "Ed Sheeran", "year": 2017 },
+  { "title": "Happy", "artist": "Pharrell Williams", "year": 2013 },
+  { "title": "All of Me", "artist": "John Legend", "year": 2013 },
+  { "title": "Sorry", "artist": "Justin Bieber", "year": 2015 },
+  { "title": "Rather Be", "artist": "Clean Bandit featuring Jess Glynne", "year": 2014 },
+  { "title": "Wake Me Up", "artist": "Avicii", "year": 2013 },
+  { "title": "Love Yourself", "artist": "Justin Bieber", "year": 2015 },
+  { "title": "Shotgun", "artist": "George Ezra", "year": 2018 },
+  { "title": "Take Me to Church", "artist": "Hozier", "year": 2013 },
+  { "title": "Rockstar", "artist": "DaBaby featuring Roddy Ricch", "year": 2020 },
+  { "title": "Toosie Slide", "artist": "Drake", "year": 2020 },
+  { "title": "WAP", "artist": "Cardi B featuring Megan Thee Stallion", "year": 2020 },
+  { "title": "Rain on Me", "artist": "Lady Gaga & Ariana Grande", "year": 2020 },
+  { "title": "Dynamite", "artist": "BTS", "year": 2020 },
+  { "title": "Mood", "artist": "24kGoldn featuring iann dior", "year": 2020 },
+  { "title": "Godzilla", "artist": "Eminem featuring Juice WRLD", "year": 2020 },
+  { "title": "Stay", "artist": "The Kid LAROI & Justin Bieber", "year": 2021 },
+  { "title": "Easy on Me", "artist": "Adele", "year": 2021 },
+  { "title": "Bad Habits", "artist": "Ed Sheeran", "year": 2021 },
+  { "title": "Shivers", "artist": "Ed Sheeran", "year": 2021 },
+  { "title": "Montero (Call Me by Your Name)", "artist": "Lil Nas X", "year": 2021 },
+  { "title": "Industry Baby", "artist": "Lil Nas X & Jack Harlow", "year": 2021 },
+  { "title": "Anti-Hero", "artist": "Taylor Swift", "year": 2022 },
+  { "title": "Unholy", "artist": "Sam Smith & Kim Petras", "year": 2022 },
+  { "title": "Bad Habit", "artist": "Steve Lacy", "year": 2022 },
+  { "title": "Break My Soul", "artist": "Beyoncé", "year": 2022 },
+  { "title": "Paint the Town Red", "artist": "Doja Cat", "year": 2023 },
+  { "title": "Lose Control", "artist": "Teddy Swims", "year": 2023 },
+  { "title": "Vampire", "artist": "Olivia Rodrigo", "year": 2023 },
+  { "title": "A Bar Song (Tipsy)", "artist": "Shaboozey", "year": 2024 },
+  { "title": "Good Luck, Babe!", "artist": "Chappell Roan", "year": 2024 },
+  { "title": "Beautiful Things", "artist": "Benson Boone", "year": 2024 },
+  { "title": "Please Please Please", "artist": "Sabrina Carpenter", "year": 2024 },
+  { "title": "Die with a Smile", "artist": "Lady Gaga & Bruno Mars", "year": 2024 }
 ];
