@@ -31,7 +31,7 @@ function harness({storage = new Map(), blocked = false, throwOpen = false, denyS
     open(...args) { opened.push(args); if (throwOpen) throw new Error("blocked"); if (blocked) return null;
       return {closed: false, close() { this.closed = true; }}; },
     focus() { opened.focused = true; },
-    location: {href: ""}
+    location: {href: "", assign(url) { this.href = url; }}
   };
   const setTimeout = (fn, delay) => { timers.push({fn, delay}); return timers.length; };
   vm.runInNewContext(fs.readFileSync(require.resolve("./app.js"), "utf8"), {

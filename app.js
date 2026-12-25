@@ -38,7 +38,8 @@
       if (direct) {
         // Same-tab navigation matches a direct link tapped in chat and lets
         // Android hand the URL to Spotify without an intermediate popup.
-        window.location.href = card.spotifyTrackUrl;
+        if (window.location && typeof window.location.assign === 'function') window.location.assign(card.spotifyTrackUrl);
+        else window.location.href = card.spotifyTrackUrl;
         return false;
       }
       const popup = window.open(spotify(card), '_blank', 'noopener,noreferrer');
