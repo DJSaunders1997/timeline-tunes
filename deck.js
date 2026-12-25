@@ -1341,21 +1341,24 @@ window.DECK =
     "artist": "Kendrick Lamar",
     "year": 2017,
     "spotifySearchUrl": "https://open.spotify.com/search/HUMBLE.%20Kendrick%20Lamar",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=HUMBLE.%20Kendrick%20Lamar"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=HUMBLE.%20Kendrick%20Lamar",
+    "spotifyTrackUrl": "https://open.spotify.com/track/7KXjTSCq5nL1LoYtL7XAwS"
   },
   {
     "title": "thank u, next",
     "artist": "Ariana Grande",
     "year": 2018,
     "spotifySearchUrl": "https://open.spotify.com/search/thank%20u%2C%20next%20Ariana%20Grande",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=thank%20u%2C%20next%20Ariana%20Grande"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=thank%20u%2C%20next%20Ariana%20Grande",
+    "spotifyTrackUrl": "https://open.spotify.com/track/3e9HZxeyfWwjeyPAMmWSSQ"
   },
   {
     "title": "Shallow",
     "artist": "Lady Gaga & Bradley Cooper",
     "year": 2018,
     "spotifySearchUrl": "https://open.spotify.com/search/Shallow%20Lady%20Gaga%20%26%20Bradley%20Cooper",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Shallow%20Lady%20Gaga%20%26%20Bradley%20Cooper"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Shallow%20Lady%20Gaga%20%26%20Bradley%20Cooper",
+    "spotifyTrackUrl": "https://open.spotify.com/track/2VxeLyX666F8uXCJ0dZF8B"
   },
   {
     "title": "Blinding Lights",
@@ -1418,7 +1421,8 @@ window.DECK =
     "artist": "Lizzo",
     "year": 2022,
     "spotifySearchUrl": "https://open.spotify.com/search/About%20Damn%20Time%20Lizzo",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=About%20Damn%20Time%20Lizzo"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=About%20Damn%20Time%20Lizzo",
+    "spotifyTrackUrl": "https://open.spotify.com/track/6HMtHNpW6YPi1hrw9tgF8P"
   },
   {
     "title": "Flowers",
@@ -1433,7 +1437,8 @@ window.DECK =
     "artist": "SZA",
     "year": 2022,
     "spotifySearchUrl": "https://open.spotify.com/search/Kill%20Bill%20SZA",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Kill%20Bill%20SZA"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Kill%20Bill%20SZA",
+    "spotifyTrackUrl": "https://open.spotify.com/track/1Qrg8KqiBpW07V7PNxwwwL"
   },
   {
     "title": "Espresso",
@@ -1488,28 +1493,32 @@ window.DECK =
     "artist": "The Beatles",
     "year": 1963,
     "spotifySearchUrl": "https://open.spotify.com/search/I%20Want%20to%20Hold%20Your%20Hand%20The%20Beatles",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=I%20Want%20to%20Hold%20Your%20Hand%20The%20Beatles"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=I%20Want%20to%20Hold%20Your%20Hand%20The%20Beatles",
+    "spotifyTrackUrl": "https://open.spotify.com/track/5Qe7NHxeLAn8KoLTNLSdwe"
   },
   {
     "title": "Gimme Shelter",
     "artist": "The Rolling Stones",
     "year": 1969,
     "spotifySearchUrl": "https://open.spotify.com/search/Gimme%20Shelter%20The%20Rolling%20Stones",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Gimme%20Shelter%20The%20Rolling%20Stones"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Gimme%20Shelter%20The%20Rolling%20Stones",
+    "spotifyTrackUrl": "https://open.spotify.com/track/6H3kDe7CGoWYBabAeVWGiD"
   },
   {
     "title": "ABC",
     "artist": "The Jackson 5",
     "year": 1970,
     "spotifySearchUrl": "https://open.spotify.com/search/ABC%20The%20Jackson%205",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=ABC%20The%20Jackson%205"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=ABC%20The%20Jackson%205",
+    "spotifyTrackUrl": "https://open.spotify.com/track/6D8kc7RO0rqBLSo2YPflJ5"
   },
   {
     "title": "Let's Stay Together",
     "artist": "Al Green",
     "year": 1971,
     "spotifySearchUrl": "https://open.spotify.com/search/Let's%20Stay%20Together%20Al%20Green",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Let's%20Stay%20Together%20Al%20Green"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Let's%20Stay%20Together%20Al%20Green",
+    "spotifyTrackUrl": "https://open.spotify.com/track/63xdwScd1Ai1GigAwQxE8y"
   },
   {
     "title": "Purple Rain",
@@ -1532,7 +1541,8 @@ window.DECK =
     "artist": "Huey Lewis and the News",
     "year": 1985,
     "spotifySearchUrl": "https://open.spotify.com/search/The%20Power%20of%20Love%20Huey%20Lewis%20and%20the%20News",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=The%20Power%20of%20Love%20Huey%20Lewis%20and%20the%20News"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=The%20Power%20of%20Love%20Huey%20Lewis%20and%20the%20News",
+    "spotifyTrackUrl": "https://open.spotify.com/track/2olVm1lHicpveMAo4AUDRB"
   },
   {
     "title": "I Wanna Dance with Somebody (Who Loves Me)",
@@ -1571,21 +1581,24 @@ window.DECK =
     "artist": "Christina Aguilera",
     "year": 1999,
     "spotifySearchUrl": "https://open.spotify.com/search/Genie%20in%20a%20Bottle%20Christina%20Aguilera",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Genie%20in%20a%20Bottle%20Christina%20Aguilera"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Genie%20in%20a%20Bottle%20Christina%20Aguilera",
+    "spotifyTrackUrl": "https://open.spotify.com/track/11mwFrKvLXCbcVGNxffGyP"
   },
   {
     "title": "Seven Nation Army",
     "artist": "The White Stripes",
     "year": 2003,
     "spotifySearchUrl": "https://open.spotify.com/search/Seven%20Nation%20Army%20The%20White%20Stripes",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Seven%20Nation%20Army%20The%20White%20Stripes"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Seven%20Nation%20Army%20The%20White%20Stripes",
+    "spotifyTrackUrl": "https://open.spotify.com/track/4zA30wJPvNvQ3WjB8jtGaF"
   },
   {
     "title": "Since U Been Gone",
     "artist": "Kelly Clarkson",
     "year": 2004,
     "spotifySearchUrl": "https://open.spotify.com/search/Since%20U%20Been%20Gone%20Kelly%20Clarkson",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Since%20U%20Been%20Gone%20Kelly%20Clarkson"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Since%20U%20Been%20Gone%20Kelly%20Clarkson",
+    "spotifyTrackUrl": "https://open.spotify.com/track/3xrn9i8zhNZsTtcoWgQEAd"
   },
   {
     "title": "I Heard It Through the Grapevine",
@@ -1600,7 +1613,8 @@ window.DECK =
     "artist": "The Band",
     "year": 1968,
     "spotifySearchUrl": "https://open.spotify.com/search/The%20Weight%20The%20Band",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=The%20Weight%20The%20Band"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=The%20Weight%20The%20Band",
+    "spotifyTrackUrl": "https://open.spotify.com/track/0P7DoyGrr4Wp9w5TotEtUC"
   },
   {
     "title": "Both Sides, Now",
@@ -1639,7 +1653,8 @@ window.DECK =
     "artist": "Guns N' Roses",
     "year": 1987,
     "spotifySearchUrl": "https://open.spotify.com/search/Sweet%20Child%20o'%20Mine%20Guns%20N'%20Roses",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Sweet%20Child%20o'%20Mine%20Guns%20N'%20Roses"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Sweet%20Child%20o'%20Mine%20Guns%20N'%20Roses",
+    "spotifyTrackUrl": "https://open.spotify.com/track/5HzLcjDzlykkKC0rw2R6WJ"
   },
   {
     "title": "Killing Me Softly with His Song",

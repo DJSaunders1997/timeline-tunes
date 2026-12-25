@@ -2275,19 +2275,40 @@
       }
     },
     "HUMBLE.\u0000Kendrick Lamar\u00002017": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/7KXjTSCq5nL1LoYtL7XAwS",
+      "title": "HUMBLE.",
+      "artist": "Kendrick Lamar",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "HUMBLE.",
+      "evidence": {
+        "heading": "HUMBLE. - Spotify",
+        "snippet": "Kendrick Lamar · DAMN. · 2017 · 2:57"
+      }
     },
     "thank u, next\u0000Ariana Grande\u00002018": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/3e9HZxeyfWwjeyPAMmWSSQ",
+      "title": "thank u, next",
+      "artist": "Ariana Grande",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "thank u, next",
+      "evidence": {
+        "heading": "thank u, next - Spotify",
+        "snippet": "Ariana Grande · thank u, next single · 2018 · 3:27"
+      }
     },
     "Shallow\u0000Lady Gaga & Bradley Cooper\u00002018": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/2VxeLyX666F8uXCJ0dZF8B",
+      "title": "Shallow",
+      "artist": "Lady Gaga & Bradley Cooper",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Shallow",
+      "evidence": {
+        "heading": "Shallow - Spotify",
+        "snippet": "Lady Gaga, Bradley Cooper · Shallow · 2018 · 3:35"
+      }
     },
     "Blinding Lights\u0000The Weeknd\u00002019": {
       "status": "validated",
@@ -2388,9 +2409,16 @@
       }
     },
     "About Damn Time\u0000Lizzo\u00002022": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/6HMtHNpW6YPi1hrw9tgF8P",
+      "title": "About Damn Time",
+      "artist": "Lizzo",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "About Damn Time",
+      "evidence": {
+        "heading": "About Damn Time - Spotify",
+        "snippet": "Lizzo · Special · 2022 · 3:11"
+      }
     },
     "Flowers\u0000Miley Cyrus\u00002023": {
       "status": "validated",
@@ -2407,9 +2435,16 @@
       }
     },
     "Kill Bill\u0000SZA\u00002022": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/1Qrg8KqiBpW07V7PNxwwwL",
+      "title": "Kill Bill",
+      "artist": "SZA",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Kill Bill",
+      "evidence": {
+        "heading": "Kill Bill - Spotify",
+        "snippet": "SZA · SOS · 2022 · 2:33"
+      }
     },
     "Espresso\u0000Sabrina Carpenter\u00002024": {
       "status": "validated",
@@ -2496,24 +2531,52 @@
       }
     },
     "I Want to Hold Your Hand\u0000The Beatles\u00001963": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/5Qe7NHxeLAn8KoLTNLSdwe",
+      "title": "I Want to Hold Your Hand",
+      "artist": "The Beatles",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "I Want To Hold Your Hand - Remastered 2009",
+      "evidence": {
+        "heading": "I Want To Hold Your Hand - Remastered 2009 - Spotify",
+        "snippet": "The Beatles · The Beatles 1962 - 1966 · 1973 · 2:26"
+      }
     },
     "Gimme Shelter\u0000The Rolling Stones\u00001969": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/6H3kDe7CGoWYBabAeVWGiD",
+      "title": "Gimme Shelter",
+      "artist": "The Rolling Stones",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Gimme Shelter",
+      "evidence": {
+        "heading": "Gimme Shelter - Spotify",
+        "snippet": "The Rolling Stones · Let It Bleed · 1969 · 4:30"
+      }
     },
     "ABC\u0000The Jackson 5\u00001970": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/6D8kc7RO0rqBLSo2YPflJ5",
+      "title": "ABC",
+      "artist": "The Jackson 5",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "ABC",
+      "evidence": {
+        "heading": "ABC - Spotify",
+        "snippet": "The Jackson 5 · ABC · 1970 · 2:54"
+      }
     },
     "Let's Stay Together\u0000Al Green\u00001971": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/63xdwScd1Ai1GigAwQxE8y",
+      "title": "Let's Stay Together",
+      "artist": "Al Green",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Let's Stay Together",
+      "evidence": {
+        "heading": "Let's Stay Together - Spotify",
+        "snippet": "Al Green · Let's Stay Together · 1972 · 3:19"
+      }
     },
     "Purple Rain\u0000Prince\u00001984": {
       "status": "validated",
@@ -2544,9 +2607,16 @@
       }
     },
     "The Power of Love\u0000Huey Lewis and the News\u00001985": {
-      "status": "unresolved",
-      "reason": "artist not confirmed",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/2olVm1lHicpveMAo4AUDRB",
+      "title": "The Power of Love",
+      "artist": "Huey Lewis and the News",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "The Power Of Love",
+      "evidence": {
+        "heading": "The Power Of Love - Spotify",
+        "snippet": "Huey Lewis & The News · Greatest Hits · 2006 · 3:54"
+      }
     },
     "I Wanna Dance with Somebody (Who Loves Me)\u0000Whitney Houston\u00001987": {
       "status": "validated",
@@ -2605,19 +2675,40 @@
       }
     },
     "Genie in a Bottle\u0000Christina Aguilera\u00001999": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/11mwFrKvLXCbcVGNxffGyP",
+      "title": "Genie in a Bottle",
+      "artist": "Christina Aguilera",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Genie In a Bottle",
+      "evidence": {
+        "heading": "Genie In a Bottle - Spotify",
+        "snippet": "Christina Aguilera · Christina Aguilera · 1999 · 3:37"
+      }
     },
     "Seven Nation Army\u0000The White Stripes\u00002003": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/4zA30wJPvNvQ3WjB8jtGaF",
+      "title": "Seven Nation Army",
+      "artist": "The White Stripes",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Seven Nation Army",
+      "evidence": {
+        "heading": "Seven Nation Army - Spotify",
+        "snippet": "The White Stripes · Seven Nation Army · 2003 · 3:52"
+      }
     },
     "Since U Been Gone\u0000Kelly Clarkson\u00002004": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/3xrn9i8zhNZsTtcoWgQEAd",
+      "title": "Since U Been Gone",
+      "artist": "Kelly Clarkson",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Since U Been Gone",
+      "evidence": {
+        "heading": "Since U Been Gone - Spotify",
+        "snippet": "Kelly Clarkson · Breakaway · 2004 · 3:08"
+      }
     },
     "I Heard It Through the Grapevine\u0000Gladys Knight & the Pips\u00001967": {
       "status": "validated",
@@ -2634,9 +2725,16 @@
       }
     },
     "The Weight\u0000The Band\u00001968": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/0P7DoyGrr4Wp9w5TotEtUC",
+      "title": "The Weight",
+      "artist": "The Band",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "The Weight - Remastered 2000",
+      "evidence": {
+        "heading": "The Weight - Remastered 2000 - Spotify",
+        "snippet": "The Band · Music From Big Pink · 1968 · 4:34"
+      }
     },
     "Both Sides, Now\u0000Joni Mitchell\u00001969": {
       "status": "validated",
@@ -2695,9 +2793,16 @@
       }
     },
     "Sweet Child o' Mine\u0000Guns N' Roses\u00001987": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/5HzLcjDzlykkKC0rw2R6WJ",
+      "title": "Sweet Child o' Mine",
+      "artist": "Guns N' Roses",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Sweet Child O' Mine",
+      "evidence": {
+        "heading": "Sweet Child O' Mine - Spotify",
+        "snippet": "Guns N' Roses · Appetite For Destruction · 1987 · 5:56"
+      }
     },
     "Killing Me Softly with His Song\u0000Fugees\u00001996": {
       "status": "unresolved",
