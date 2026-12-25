@@ -114,11 +114,12 @@ for (const [given, expected] of [
   ["bohemian rapsody", "Bohemian Rhapsody"], ["beyonce", "Beyoncé"],
   ["red hot chili", "Red Hot Chili Peppers"], ["RHCP", "Red Hot Chili Peppers"],
   ["earth wind and fire", "Earth, Wind & Fire"], ["rihanna", "Rihanna featuring Calvin Harris"],
+  ["dog days", "Dog Days Are Over"], ["florence", "Florence + The Machine"],
   ["Africa", "Africa (2018 Remaster)"], ["Hello", "Hello - Live at Wembley"],
   ["Hello", "Hello Live at Wembley"], ["Africa", "Africa 2018 Remaster"]
 ]) test(`fuzzy accepts ${given}`, () => assert.equal(G.answerMatches(given, expected), true));
 for (const [given, expected] of [
   ["", "Poker Face"], ["Nirvana", "Beyoncé"], ["Wonderwall", "Bohemian Rhapsody"],
   ["Queen", "Dancing Queen"], ["Africa", "Poker Face"], ["Poker Game", "Poker Face"],
-  ["Blur", "Blue"]
+  ["Blur", "Blue"], ["love", "Love Is All Around"], ["dog night", "Dog Days Are Over"]
 ]) test(`fuzzy rejects ${given || "blank"} vs ${expected}`, () => assert.equal(G.answerMatches(given, expected), false));

@@ -72,6 +72,10 @@
       root.innerHTML = `<section class="app result"><div class="result-mark ${result.correct ? '' : 'wrong'}">${result.correct ? '✓' : '✗'}</div>
         <div class="result-year">${esc(result.card.year)}</div><div class="result-song">${esc(result.card.title)}</div>
         <div class="muted">${esc(result.card.artist)}</div>
+        ${(result.guessedTitle || result.guessedArtist) ? `<div class="result-guesses">
+          ${result.guessedTitle ? `Song: “${esc(result.guessedTitle)}” → ${esc(result.card.title)} ${result.song ? '✓' : '✗'}` : ''}
+          ${result.guessedArtist ? `<br>Artist: “${esc(result.guessedArtist)}” → ${esc(result.card.artist)} ${result.artist ? '✓' : '✗'}` : ''}
+        </div>` : ''}
         <div>+${result.time} time · +${result.artist} artist · +${result.song} song = ${result.points} ${result.points === 1 ? 'pt' : 'pts'}</div>
         ${result.milestone ? '<div class="muted">10 cards — target hit, keep going?</div>' : ''}
         <button class="primary" data-action="next">Next song</button>
@@ -133,6 +137,8 @@
       }
       if (action === 'reveal') {
         result = GameLogic.reveal(game, titleGuess, artistGuess);
+        result.guessedTitle = titleGuess.trim();
+        result.guessedArtist = artistGuess.trim();
         phase = 'result';
       }
       render();

@@ -90,6 +90,24 @@
         (a.split(" ").length > 1 && compactB.length >= 2 && compactB === initials(a))) return true;
     const wordsA = a.split(" ").filter(word => !["and", "of"].includes(word));
     const wordsB = b.split(" ").filter(word => !["and", "of"].includes(word));
+    const partial = (guess, answer) => {
+      if (guess.length >= answer.length) return false;
+      let cursor = 0, matched = 0, distinctive = false;
+      for (const word of guess) {
+        let found = -1;
+        for (let i = cursor; i < answer.length; i++) {
+          const candidate = answer[i], size = Math.max(word.length, candidate.length);
+          if (candidate === word || (size >= 4 && 1 - distance(word, candidate) / size >= 0.75)) {
+            found = i; break;
+          }
+        }
+        if (found < 0) return false;
+        cursor = found + 1; matched++;
+        if (word.length >= 5) distinctive = true;
+      }
+      return matched >= 2 || (matched === 1 && distinctive && cursor < answer.length);
+    };
+    if (partial(wordsA, wordsB) || partial(wordsB, wordsA)) return true;
     if ((wordsA.length === 1 && wordsA[0].length >= 7 && wordsB.includes(wordsA[0])) ||
         (wordsB.length === 1 && wordsB[0].length >= 7 && wordsA.includes(wordsB[0]))) return true;
     const shorterWords = wordsA.length <= wordsB.length ? wordsA : wordsB;
