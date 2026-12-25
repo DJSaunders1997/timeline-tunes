@@ -2805,19 +2805,40 @@
       }
     },
     "Killing Me Softly with His Song\u0000Fugees\u00001996": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/0Q0IVlqMV64kNLlwjPj0Hl",
+      "title": "Killing Me Softly with His Song",
+      "artist": "Fugees",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Killing Me Softly With His Song",
+      "evidence": {
+        "heading": "Killing Me Softly With His Song - Spotify",
+        "snippet": "Fugees, Ms. Lauryn Hill · The Score · 1996 · 4:58"
+      }
     },
     "Chasing Pavements\u0000Adele\u00002008": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/56pHllZT7QOacB0bP56ofx",
+      "title": "Chasing Pavements",
+      "artist": "Adele",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Chasing Pavements",
+      "evidence": {
+        "heading": "Chasing Pavements - Spotify",
+        "snippet": "Adele · 19 · 2008 · 3:30"
+      }
     },
     "We Found Love\u0000Rihanna featuring Calvin Harris\u00002011": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/6qn9YLKt13AGvpq9jfO8py",
+      "title": "We Found Love",
+      "artist": "Rihanna featuring Calvin Harris",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "We Found Love",
+      "evidence": {
+        "heading": "We Found Love - Spotify",
+        "snippet": "Rihanna, Calvin Harris · Talk That Talk · 2011 · 3:35"
+      }
     },
     "Heat Waves\u0000Glass Animals\u00002020": {
       "status": "validated",
@@ -2876,9 +2897,16 @@
       }
     },
     "Gangsta's Paradise\u0000Coolio featuring L.V.\u00001995": {
-      "status": "unresolved",
-      "reason": "title mismatch",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/1DIXPcTDzTj8ZMHt3PDt8p",
+      "title": "Gangsta's Paradise",
+      "artist": "Coolio featuring L.V.",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Gangsta's Paradise",
+      "evidence": {
+        "heading": "Gangsta's Paradise - Spotify",
+        "snippet": "Coolio, L.V. · Gangsta's Paradise · 1995 · 4:00"
+      }
     },
     "I Want It That Way\u0000Backstreet Boys\u00001999": {
       "status": "validated",
@@ -2895,24 +2923,52 @@
       }
     },
     "No Diggity\u0000Blackstreet featuring Dr. Dre\u00001996": {
-      "status": "unresolved",
-      "reason": "artist not confirmed",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/6MdqqkQ8sSC0WB4i8PyRuQ",
+      "title": "No Diggity",
+      "artist": "Blackstreet featuring Dr. Dre",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "No Diggity",
+      "evidence": {
+        "heading": "No Diggity - Spotify",
+        "snippet": "Blackstreet, Dr. Dre, Queen Pen · Another Level · 1996 · 5:04"
+      }
     },
     "Oops!... I Did It Again\u0000Britney Spears\u00002000": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/6naxalmIoLFWR0siv8dnQQ",
+      "title": "Oops!... I Did It Again",
+      "artist": "Britney Spears",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Oops!...I Did It Again",
+      "evidence": {
+        "heading": "Oops!...I Did It Again - Spotify",
+        "snippet": "Britney Spears · Oops!... I Did It Again · 2000 · 3:31"
+      }
     },
     "Fallin'\u0000Alicia Keys\u00002001": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/0KQx6HOpJueiSkztcS0r7D",
+      "title": "Fallin'",
+      "artist": "Alicia Keys",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Fallin'",
+      "evidence": {
+        "heading": "Fallin' - Spotify",
+        "snippet": "Alicia Keys · Songs In A Minor · 2001 · 3:30"
+      }
     },
     "Sk8er Boi\u0000Avril Lavigne\u00002002": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/00Mb3DuaIH1kjrwOku9CGU",
+      "title": "Sk8er Boi",
+      "artist": "Avril Lavigne",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Sk8er Boi",
+      "evidence": {
+        "heading": "Sk8er Boi - Spotify",
+        "snippet": "Avril Lavigne · Let Go · 2002 · 3:24"
+      }
     },
     "Dare\u0000Gorillaz\u00002005": {
       "status": "validated",
@@ -2971,9 +3027,16 @@
       }
     },
     "Despacito\u0000Luis Fonsi featuring Daddy Yankee\u00002017": {
-      "status": "unresolved",
-      "reason": "title mismatch",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/6habFhsOp2NvshLv26DqMb",
+      "title": "Despacito",
+      "artist": "Luis Fonsi featuring Daddy Yankee",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Despacito",
+      "evidence": {
+        "heading": "Despacito - Spotify",
+        "snippet": "Luis Fonsi, Daddy Yankee · VIDA · 2019 · 3:49"
+      }
     },
     "Perfect\u0000Ed Sheeran\u00002017": {
       "status": "validated",
@@ -3004,19 +3067,40 @@
       }
     },
     "All of Me\u0000John Legend\u00002013": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/3U4isOIWM3VvDubwSI3y7a",
+      "title": "All of Me",
+      "artist": "John Legend",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "All of Me",
+      "evidence": {
+        "heading": "All of Me - Spotify",
+        "snippet": "John Legend · Love In The Future · 2013 · 4:29"
+      }
     },
     "Sorry\u0000Justin Bieber\u00002015": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/09CtPGIpYB4BrO8qb1RGsF",
+      "title": "Sorry",
+      "artist": "Justin Bieber",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Sorry",
+      "evidence": {
+        "heading": "Sorry - Spotify",
+        "snippet": "Justin Bieber · Purpose · 2015 · 3:20"
+      }
     },
     "Rather Be\u0000Clean Bandit featuring Jess Glynne\u00002014": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/0am001WwFBVGDGLwRh3ixi",
+      "title": "Rather Be",
+      "artist": "Clean Bandit featuring Jess Glynne",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Rather Be (feat. Jess Glynne)",
+      "evidence": {
+        "heading": "Rather Be (feat. Jess Glynne) - Spotify",
+        "snippet": "Clean Bandit, Jess Glynne · New Eyes · 2014 · 3:47"
+      }
     },
     "Wake Me Up\u0000Avicii\u00002013": {
       "status": "validated",
@@ -3075,9 +3159,16 @@
       }
     },
     "Rockstar\u0000DaBaby featuring Roddy Ricch\u00002020": {
-      "status": "unresolved",
-      "reason": "artist not confirmed",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/7ytR5pFWmSjzHJIeQkgog4",
+      "title": "Rockstar",
+      "artist": "DaBaby featuring Roddy Ricch",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "ROCKSTAR (feat. Roddy Ricch)",
+      "evidence": {
+        "heading": "ROCKSTAR (feat. Roddy Ricch) - Spotify",
+        "snippet": "DaBaby, Roddy Ricch · BLAME IT ON BABY · 2020 · 3:01"
+      }
     },
     "Toosie Slide\u0000Drake\u00002020": {
       "status": "validated",
@@ -3094,14 +3185,28 @@
       }
     },
     "WAP\u0000Cardi B featuring Megan Thee Stallion\u00002020": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/4Oun2ylbjFKMPTiaSbbCih",
+      "title": "WAP",
+      "artist": "Cardi B featuring Megan Thee Stallion",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "WAP (feat. Megan Thee Stallion)",
+      "evidence": {
+        "heading": "WAP (feat. Megan Thee Stallion) - Spotify",
+        "snippet": "Cardi B, Megan Thee Stallion · WAP · 2020 · 3:07"
+      }
     },
     "Rain on Me\u0000Lady Gaga & Ariana Grande\u00002020": {
-      "status": "unresolved",
-      "reason": "non-canonical track URL",
-      "source": "websearch-index"
+      "status": "validated",
+      "spotifyTrackUrl": "https://open.spotify.com/track/7ju97lgwC2rKQ6wwsf9no9",
+      "title": "Rain on Me",
+      "artist": "Lady Gaga & Ariana Grande",
+      "source": "websearch-index + Spotify oEmbed",
+      "oembedTitle": "Rain On Me (with Ariana Grande)",
+      "evidence": {
+        "heading": "Rain On Me (with Ariana Grande) - Spotify",
+        "snippet": "Lady Gaga, Ariana Grande · Chromatica · 2020 · 3:02"
+      }
     },
     "Dynamite\u0000BTS\u00002020": {
       "status": "unresolved",

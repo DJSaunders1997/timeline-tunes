@@ -1661,21 +1661,24 @@ window.DECK =
     "artist": "Fugees",
     "year": 1996,
     "spotifySearchUrl": "https://open.spotify.com/search/Killing%20Me%20Softly%20with%20His%20Song%20Fugees",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Killing%20Me%20Softly%20with%20His%20Song%20Fugees"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Killing%20Me%20Softly%20with%20His%20Song%20Fugees",
+    "spotifyTrackUrl": "https://open.spotify.com/track/0Q0IVlqMV64kNLlwjPj0Hl"
   },
   {
     "title": "Chasing Pavements",
     "artist": "Adele",
     "year": 2008,
     "spotifySearchUrl": "https://open.spotify.com/search/Chasing%20Pavements%20Adele",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Chasing%20Pavements%20Adele"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Chasing%20Pavements%20Adele",
+    "spotifyTrackUrl": "https://open.spotify.com/track/56pHllZT7QOacB0bP56ofx"
   },
   {
     "title": "We Found Love",
     "artist": "Rihanna featuring Calvin Harris",
     "year": 2011,
     "spotifySearchUrl": "https://open.spotify.com/search/We%20Found%20Love%20Rihanna%20featuring%20Calvin%20Harris",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=We%20Found%20Love%20Rihanna%20featuring%20Calvin%20Harris"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=We%20Found%20Love%20Rihanna%20featuring%20Calvin%20Harris",
+    "spotifyTrackUrl": "https://open.spotify.com/track/6qn9YLKt13AGvpq9jfO8py"
   },
   {
     "title": "Heat Waves",
@@ -1714,7 +1717,8 @@ window.DECK =
     "artist": "Coolio featuring L.V.",
     "year": 1995,
     "spotifySearchUrl": "https://open.spotify.com/search/Gangsta's%20Paradise%20Coolio%20featuring%20L.V.",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Gangsta's%20Paradise%20Coolio%20featuring%20L.V."
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Gangsta's%20Paradise%20Coolio%20featuring%20L.V.",
+    "spotifyTrackUrl": "https://open.spotify.com/track/1DIXPcTDzTj8ZMHt3PDt8p"
   },
   {
     "title": "I Want It That Way",
@@ -1729,28 +1733,32 @@ window.DECK =
     "artist": "Blackstreet featuring Dr. Dre",
     "year": 1996,
     "spotifySearchUrl": "https://open.spotify.com/search/No%20Diggity%20Blackstreet%20featuring%20Dr.%20Dre",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=No%20Diggity%20Blackstreet%20featuring%20Dr.%20Dre"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=No%20Diggity%20Blackstreet%20featuring%20Dr.%20Dre",
+    "spotifyTrackUrl": "https://open.spotify.com/track/6MdqqkQ8sSC0WB4i8PyRuQ"
   },
   {
     "title": "Oops!... I Did It Again",
     "artist": "Britney Spears",
     "year": 2000,
     "spotifySearchUrl": "https://open.spotify.com/search/Oops!...%20I%20Did%20It%20Again%20Britney%20Spears",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Oops!...%20I%20Did%20It%20Again%20Britney%20Spears"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Oops!...%20I%20Did%20It%20Again%20Britney%20Spears",
+    "spotifyTrackUrl": "https://open.spotify.com/track/6naxalmIoLFWR0siv8dnQQ"
   },
   {
     "title": "Fallin'",
     "artist": "Alicia Keys",
     "year": 2001,
     "spotifySearchUrl": "https://open.spotify.com/search/Fallin'%20Alicia%20Keys",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Fallin'%20Alicia%20Keys"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Fallin'%20Alicia%20Keys",
+    "spotifyTrackUrl": "https://open.spotify.com/track/0KQx6HOpJueiSkztcS0r7D"
   },
   {
     "title": "Sk8er Boi",
     "artist": "Avril Lavigne",
     "year": 2002,
     "spotifySearchUrl": "https://open.spotify.com/search/Sk8er%20Boi%20Avril%20Lavigne",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Sk8er%20Boi%20Avril%20Lavigne"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Sk8er%20Boi%20Avril%20Lavigne",
+    "spotifyTrackUrl": "https://open.spotify.com/track/00Mb3DuaIH1kjrwOku9CGU"
   },
   {
     "title": "Dare",
@@ -1789,7 +1797,8 @@ window.DECK =
     "artist": "Luis Fonsi featuring Daddy Yankee",
     "year": 2017,
     "spotifySearchUrl": "https://open.spotify.com/search/Despacito%20Luis%20Fonsi%20featuring%20Daddy%20Yankee",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Despacito%20Luis%20Fonsi%20featuring%20Daddy%20Yankee"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Despacito%20Luis%20Fonsi%20featuring%20Daddy%20Yankee",
+    "spotifyTrackUrl": "https://open.spotify.com/track/6habFhsOp2NvshLv26DqMb"
   },
   {
     "title": "Perfect",
@@ -1812,21 +1821,24 @@ window.DECK =
     "artist": "John Legend",
     "year": 2013,
     "spotifySearchUrl": "https://open.spotify.com/search/All%20of%20Me%20John%20Legend",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=All%20of%20Me%20John%20Legend"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=All%20of%20Me%20John%20Legend",
+    "spotifyTrackUrl": "https://open.spotify.com/track/3U4isOIWM3VvDubwSI3y7a"
   },
   {
     "title": "Sorry",
     "artist": "Justin Bieber",
     "year": 2015,
     "spotifySearchUrl": "https://open.spotify.com/search/Sorry%20Justin%20Bieber",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Sorry%20Justin%20Bieber"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Sorry%20Justin%20Bieber",
+    "spotifyTrackUrl": "https://open.spotify.com/track/09CtPGIpYB4BrO8qb1RGsF"
   },
   {
     "title": "Rather Be",
     "artist": "Clean Bandit featuring Jess Glynne",
     "year": 2014,
     "spotifySearchUrl": "https://open.spotify.com/search/Rather%20Be%20Clean%20Bandit%20featuring%20Jess%20Glynne",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Rather%20Be%20Clean%20Bandit%20featuring%20Jess%20Glynne"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Rather%20Be%20Clean%20Bandit%20featuring%20Jess%20Glynne",
+    "spotifyTrackUrl": "https://open.spotify.com/track/0am001WwFBVGDGLwRh3ixi"
   },
   {
     "title": "Wake Me Up",
@@ -1865,7 +1877,8 @@ window.DECK =
     "artist": "DaBaby featuring Roddy Ricch",
     "year": 2020,
     "spotifySearchUrl": "https://open.spotify.com/search/Rockstar%20DaBaby%20featuring%20Roddy%20Ricch",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Rockstar%20DaBaby%20featuring%20Roddy%20Ricch"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Rockstar%20DaBaby%20featuring%20Roddy%20Ricch",
+    "spotifyTrackUrl": "https://open.spotify.com/track/7ytR5pFWmSjzHJIeQkgog4"
   },
   {
     "title": "Toosie Slide",
@@ -1880,14 +1893,16 @@ window.DECK =
     "artist": "Cardi B featuring Megan Thee Stallion",
     "year": 2020,
     "spotifySearchUrl": "https://open.spotify.com/search/WAP%20Cardi%20B%20featuring%20Megan%20Thee%20Stallion",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=WAP%20Cardi%20B%20featuring%20Megan%20Thee%20Stallion"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=WAP%20Cardi%20B%20featuring%20Megan%20Thee%20Stallion",
+    "spotifyTrackUrl": "https://open.spotify.com/track/4Oun2ylbjFKMPTiaSbbCih"
   },
   {
     "title": "Rain on Me",
     "artist": "Lady Gaga & Ariana Grande",
     "year": 2020,
     "spotifySearchUrl": "https://open.spotify.com/search/Rain%20on%20Me%20Lady%20Gaga%20%26%20Ariana%20Grande",
-    "youtubeSearchUrl": "https://music.youtube.com/search?q=Rain%20on%20Me%20Lady%20Gaga%20%26%20Ariana%20Grande"
+    "youtubeSearchUrl": "https://music.youtube.com/search?q=Rain%20on%20Me%20Lady%20Gaga%20%26%20Ariana%20Grande",
+    "spotifyTrackUrl": "https://open.spotify.com/track/7ju97lgwC2rKQ6wwsf9no9"
   },
   {
     "title": "Dynamite",
