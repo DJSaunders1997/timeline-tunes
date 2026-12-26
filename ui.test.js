@@ -109,6 +109,12 @@ test("year wheel shows a centred default and selects tapped years", () => {
   h.click("year", {year: "2025"});
   assert.match(h.root.innerHTML, /aria-valuenow="2025"/);
 });
+test("year wheel contains the full range for native multi-year fling", () => {
+  const h = harness(); h.click("start"); h.click("play"); h.click("slot", {slot: "0"});
+  assert.equal((h.root.innerHTML.match(/class="wheel-year/g) || []).length, 66);
+  assert.match(h.root.innerHTML, /data-year="1960"/);
+  assert.match(h.root.innerHTML, /data-year="2025"/);
+});
 test("reveal displays three-point breakdown, then Next song", () => {
   const h = harness(); h.click("start"); const card = h.state().pending.card;
   h.click("play"); h.click("slot", {slot: "1"});

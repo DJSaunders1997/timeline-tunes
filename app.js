@@ -14,9 +14,20 @@
   function yearWheel() {
     const year = Number(yearGuess) || 1960;
     return `<div class="year-wheel" id="guess-year" role="spinbutton" tabindex="0" aria-label="Year" aria-valuemin="1960" aria-valuemax="2025" aria-valuenow="${year}">
-      ${[year - 2, year - 1, year, year + 1, year + 2].filter(y => y >= 1960 && y <= 2025).map(y =>
+      ${Array.from({length: 66}, (_, i) => i + 1960).map(y =>
         `<button type="button" class="wheel-year ${y === year ? 'selected' : ''}" data-action="year" data-year="${y}" tabindex="-1">${y}</button>`).join('')}
     </div>`;
+  }
+  function syncWheel() {
+    const wheel = root.querySelector && root.querySelector('#guess-year');
+    if (!wheel) return;
+    const item = wheel.querySelector('.wheel-year');
+    if (!item) return;
+    const height = item.getBoundingClientRect().height;
+    const year = Math.max(1960, Math.min(2025, 1960 + Math.round((wheel.scrollTop + (wheel.clientHeight - height) / 2) / height)));
+    if (yearGuess !== String(year)) yearGuess = String(year);
+    wheel.querySelectorAll('.wheel-year').forEach(button => button.classList.toggle('selected', Number(button.dataset.year) === year));
+    wheel.setAttribute('aria-valuenow', year);
   }
 
   function savedGame() {
@@ -132,6 +143,12 @@
     </section>`;
     const newTimeline = root.querySelector && root.querySelector('.timeline');
     if (newTimeline) newTimeline.scrollLeft = scrollPosition;
+    const wheel = root.querySelector && root.querySelector('#guess-year');
+    if (wheel) {
+      const item = wheel.querySelector('.wheel-year');
+      wheel.scrollTop = (Number(yearGuess) - 1960) * item.getBoundingClientRect().height - (wheel.clientHeight - item.getBoundingClientRect().height) / 2;
+      wheel.addEventListener('scroll', syncWheel, {passive: true});
+    }
     if (animateCardId) {
       const card = root.querySelector && root.querySelector(`[data-card-id="${esc(animateCardId)}"]`);
       if (card) {
@@ -147,12 +164,6 @@
     if (event.target.id === 'guess-artist') artistGuess = event.target.value;
     if (event.target.closest && event.target.closest('#guess-year')) return;
   });
-  root.addEventListener('wheel', event => {
-    if (!event.target.closest || !event.target.closest('#guess-year')) return;
-    event.preventDefault();
-    const next = Math.max(1960, Math.min(2025, Number(yearGuess) + (event.deltaY > 0 ? 1 : -1)));
-    if (next !== Number(yearGuess)) { yearGuess = String(next); render(); }
-  }, {passive: false});
   root.addEventListener('keydown', event => {
     if (event.target.id !== 'guess-year') return;
     const delta = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
