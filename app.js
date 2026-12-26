@@ -90,7 +90,7 @@
         output += `<article class="card" data-card-id="${esc(card.id)}">${art(card)}<div class="year">${esc(card.year)}</div><div class="song">${esc(card.title)}</div><div class="artist">${esc(card.artist)}</div></article>`;
       }
     }
-    return output + '</div>' + (game.wrong?.length ? `<section class="wrong-row"><strong>Wrong</strong><div class="timeline">${game.wrong.map(card => `<article class="card wrong-card">${art(card)}<div class="year">${esc(card.year)}</div><div class="song">${esc(card.title)}</div><div class="artist">${esc(card.artist)}</div></article>`).join('')}</div></section>` : '');
+    return output + '</div><div class="timeline-hint">Swipe timeline</div>' + (game.wrong?.length ? `<section class="wrong-row"><strong>Wrong</strong><div class="timeline">${game.wrong.map(card => `<article class="card wrong-card">${art(card)}<div class="year">${esc(card.year)}</div><div class="song">${esc(card.title)}</div><div class="artist">${esc(card.artist)}</div></article>`).join('')}</div></section>` : '');
   }
   function render() {
     if (phase === 'result') {
