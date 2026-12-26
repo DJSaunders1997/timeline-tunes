@@ -58,6 +58,13 @@
     assert(Number.isInteger(slot) && slot >= 0 && slot <= state.timeline.length, "Invalid slot");
     state.pending.slot = slot;
   }
+  function defaultYear(timeline, slot) {
+    const years = timeline.map(card => Number(card.year)).sort((a, b) => a - b);
+    const clamp = value => Math.max(1960, Math.min(2025, value));
+    if (slot <= 0) return clamp(years[0] - 3);
+    if (slot >= years.length) return clamp(years[years.length - 1] + 3);
+    return clamp(Math.round((years[slot - 1] + years[slot]) / 2));
+  }
   function normalizeAnswer(value) {
     return String(value == null ? "" : value).normalize("NFKD")
       .replace(/[\u0300-\u036f]/g, "").toLowerCase()
@@ -152,5 +159,5 @@
     return {correct: !!time, card: copy(pending.card), time, year, artist: performer, song,
       points: time + year + performer + song, milestone: before < 10 && state.timeline.length >= 10};
   }
-  return {setup, draw, skip, place, reveal, answerMatches, normalizeAnswer};
+  return {setup, draw, skip, place, defaultYear, reveal, answerMatches, normalizeAnswer};
 });

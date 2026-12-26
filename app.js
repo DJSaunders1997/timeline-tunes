@@ -7,6 +7,9 @@
   })[c]);
   let game = null, phase = 'play', result = null, selected = null;
   let titleGuess = '', artistGuess = '', yearGuess = '', popupBlocked = false, error = '';
+  function defaultYear(slot) {
+    return GameLogic.defaultYear(game.timeline, slot);
+  }
 
   function savedGame() {
     try {
@@ -106,7 +109,7 @@
           selected !== null ? `<div class="guesses">
             <input id="guess-title" maxlength="120" placeholder="Song?" aria-label="Song?" value="${esc(titleGuess)}">
             <input id="guess-artist" maxlength="120" placeholder="Artist?" aria-label="Artist?" value="${esc(artistGuess)}">
-            <input id="guess-year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Year?" aria-label="Year?" value="${esc(yearGuess)}">
+            <label class="year-guess" for="guess-year"><strong id="guess-year-readout">${esc(yearGuess)}</strong><input id="guess-year" type="range" min="1960" max="2025" step="1" aria-label="Year?" value="${esc(yearGuess)}"></label>
           </div><button class="primary" data-action="reveal">Reveal</button>` : ''}
         ${error ? `<div class="error" role="alert">${esc(error)}</div>` : ''}
         <div class="bottom"><button class="small-button" data-action="skip">Skip song</button></div>
@@ -121,7 +124,11 @@
   root.addEventListener('input', event => {
     if (event.target.id === 'guess-title') titleGuess = event.target.value;
     if (event.target.id === 'guess-artist') artistGuess = event.target.value;
-    if (event.target.id === 'guess-year') yearGuess = event.target.value.replace(/\D/g, '').slice(0, 4);
+    if (event.target.id === 'guess-year') {
+      yearGuess = event.target.value;
+      const readout = root.querySelector('#guess-year-readout');
+      if (readout) readout.textContent = yearGuess;
+    }
   });
   root.addEventListener('click', event => {
     const button = event.target.closest('[data-action]');
@@ -144,6 +151,7 @@
       if (action === 'slot') {
         selected = Number(button.dataset.slot);
         GameLogic.place(game, selected);
+        yearGuess = String(defaultYear(selected));
       }
       if (action === 'skip') {
         const card = GameLogic.skip(game);

@@ -116,6 +116,15 @@ test("exact year scores one point and wrong or blank year does not", () => {
   const next = s.pending.card;
   assert.equal(G.reveal(s, "", "", String(next.year + 1)).year, 0);
 });
+test("year slider defaults to before, between, and after slot midpoints", () => {
+  const timeline = [{year: 1965}, {year: 1976}, {year: 1989}];
+  assert.equal(G.defaultYear(timeline, 0), 1962);
+  assert.equal(G.defaultYear(timeline, 1), 1971);
+  assert.equal(G.defaultYear(timeline, 2), 1983);
+  assert.equal(G.defaultYear(timeline, 3), 1992);
+  assert.equal(G.defaultYear([{year: 1960}], 0), 1960);
+  assert.equal(G.defaultYear([{year: 2025}], 1), 2025);
+});
 for (const [given, expected] of [
   ["pokerface", "Poker Face"], ["beatles", "The Beatles"],
   ["bohemian", "Bohemian Rhapsody"],
