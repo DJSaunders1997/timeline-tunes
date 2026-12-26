@@ -72,14 +72,13 @@
     game = null; error = '';
     root.innerHTML = `<section class="app setup">
       <h1 class="title">Timeline <span class="accent">Tunes</span></h1>
-      <button class="primary" data-action="start">Start</button>
-      ${savedGame() ? '<button class="link" data-action="continue">Continue</button>' : ''}
+      ${savedGame() ? '<button class="primary" data-action="continue">Continue</button><button class="link" data-action="start">New game</button>' : '<button class="primary" data-action="start">Start</button>'}
     </section>`;
   }
   function slotLabel(timeline, i) {
-    if (i === 0) return `Before ${timeline[0].year}`;
-    if (i === timeline.length) return `After ${timeline[i - 1].year}`;
-    return `Between ${timeline[i - 1].year}–${timeline[i].year}`;
+    if (i === 0) return `← ${timeline[0].year}`;
+    if (i === timeline.length) return `${timeline[i - 1].year} →`;
+    return `${timeline[i - 1].year}–${timeline[i].year}`;
   }
   function timeline(slots) {
     let output = '<div class="timeline">';
@@ -104,7 +103,7 @@
           ${result.guessedArtist ? `<br>Artist: “${esc(result.guessedArtist)}” → ${esc(result.card.artist)} ${result.artist ? '✓' : '✗'}` : ''}
           ${result.guessedYear ? `<br>Year: ${esc(result.guessedYear)} guessed → ${esc(result.card.year)} ${result.year ? '✓' : '✗'}` : ''}
         </div>` : ''}
-         ${result.yearDistance > 0 && result.yearDistance <= 5 ? `<div class="near-miss">${result.yearDistance <= 2 ? `So close — ${result.yearDistance} years out` : 'Warm — within 5 years'}</div>` : ''}
+         ${result.yearDistance > 0 && result.yearDistance <= 5 ? `<div class="near-miss">${result.yearDistance <= 2 ? `So close — ${result.yearDistance} ${result.yearDistance === 1 ? 'year' : 'years'} out` : 'Warm — within 5 years'}</div>` : ''}
          ${result.points === 4 ? '<div class="confetti" aria-label="Perfect round">🎉 🎊 🎉</div>' : ''}
         <div>+${result.time} time · +${result.year} year · +${result.artist} artist · +${result.song} song = ${result.points} ${result.points === 1 ? 'pt' : 'pts'}</div>
         ${result.milestone ? '<div class="muted">10 cards — target hit, keep going?</div>' : ''}
@@ -185,6 +184,7 @@
         selected = Number(button.dataset.slot);
         GameLogic.place(game, selected);
         yearGuess = String(defaultYear(selected));
+        if (button.scrollIntoView) button.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'center'});
       }
       if (action === 'year') {
         yearGuess = String(Math.max(1960, Math.min(2025, Number(button.dataset.year))));

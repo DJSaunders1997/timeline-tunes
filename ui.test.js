@@ -90,9 +90,9 @@ test("slot labels include years and guessing inputs appear only after choosing",
   const h = harness(); h.click("start");
   h.state().timeline = [{year: 1975, title: "First", artist: "A"}, {year: 1989, title: "Second", artist: "B"}];
   h.click("play");
-  assert.match(h.root.innerHTML, /Before 1975/);
-  assert.match(h.root.innerHTML, /Between 1975–1989/);
-  assert.match(h.root.innerHTML, /After 1989/);
+  assert.match(h.root.innerHTML, /← 1975/);
+  assert.match(h.root.innerHTML, /1975–1989/);
+  assert.match(h.root.innerHTML, /1989 →/);
   assert.doesNotMatch(h.root.innerHTML, /Song\?|Artist\?/);
   h.click("slot", {slot: "0"});
   assert.match(h.root.innerHTML, /Song\?/);
