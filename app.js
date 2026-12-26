@@ -11,6 +11,13 @@
   function defaultYear(slot) {
     return GameLogic.defaultYear(game.timeline, slot);
   }
+  function yearWheel() {
+    const year = Number(yearGuess) || 1960;
+    return `<div class="year-wheel" id="guess-year" role="spinbutton" tabindex="0" aria-label="Year" aria-valuemin="1960" aria-valuemax="2025" aria-valuenow="${year}">
+      ${[year - 2, year - 1, year, year + 1, year + 2].filter(y => y >= 1960 && y <= 2025).map(y =>
+        `<button type="button" class="wheel-year ${y === year ? 'selected' : ''}" data-action="year" data-year="${y}" tabindex="-1">${y}</button>`).join('')}
+    </div>`;
+  }
 
   function savedGame() {
     try {
@@ -116,7 +123,7 @@
           selected !== null ? `<div class="guesses">
             <input id="guess-title" maxlength="120" placeholder="Song?" aria-label="Song?" value="${esc(titleGuess)}">
             <input id="guess-artist" maxlength="120" placeholder="Artist?" aria-label="Artist?" value="${esc(artistGuess)}">
-            <label class="year-guess" for="guess-year"><strong id="guess-year-readout">${esc(yearGuess)}</strong><input id="guess-year" type="range" min="1960" max="2025" step="1" aria-label="Year?" value="${esc(yearGuess)}"></label>
+            <label class="year-guess">Year${yearWheel()}</label>
           </div><button class="primary" data-action="reveal">Reveal</button>` : ''}
         ${error ? `<div class="error" role="alert">${esc(error)}</div>` : ''}
         <div class="bottom"><button class="small-button" data-action="skip">Skip song</button></div>
@@ -139,11 +146,22 @@
   root.addEventListener('input', event => {
     if (event.target.id === 'guess-title') titleGuess = event.target.value;
     if (event.target.id === 'guess-artist') artistGuess = event.target.value;
-    if (event.target.id === 'guess-year') {
-      yearGuess = event.target.value;
-      const readout = root.querySelector('#guess-year-readout');
-      if (readout) readout.textContent = yearGuess;
-    }
+    if (event.target.closest && event.target.closest('#guess-year')) return;
+  });
+  root.addEventListener('wheel', event => {
+    if (!event.target.closest || !event.target.closest('#guess-year')) return;
+    event.preventDefault();
+    const next = Math.max(1960, Math.min(2025, Number(yearGuess) + (event.deltaY > 0 ? 1 : -1)));
+    if (next !== Number(yearGuess)) { yearGuess = String(next); render(); }
+  }, {passive: false});
+  root.addEventListener('keydown', event => {
+    if (event.target.id !== 'guess-year') return;
+    const delta = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
+    if (!delta) return;
+    event.preventDefault();
+    yearGuess = String(Math.max(1960, Math.min(2025, Number(yearGuess) + delta)));
+    render();
+    root.querySelector('#guess-year')?.focus();
   });
   root.addEventListener('click', event => {
     const button = event.target.closest('[data-action]');
@@ -167,6 +185,9 @@
         selected = Number(button.dataset.slot);
         GameLogic.place(game, selected);
         yearGuess = String(defaultYear(selected));
+      }
+      if (action === 'year') {
+        yearGuess = String(Math.max(1960, Math.min(2025, Number(button.dataset.year))));
       }
       if (action === 'skip') {
         const card = GameLogic.skip(game);

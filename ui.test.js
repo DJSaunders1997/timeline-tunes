@@ -99,6 +99,16 @@ test("slot labels include years and guessing inputs appear only after choosing",
   assert.match(h.root.innerHTML, /Artist\?/);
   assert.match(h.root.innerHTML, /data-action="reveal"/);
 });
+test("year wheel shows a centred default and selects tapped years", () => {
+  const h = harness(); h.click("start"); h.click("play"); h.click("slot", {slot: "0"});
+  assert.match(h.root.innerHTML, /class="year-wheel"/);
+  assert.match(h.root.innerHTML, /role="spinbutton"/);
+  const year = h.state().pending.card.year;
+  h.click("year", {year: "1960"});
+  assert.match(h.root.innerHTML, /aria-valuenow="1960"/);
+  h.click("year", {year: "2025"});
+  assert.match(h.root.innerHTML, /aria-valuenow="2025"/);
+});
 test("reveal displays three-point breakdown, then Next song", () => {
   const h = harness(); h.click("start"); const card = h.state().pending.card;
   h.click("play"); h.click("slot", {slot: "1"});
