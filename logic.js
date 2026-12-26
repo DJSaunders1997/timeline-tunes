@@ -31,7 +31,7 @@
       return {...copy(card), id};
     });
     const shuffled = shuffle(deck, options.random || Math.random);
-    return {timeline: [shuffled.shift()], score: 0, deck: shuffled, discard: [], pending: null, phase: "playing"};
+    return {timeline: [shuffled.shift()], score: 0, deck: shuffled, discard: [], wrong: [], pending: null, phase: "playing"};
   }
   function draw(state, random = Math.random) {
     playing(state);
@@ -152,11 +152,12 @@
     const song = answerMatches(title, pending.card.title) ? 1 : 0;
     const performer = answerMatches(artist, pending.card.artist) ? 1 : 0;
     const year = String(yearGuess == null ? "" : yearGuess).trim() === String(pending.card.year) ? 1 : 0;
+    const yearDistance = Number.isFinite(Number(yearGuess)) ? Math.abs(Number(yearGuess) - pending.card.year) : null;
     if (time) state.timeline.splice(pending.slot, 0, pending.card);
-    else state.discard.push(pending.card);
+    else { state.discard.push(pending.card); state.wrong.push(pending.card); }
     state.score += time + year + performer + song;
     state.pending = null;
-    return {correct: !!time, card: copy(pending.card), time, year, artist: performer, song,
+    return {correct: !!time, card: copy(pending.card), time, year, yearDistance, artist: performer, song,
       points: time + year + performer + song, milestone: before < 10 && state.timeline.length >= 10};
   }
   return {setup, draw, skip, place, defaultYear, reveal, answerMatches, normalizeAnswer};

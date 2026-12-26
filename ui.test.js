@@ -16,8 +16,8 @@ function harness({storage = new Map(), blocked = false, throwOpen = false, denyS
     title: `HiddenTitle${i}`, artist: `Artist${i}`, year: 1960 + i,
     ...(direct ? {spotifyTrackUrl: direct} : {})
   }));
-  const logic = {...GameLogic, setup(deck) {
-    currentGame = GameLogic.setup(deck, {random: () => 0});
+  const logic = {...GameLogic, setup(deck, options) {
+    currentGame = GameLogic.setup(deck, {...options, random: () => 0});
     return currentGame;
   }};
   const opened = [];

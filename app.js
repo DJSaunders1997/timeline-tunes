@@ -7,6 +7,7 @@
   })[c]);
   let game = null, phase = 'play', result = null, selected = null;
   let titleGuess = '', artistGuess = '', yearGuess = '', popupBlocked = false, error = '';
+  let animateCardId = null;
   function defaultYear(slot) {
     return GameLogic.defaultYear(game.timeline, slot);
   }
@@ -53,6 +54,9 @@
   function youtube(card) {
     return `https://music.youtube.com/search?q=${encodeURIComponent(`${card.title} ${card.artist}`)}`;
   }
+  function art(card, size = '') {
+    return card && card.artworkUrl ? `<img class="art ${size}" loading="lazy" src="${esc(card.artworkUrl)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'art placeholder',textContent:'♪'}))">` : '<span class="art placeholder">♪</span>';
+  }
   function resetSong() {
     phase = 'play'; result = null; selected = null;
     titleGuess = ''; artistGuess = ''; yearGuess = ''; popupBlocked = false; error = '';
@@ -77,21 +81,24 @@
         data-action="slot" data-slot="${i}" aria-pressed="${selected === i}">${esc(slotLabel(game.timeline, i))}</button>`;
       if (i < game.timeline.length) {
         const card = game.timeline[i];
-        output += `<article class="card"><div class="year">${esc(card.year)}</div><div class="song">${esc(card.title)}</div><div class="artist">${esc(card.artist)}</div></article>`;
+        output += `<article class="card" data-card-id="${esc(card.id)}">${art(card)}<div class="year">${esc(card.year)}</div><div class="song">${esc(card.title)}</div><div class="artist">${esc(card.artist)}</div></article>`;
       }
     }
-    return output + '</div>';
+    return output + '</div>' + (game.wrong?.length ? `<section class="wrong-row"><strong>Wrong</strong><div class="timeline">${game.wrong.map(card => `<article class="card wrong-card">${art(card)}<div class="year">${esc(card.year)}</div><div class="song">${esc(card.title)}</div><div class="artist">${esc(card.artist)}</div></article>`).join('')}</div></section>` : '');
   }
   function render() {
     if (phase === 'result') {
-      root.innerHTML = `<section class="app result"><div class="result-mark ${result.correct ? '' : 'wrong'}">${result.correct ? '✓' : '✗'}</div>
-        <div class="result-year">${esc(result.card.year)}</div><div class="result-song">${esc(result.card.title)}</div>
+       root.innerHTML = `<section class="app result"><div class="result-mark ${result.correct ? '' : 'wrong'}">${result.correct ? '✓' : '✗'}</div>
+         ${art(result.card)}
+         <div class="result-year">${esc(result.card.year)}</div><div class="result-song">${esc(result.card.title)}</div>
         <div class="muted">${esc(result.card.artist)}</div>
         ${(result.guessedTitle || result.guessedArtist || result.guessedYear) ? `<div class="result-guesses">
           ${result.guessedTitle ? `Song: “${esc(result.guessedTitle)}” → ${esc(result.card.title)} ${result.song ? '✓' : '✗'}` : ''}
           ${result.guessedArtist ? `<br>Artist: “${esc(result.guessedArtist)}” → ${esc(result.card.artist)} ${result.artist ? '✓' : '✗'}` : ''}
           ${result.guessedYear ? `<br>Year: ${esc(result.guessedYear)} guessed → ${esc(result.card.year)} ${result.year ? '✓' : '✗'}` : ''}
         </div>` : ''}
+         ${result.yearDistance > 0 && result.yearDistance <= 5 ? `<div class="near-miss">${result.yearDistance <= 2 ? `So close — ${result.yearDistance} years out` : 'Warm — within 5 years'}</div>` : ''}
+         ${result.points === 4 ? '<div class="confetti" aria-label="Perfect round">🎉 🎊 🎉</div>' : ''}
         <div>+${result.time} time · +${result.year} year · +${result.artist} artist · +${result.song} song = ${result.points} ${result.points === 1 ? 'pt' : 'pts'}</div>
         ${result.milestone ? '<div class="muted">10 cards — target hit, keep going?</div>' : ''}
         <button class="primary" data-action="next">Next song</button>
@@ -119,6 +126,14 @@
     </section>`;
     const newTimeline = root.querySelector && root.querySelector('.timeline');
     if (newTimeline) newTimeline.scrollLeft = scrollPosition;
+    if (animateCardId) {
+      const card = root.querySelector && root.querySelector(`[data-card-id="${esc(animateCardId)}"]`);
+      if (card) {
+        card.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'center'});
+        card.classList.add('card-arrived');
+      }
+      animateCardId = null;
+    }
     save();
   }
   root.addEventListener('input', event => {
@@ -146,7 +161,7 @@
         error = ''; render(); return;
       }
       if (!game) return;
-      if (action === 'next') { resetSong(); GameLogic.draw(game); render(); return; }
+      if (action === 'next') { animateCardId = result?.card?.id || null; resetSong(); GameLogic.draw(game); render(); return; }
       if (action === 'play') { popupBlocked = openSong(game.pending.card); phase = 'place'; }
       if (action === 'slot') {
         selected = Number(button.dataset.slot);

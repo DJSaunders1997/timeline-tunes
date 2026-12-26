@@ -125,6 +125,13 @@ test("year slider defaults to before, between, and after slot midpoints", () => 
   assert.equal(G.defaultYear([{year: 1960}], 0), 1960);
   assert.equal(G.defaultYear([{year: 2025}], 1), 2025);
 });
+test("near-miss year distances have exact boundaries", () => {
+  const s = make();
+  for (const [guess, expected] of [[2000, 0], [1998, 2], [1997, 3], [1995, 5], [1994, 6]]) {
+    G.draw(s); s.pending.card = card(2000, `near-${guess}`); G.place(s, 1);
+    assert.equal(G.reveal(s, "", "", guess).yearDistance, expected);
+  }
+});
 for (const [given, expected] of [
   ["pokerface", "Poker Face"], ["beatles", "The Beatles"],
   ["bohemian", "Bohemian Rhapsody"],
