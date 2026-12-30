@@ -24,7 +24,7 @@
     const item = wheel.querySelector('.wheel-year');
     if (!item) return;
     const height = item.getBoundingClientRect().height;
-    const year = Math.max(1960, Math.min(2025, 1960 + Math.round((wheel.scrollTop + (wheel.clientHeight - height) / 2) / height)));
+    const year = Math.max(1960, Math.min(2025, 1960 + Math.round(wheel.scrollTop / height)));
     if (yearGuess !== String(year)) yearGuess = String(year);
     wheel.querySelectorAll('.wheel-year').forEach(button => button.classList.toggle('selected', Number(button.dataset.year) === year));
     wheel.setAttribute('aria-valuenow', year);
@@ -146,7 +146,7 @@
     const wheel = root.querySelector && root.querySelector('#guess-year');
     if (wheel) {
       const item = wheel.querySelector('.wheel-year');
-      wheel.scrollTop = (Number(yearGuess) - 1960) * item.getBoundingClientRect().height - (wheel.clientHeight - item.getBoundingClientRect().height) / 2;
+      wheel.scrollTop = (Number(yearGuess) - 1960) * item.getBoundingClientRect().height;
       wheel.addEventListener('scroll', syncWheel, {passive: true});
     }
     if (animateCardId) {
