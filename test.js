@@ -150,3 +150,11 @@ for (const [given, expected] of [
   ["Queen", "Dancing Queen"], ["Africa", "Poker Face"], ["Poker Game", "Poker Face"],
   ["Blur", "Blue"], ["love", "Love Is All Around"], ["dog night", "Dog Days Are Over"]
 ]) test(`fuzzy rejects ${given || "blank"} vs ${expected}`, () => assert.equal(G.answerMatches(given, expected), false));
+
+test("style filters deck by era", () => {
+  const cards = [1965, 1989, 1990, 2025].map((year, i) => ({id: String(i), title: "T", artist: "A", year}));
+  const classics = G.setup(cards, {style: "classics", random: () => 0});
+  assert.ok([classics.timeline[0], ...classics.deck].every(c => c.year < 1990));
+  const newer = G.setup(cards, {style: "newer", random: () => 0});
+  assert.ok([newer.timeline[0], ...newer.deck].every(c => c.year >= 1990));
+});

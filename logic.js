@@ -30,8 +30,12 @@
       ids.add(id);
       return {...copy(card), id};
     });
-    const shuffled = shuffle(deck, options.random || Math.random);
-    return {timeline: [shuffled.shift()], score: 0, deck: shuffled, discard: [], wrong: [], pending: null, phase: "playing"};
+    const style = ["classics", "newer"].includes(options.style) ? options.style : "balanced";
+    const pool = deck.filter(card => style === "balanced" ||
+      (style === "classics" ? card.year < 1990 : card.year >= 1990));
+    assert(pool.length >= 2, "Not enough songs for that style");
+    const shuffled = shuffle(pool, options.random || Math.random);
+    return {timeline: [shuffled.shift()], score: 0, deck: shuffled, discard: [], wrong: [], pending: null, phase: "playing", style};
   }
   function draw(state, random = Math.random) {
     playing(state);

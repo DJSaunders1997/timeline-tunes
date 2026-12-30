@@ -83,7 +83,11 @@
     game = null; error = '';
     root.innerHTML = `<section class="app setup">
       <h1 class="title">Timeline <span class="accent">Tunes</span></h1>
-      ${savedGame() ? '<button class="primary" data-action="continue">Continue</button><button class="link" data-action="start">New game</button>' : '<button class="primary" data-action="start">Start</button>'}
+      ${savedGame() ? '<button class="primary" data-action="continue">Continue</button>' : ''}
+      <p class="muted">Pick a style</p>
+      <button class="primary" data-action="start" data-style="balanced">Balanced · 1960–2025</button>
+      <button class="small-button" data-action="start" data-style="newer">Newer · 1990–2025</button>
+      <button class="small-button" data-action="start" data-style="classics">Classics · 1960–1989</button>
     </section>`;
   }
   function slotLabel(timeline, i) {
@@ -179,7 +183,7 @@
     const action = button.dataset.action;
     try {
       if (action === 'start' || action === 'restart') {
-        game = GameLogic.setup(window.DECK);
+        game = GameLogic.setup(window.DECK, {style: button.dataset.style || game?.style});
         resetSong(); GameLogic.draw(game); render(); return;
       }
       if (action === 'continue') {
